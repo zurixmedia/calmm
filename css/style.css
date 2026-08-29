@@ -375,35 +375,30 @@ button:focus-visible {
   text-align: left;
 }
 
-.summary-line {
+.summary-kicker {
+  color: var(--text-muted);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.summary-description {
   color: var(--text-primary);
 
   font-size: 15px;
   line-height: 1.55;
-}
-
-.summary-line:first-child {
-  color: var(--text-primary);
-
   font-size: 18px;
   line-height: 1.45;
 }
 
-.summary-line:nth-child(2) {
-  color: var(--accent);
-  font-size: 16px;
-}
-
-.summary-line:nth-child(3) {
+.summary-meta {
   color: var(--text-secondary);
-}
 
-.summary-line:nth-child(4) {
-  color: var(--text-secondary);
-}
-
-.summary-line:nth-child(5) {
-  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .recommendation-content .primary-button {
@@ -423,7 +418,7 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
 
-  gap: 30px;
+  gap: 24px;
 
   text-align: center;
 }
@@ -435,6 +430,34 @@ button:focus-visible {
   font-weight: 700;
 
   letter-spacing: 0.2em;
+}
+
+.phase-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.phase-title {
+  color: var(--text-primary);
+
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.phase-note {
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.phase-reflection {
+  color: var(--text-muted);
+
+  font-size: 12px;
+  line-height: 1.45;
 }
 
 /* ========================================

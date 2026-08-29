@@ -12,9 +12,6 @@ function track(folder, file, title) {
 const MOOD_LIBRARY = {
   Calm: {
     folder: "calm",
-    resetName: "A quiet reset",
-    resetDescription: "Soft music to keep the calm feeling around.",
-    footer: "Ready when you are.",
     tracks: [
       track("calm", "What A Wonderful World.mp3", "What A Wonderful World"),
       track("calm", "Rock With You.mp3", "Rock With You"),
@@ -26,9 +23,6 @@ const MOOD_LIBRARY = {
   },
   Stressed: {
     folder: "stressed",
-    resetName: "A softer pace",
-    resetDescription: "Gentle music for a quieter moment.",
-    footer: "One step at a time.",
     tracks: [
       track("stressed", "Yellow.mp3", "Yellow"),
       track("stressed", "What A Wonderful World.mp3", "What A Wonderful World"),
@@ -40,9 +34,6 @@ const MOOD_LIBRARY = {
   },
   Low: {
     folder: "Low",
-    resetName: "Something gentle",
-    resetDescription: "A softer mix for a slower moment.",
-    footer: "Keep it simple.",
     tracks: [
       track("Low", "You Are Not Alone.mp3", "You Are Not Alone"),
       track("Low", "What A Wonderful World.mp3", "What A Wonderful World"),
@@ -54,9 +45,6 @@ const MOOD_LIBRARY = {
   },
   Frustrated: {
     folder: "Frustrated",
-    resetName: "A little space",
-    resetDescription: "Music with a steadier rhythm for a pause.",
-    footer: "Take the next moment as it comes.",
     tracks: [
       track("Frustrated", "You Rock My World.mp3", "You Rock My World"),
       track("Frustrated", "Viva La Vida.mp3", "Viva La Vida"),
@@ -68,9 +56,6 @@ const MOOD_LIBRARY = {
   },
   Tired: {
     folder: "Tired",
-    resetName: "A slower reset",
-    resetDescription: "Easygoing tracks for a low-energy moment.",
-    footer: "No rush.",
     tracks: [
       track("Tired", "Yellow.mp3", "Yellow"),
       track("Tired", "What A Wonderful World.mp3", "What A Wonderful World"),
@@ -82,9 +67,6 @@ const MOOD_LIBRARY = {
   },
   Bored: {
     folder: "Bored",
-    resetName: "Something fresh",
-    resetDescription: "Music with a little more movement and lift.",
-    footer: "A small change of pace.",
     tracks: [
       track("Bored", "Viva La Vida.mp3", "Viva La Vida"),
       track("Bored", "the greatest show.mp3", "The Greatest Show"),
@@ -164,11 +146,166 @@ const REASON_LIBRARY = {
   },
 };
 
-const DEFAULT_MOOD = "Calm";
+const SESSION_TYPES = {
+  CALM: {
+    label: "Calm",
+    weights: [0.2, 0.6, 0.2],
+    phases: [
+      {
+        id: "settle",
+        title: "Settle in.",
+        note: "Take a moment.",
+      },
+      {
+        id: "reset",
+        title: "Let everything slow down.",
+        note: "Keep breathing easy.",
+      },
+      {
+        id: "return",
+        title: "Come back gently.",
+        note: "No need to rush.",
+      },
+    ],
+  },
+  RELEASE: {
+    label: "Release",
+    weights: [0.25, 0.5, 0.25],
+    phases: [
+      {
+        id: "release",
+        title: "Let the tension settle.",
+        note: "You do not have to hold it all.",
+      },
+      {
+        id: "settle",
+        title: "Let everything slow down.",
+        note: "Give the edge some space.",
+      },
+      {
+        id: "return",
+        title: "Come back gently.",
+        note: "You can move at your own pace.",
+      },
+    ],
+  },
+  LIFT: {
+    label: "Lift",
+    weights: [0.2, 0.6, 0.2],
+    phases: [
+      {
+        id: "energize",
+        title: "Let's shift the energy.",
+        note: "A small lift can go a long way.",
+      },
+      {
+        id: "uplift",
+        title: "Bring some energy back.",
+        note: "Keep the pace light.",
+      },
+      {
+        id: "return",
+        title: "Come back ready.",
+        note: "Take this next step lightly.",
+      },
+    ],
+  },
+  FOCUS: {
+    label: "Focus",
+    weights: [0.2, 0.6, 0.2],
+    phases: [
+      {
+        id: "settle",
+        title: "Settle in.",
+        note: "Clear a little room.",
+      },
+      {
+        id: "focus",
+        title: "Give this moment your attention.",
+        note: "One steady step at a time.",
+      },
+      {
+        id: "return",
+        title: "Come back gently.",
+        note: "You can carry the next step with you.",
+      },
+    ],
+  },
+  SHORT_RESET: {
+    label: "Short reset",
+    weights: [0.2, 0.6, 0.2],
+    phases: [
+      {
+        id: "settle",
+        title: "Take a brief pause.",
+        note: "Just enough time to slow down.",
+      },
+      {
+        id: "reset",
+        title: "Let everything slow down.",
+        note: "Keep it simple.",
+      },
+      {
+        id: "return",
+        title: "Come back gently.",
+        note: "You are ready for the next step.",
+      },
+    ],
+  },
+};
+
+const MOOD_SESSION_MAP = {
+  Calm: "CALM",
+  Stressed: "CALM",
+  Low: "CALM",
+  Frustrated: "RELEASE",
+  Tired: "CALM",
+  Bored: "LIFT",
+};
+
+const FOCUS_REASON_OVERRIDES = {
+  Calm: new Set(["Focused"]),
+  Bored: new Set(["Something to help me focus"]),
+};
+
+const REFLECTIONS = {
+  stressed: [
+    "One step is enough for now.",
+    "You can begin where you are.",
+    "Let the next minute be smaller.",
+  ],
+  frustrated: [
+    "A little space can soften the edge.",
+    "You do not have to solve it right now.",
+    "Let the moment settle first.",
+  ],
+  low: [
+    "Small moments still count.",
+    "You do not need to move quickly.",
+    "Let this be a quiet reset.",
+  ],
+  tired: [
+    "Rest can be simple.",
+    "An easier pace is enough.",
+    "Let the session stay gentle.",
+  ],
+  bored: [
+    "A small shift can change the feel.",
+    "Let the next minute be a little different.",
+    "Something new can start softly.",
+  ],
+  calm: [
+    "You can keep this quiet close.",
+    "Let the calm stay steady.",
+    "Notice how settled this feels.",
+  ],
+};
+
 const DEFAULT_VOLUME = 0.45;
 const FADE_OUT_DURATION = 1800;
 const PROGRESS_RADIUS = 108;
 const PROGRESS_CIRCUMFERENCE = 2 * Math.PI * PROGRESS_RADIUS;
+const TEST_MODE = new URLSearchParams(window.location.search).has("phaseTest");
 
 /* ========================================
    STATE
@@ -178,6 +315,13 @@ const state = {
   mood: null,
   reason: null,
   duration: null,
+  sessionType: null,
+  currentPhase: null,
+  phaseStartTime: null,
+  phaseEndTime: null,
+  phasePlan: [],
+  phaseIndex: -1,
+  sessionDurationSeconds: 0,
   currentTrack: null,
   currentTrackIndex: -1,
   remainingSeconds: 0,
@@ -218,14 +362,16 @@ const moodButtons = document.querySelectorAll(".mood-card");
 const reasonQuestion = document.getElementById("reason-question");
 const reasonOptions = document.getElementById("reason-options");
 const durationButtons = document.querySelectorAll(".duration-card");
-const recommendationLines = [
-  document.getElementById("recommendation-line-1"),
-  document.getElementById("recommendation-line-2"),
-  document.getElementById("recommendation-line-3"),
-  document.getElementById("recommendation-line-4"),
-  document.getElementById("recommendation-line-5"),
-];
+const recommendationTitle = document.getElementById("recommendation-title");
+const recommendationKicker = document.getElementById("recommendation-kicker");
+const recommendationDescription = document.getElementById(
+  "recommendation-description",
+);
+const recommendationMeta = document.getElementById("recommendation-meta");
 const beginResetButton = document.getElementById("begin-reset-button");
+const phaseTitle = document.getElementById("phase-title");
+const phaseNote = document.getElementById("phase-note");
+const phaseReflection = document.getElementById("phase-reflection");
 const timerDisplay = document.getElementById("timer-display");
 const progressCircle = document.getElementById("progress-circle");
 const completeDuration = document.getElementById("complete-duration");
@@ -279,6 +425,10 @@ function getReasonDefinition(mood) {
   return mood ? REASON_LIBRARY[mood] || null : null;
 }
 
+function getSessionTypeDefinition(sessionType) {
+  return sessionType ? SESSION_TYPES[sessionType] || SESSION_TYPES.CALM : SESSION_TYPES.CALM;
+}
+
 function formatTime(totalSeconds) {
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
@@ -292,6 +442,21 @@ function formatDurationLabel(minutes) {
   }
 
   return `${minutes} minutes`;
+}
+
+function getSessionRuntimeSeconds(minutes) {
+  return minutes * (TEST_MODE ? 1 : 60);
+}
+
+function pickRandomItem(items, excludedValue = null) {
+  const pool =
+    excludedValue === null
+      ? items
+      : items.filter((item) => item !== excludedValue);
+
+  const source = pool.length > 0 ? pool : items;
+
+  return source[Math.floor(Math.random() * source.length)];
 }
 
 function updateTimerDisplay() {
@@ -314,8 +479,9 @@ function updatePauseButton(isPaused) {
 
 function updateMoodButtons() {
   moodButtons.forEach((button) => {
-    button.classList.toggle("selected", button.dataset.mood === state.mood);
-    button.setAttribute("aria-pressed", button.dataset.mood === state.mood);
+    const isSelected = button.dataset.mood === state.mood;
+    button.classList.toggle("selected", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
   });
 }
 
@@ -325,7 +491,7 @@ function updateDurationButtons() {
     const isSelected = duration === state.duration;
 
     button.classList.toggle("selected", isSelected);
-    button.setAttribute("aria-pressed", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
   });
 }
 
@@ -333,13 +499,14 @@ function updateReasonButtons() {
   const buttons = reasonOptions.querySelectorAll(".reason-card");
 
   buttons.forEach((button) => {
-    button.classList.toggle("selected", button.dataset.reason === state.reason);
-    button.setAttribute("aria-pressed", button.dataset.reason === state.reason);
+    const isSelected = button.dataset.reason === state.reason;
+    button.classList.toggle("selected", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
   });
 }
 
 function updateProgress() {
-  const totalSeconds = state.duration ? state.duration * 60 : 0;
+  const totalSeconds = state.duration ? getSessionRuntimeSeconds(state.duration) : 0;
   const progress = totalSeconds > 0 ? state.remainingSeconds / totalSeconds : 0;
   const offset = PROGRESS_CIRCUMFERENCE * (1 - progress);
 
@@ -352,60 +519,184 @@ function stopTimerLoop() {
   state.timer = null;
 }
 
-function startTimerLoop(sessionId) {
-  stopTimerLoop();
+function distributeDurations(totalSeconds, weights) {
+  const rawDurations = weights.map((weight) => totalSeconds * weight);
+  const durations = rawDurations.map((value) => Math.floor(value));
+  let remainder =
+    totalSeconds - durations.reduce((sum, value) => sum + value, 0);
 
-  state.timer = setInterval(() => {
-    if (sessionId !== state.sessionId || !state.isRunning || state.isPaused) {
-      return;
+  const order = rawDurations
+    .map((value, index) => ({
+      index,
+      fraction: value - durations[index],
+    }))
+    .sort((a, b) => b.fraction - a.fraction);
+
+  let cursor = 0;
+
+  while (remainder > 0) {
+    const target = order[cursor % order.length];
+    durations[target.index] += 1;
+    remainder -= 1;
+    cursor += 1;
+  }
+
+  return durations;
+}
+
+function resolveSessionType(mood, reason, duration) {
+  const baseType = MOOD_SESSION_MAP[mood] || "CALM";
+
+  if (mood && FOCUS_REASON_OVERRIDES[mood] && FOCUS_REASON_OVERRIDES[mood].has(reason)) {
+    return "FOCUS";
+  }
+
+  if (baseType === "CALM" && duration <= 5) {
+    return "SHORT_RESET";
+  }
+
+  return baseType;
+}
+
+function buildPhasePlan(sessionType, durationMinutes) {
+  const definition = getSessionTypeDefinition(sessionType);
+  const totalSeconds = getSessionRuntimeSeconds(durationMinutes);
+  const phaseDurations = distributeDurations(totalSeconds, definition.weights);
+
+  let cursor = totalSeconds;
+
+  return definition.phases.map((phase, index) => {
+    const duration = phaseDurations[index];
+    const startRemaining = cursor;
+    cursor = Math.max(0, cursor - duration);
+
+    return {
+      ...phase,
+      duration,
+      startRemaining,
+      endRemaining: cursor,
+    };
+  });
+}
+
+function getPhaseIndexForRemaining(remainingSeconds) {
+  return state.phasePlan.findIndex((phase) => {
+    if (remainingSeconds === 0) {
+      return false;
     }
 
-    state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
-    updateTimerDisplay();
-    updateProgress();
-
-    if (state.remainingSeconds === 0) {
-      finishReset(sessionId);
-    }
-  }, 1000);
+    return (
+      remainingSeconds <= phase.startRemaining &&
+      remainingSeconds > phase.endRemaining
+    );
+  });
 }
 
-function clearSessionSelections() {
-  state.mood = null;
-  state.reason = null;
-  state.duration = null;
-  state.currentTrack = null;
-  state.currentTrackIndex = -1;
-  state.remainingSeconds = 0;
+function getReflectionForMood(mood, phaseId) {
+  const moodKey = String(mood || DEFAULT_MOOD).toLowerCase();
+  const messages = REFLECTIONS[moodKey] || REFLECTIONS.calm;
+  return pickRandomItem(messages.length > 0 ? messages : REFLECTIONS.calm);
 }
 
-function setMood(mood) {
-  state.mood = mood;
-  state.reason = null;
+function applyPhase(index, force = false) {
+  const phase = state.phasePlan[index];
 
-  updateMoodButtons();
-  showScreen(screens.reason);
-  renderReasonScreen();
+  if (!phase) {
+    return;
+  }
+
+  if (!force && state.phaseIndex === index) {
+    return;
+  }
+
+  state.phaseIndex = index;
+  state.currentPhase = phase.id;
+  state.phaseStartTime = phase.startRemaining;
+  state.phaseEndTime = phase.endRemaining;
+
+  phaseTitle.textContent = phase.title;
+  phaseNote.textContent = phase.note;
+  phaseReflection.textContent = getReflectionForMood(state.mood, phase.id);
 }
 
-function setReason(reason) {
-  state.reason = reason;
+function syncPhaseFromRemaining(force = false) {
+  const index = getPhaseIndexForRemaining(state.remainingSeconds);
 
-  updateReasonButtons();
-  showScreen(screens.duration);
-  updateDurationButtons();
+  if (index === -1) {
+    return;
+  }
+
+  applyPhase(index, force);
 }
 
-function setDuration(minutes) {
-  state.duration = minutes;
+function buildRecommendationCopy(mood, reason, duration, sessionType) {
+  const durationLabel = formatDurationLabel(duration);
 
-  updateDurationButtons();
-  showScreen(screens.recommendation);
-  renderRecommendationScreen();
+  if (mood === "Stressed" && reason === "School") {
+    return {
+      title: "Let's slow things down.",
+      description: `A ${durationLabel} reset with calm music.`,
+    };
+  }
+
+  if (mood === "Frustrated" && reason === "Work") {
+    return {
+      title: "Let's give your mind some space.",
+      description: `A ${durationLabel} reset to step away and come back.`,
+    };
+  }
+
+  if (mood === "Tired" && reason === "Lack of sleep") {
+    return {
+      title: "You can rest for a while.",
+      description: `A gentle ${durationLabel} reset.`,
+    };
+  }
+
+  if (mood === "Bored" && reason === "Something uplifting") {
+    return {
+      title: "Let's change the energy.",
+      description: `A lighter, more upbeat ${durationLabel.toLowerCase()} reset.`,
+    };
+  }
+
+  if (sessionType === "FOCUS") {
+    return {
+      title: "Give this moment your attention.",
+      description: `A steady ${durationLabel.toLowerCase()} reset for a clearer next step.`,
+    };
+  }
+
+  if (sessionType === "RELEASE") {
+    return {
+      title: "Let's give your mind some space.",
+      description: `A ${durationLabel} reset to step away and come back.`,
+    };
+  }
+
+  if (sessionType === "LIFT") {
+    return {
+      title: "Let's change the energy.",
+      description: `A lighter, more upbeat ${durationLabel.toLowerCase()} reset.`,
+    };
+  }
+
+  if (sessionType === "SHORT_RESET") {
+    return {
+      title: "Let's take a brief pause.",
+      description: `A short ${durationLabel.toLowerCase()} reset.`,
+    };
+  }
+
+  return {
+    title: "Let's slow things down.",
+    description: `A ${durationLabel} reset with calm music.`,
+  };
 }
 
 function renderReasonScreen() {
-  const definition = getReasonDefinition(state.mood) || getReasonDefinition(DEFAULT_MOOD);
+  const definition =
+    getReasonDefinition(state.mood) || getReasonDefinition("Calm");
 
   if (!definition) {
     return;
@@ -429,17 +720,22 @@ function renderReasonScreen() {
 }
 
 function renderRecommendationScreen() {
-  const moodDefinition = getMoodDefinition(state.mood);
-
-  if (!moodDefinition || !state.reason || !state.duration) {
+  if (!state.mood || !state.reason || !state.duration) {
     return;
   }
 
-  recommendationLines[0].textContent = `You chose ${state.mood} because of ${state.reason}.`;
-  recommendationLines[1].textContent = formatDurationLabel(state.duration);
-  recommendationLines[2].textContent = moodDefinition.resetName;
-  recommendationLines[3].textContent = moodDefinition.resetDescription;
-  recommendationLines[4].textContent = moodDefinition.footer;
+  const sessionTypeDefinition = getSessionTypeDefinition(state.sessionType);
+  const recommendation = buildRecommendationCopy(
+    state.mood,
+    state.reason,
+    state.duration,
+    state.sessionType,
+  );
+
+  recommendationKicker.textContent = `${state.duration}-minute reset`;
+  recommendationTitle.textContent = recommendation.title;
+  recommendationDescription.textContent = recommendation.description;
+  recommendationMeta.textContent = `${state.mood} · ${state.reason} · ${sessionTypeDefinition.label}`;
 }
 
 function getActiveTracks() {
@@ -659,6 +955,31 @@ function playWakeChime(sessionId) {
   });
 }
 
+function clearSessionState() {
+  state.sessionType = null;
+  state.currentPhase = null;
+  state.phaseStartTime = null;
+  state.phaseEndTime = null;
+  state.phasePlan = [];
+  state.phaseIndex = -1;
+  state.sessionDurationSeconds = 0;
+  state.currentTrack = null;
+  state.currentTrackIndex = -1;
+  state.remainingSeconds = 0;
+}
+
+function clearSelectionState() {
+  state.mood = null;
+  state.reason = null;
+  state.duration = null;
+}
+
+function resetPhaseCopy() {
+  phaseTitle.textContent = "Settle in.";
+  phaseNote.textContent = "Take a moment.";
+  phaseReflection.textContent = "";
+}
+
 function resetSessionToHome() {
   stopTimerLoop();
 
@@ -667,7 +988,8 @@ function resetSessionToHome() {
 
   stopWakeChime();
   stopMusic(true);
-  clearSessionSelections();
+  clearSessionState();
+  clearSelectionState();
 
   updateMoodButtons();
   updateDurationButtons();
@@ -675,8 +997,67 @@ function resetSessionToHome() {
   setPlayingStatus("Playing");
   updateTimerDisplay();
   updateProgress();
+  resetPhaseCopy();
 
   showScreen(screens.home);
+}
+
+function startSession() {
+  const moodDefinition = getMoodDefinition(state.mood);
+
+  if (!state.mood || !state.reason || !state.duration || !moodDefinition) {
+    return;
+  }
+
+  const tracks = moodDefinition.tracks;
+
+  if (!tracks.length) {
+    return;
+  }
+
+  const sessionType = resolveSessionType(state.mood, state.reason, state.duration);
+  const phasePlan = buildPhasePlan(sessionType, state.duration);
+  const sessionDurationSeconds = getSessionRuntimeSeconds(state.duration);
+
+  stopWakeChime();
+  cancelAnimationFrame(state.fadeFrame);
+  state.fadeFrame = null;
+
+  state.sessionId += 1;
+  state.isRunning = true;
+  state.isPaused = false;
+  state.trackFailureCount = 0;
+  state.sessionType = sessionType;
+  state.phasePlan = phasePlan;
+  state.sessionDurationSeconds = sessionDurationSeconds;
+  state.remainingSeconds = sessionDurationSeconds;
+
+  syncPhaseFromRemaining(true);
+  updateTimerDisplay();
+  updateProgress();
+  updatePauseButton(false);
+  setPlayingStatus("Playing");
+
+  showScreen(screens.active);
+  playRandomTrack();
+
+  const sessionId = state.sessionId;
+
+  if (state.wakeContext && state.wakeContext.state === "suspended") {
+    state.wakeContext.resume().catch(() => {
+      // The chime can still recover later when the timer completes.
+    });
+  } else {
+    ensureWakeContext();
+
+    if (state.wakeContext) {
+      state.wakeContext.resume().catch(() => {
+        // The chime will still attempt to play when the timer completes.
+      });
+    }
+  }
+
+  startTimerLoop(sessionId);
 }
 
 /* ========================================
@@ -711,6 +1092,25 @@ musicPlayer.addEventListener("playing", () => {
 /* ========================================
    TIMER LOOP
 ======================================== */
+
+function startTimerLoop(sessionId) {
+  stopTimerLoop();
+
+  state.timer = setInterval(() => {
+    if (sessionId !== state.sessionId || !state.isRunning || state.isPaused) {
+      return;
+    }
+
+    state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
+    updateTimerDisplay();
+    updateProgress();
+    syncPhaseFromRemaining();
+
+    if (state.remainingSeconds === 0) {
+      finishReset(sessionId);
+    }
+  }, 1000);
+}
 
 async function finishReset(sessionId) {
   if (sessionId !== state.sessionId) {
@@ -810,7 +1210,11 @@ recommendationBackButton.addEventListener("click", () => {
 
 moodButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    setMood(button.dataset.mood);
+    state.mood = button.dataset.mood;
+    state.reason = null;
+    updateMoodButtons();
+    renderReasonScreen();
+    showScreen(screens.reason);
   });
 });
 
@@ -821,64 +1225,28 @@ reasonOptions.addEventListener("click", (event) => {
     return;
   }
 
-  setReason(button.dataset.reason);
+  state.reason = button.dataset.reason;
+  updateReasonButtons();
+  showScreen(screens.duration);
+  updateDurationButtons();
 });
 
 durationButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    const duration = Number(button.dataset.duration);
-
-    setDuration(duration);
+    state.duration = Number(button.dataset.duration);
+    updateDurationButtons();
+    state.sessionType = resolveSessionType(state.mood, state.reason, state.duration);
+    showScreen(screens.recommendation);
+    renderRecommendationScreen();
   });
 });
 
 beginResetButton.addEventListener("click", () => {
-  if (state.isRunning || !state.mood || !state.reason || !state.duration) {
+  if (state.isRunning) {
     return;
   }
 
-  const tracks = getActiveTracks();
-
-  if (!tracks.length) {
-    return;
-  }
-
-  stopWakeChime();
-  cancelAnimationFrame(state.fadeFrame);
-  state.fadeFrame = null;
-
-  state.sessionId += 1;
-  state.isRunning = true;
-  state.isPaused = false;
-  state.trackFailureCount = 0;
-  state.remainingSeconds = state.duration * 60;
-
-  updateTimerDisplay();
-  updateProgress();
-  updatePauseButton(false);
-  setPlayingStatus("Playing");
-
-  showScreen(screens.active);
-
-  playRandomTrack();
-
-  const sessionId = state.sessionId;
-
-  if (state.wakeContext && state.wakeContext.state === "suspended") {
-    state.wakeContext.resume().catch(() => {
-      // The chime can still recover later when the timer completes.
-    });
-  } else {
-    ensureWakeContext();
-
-    if (state.wakeContext) {
-      state.wakeContext.resume().catch(() => {
-        // The chime will still attempt to play when the timer completes.
-      });
-    }
-  }
-
-  startTimerLoop(sessionId);
+  startSession();
 });
 
 pauseButton.addEventListener("click", () => {
@@ -926,3 +1294,4 @@ updatePauseButton(false);
 setPlayingStatus("Playing");
 updateTimerDisplay();
 updateProgress();
+resetPhaseCopy();

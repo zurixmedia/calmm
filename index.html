@@ -163,14 +163,12 @@
         <div class="flow-content recommendation-content">
           <p class="eyebrow">YOUR RESET</p>
 
-          <h1>Your reset is ready.</h1>
+          <h1 id="recommendation-title">Your reset is ready.</h1>
 
           <div class="summary-card" aria-live="polite">
-            <p id="recommendation-line-1" class="summary-line"></p>
-            <p id="recommendation-line-2" class="summary-line"></p>
-            <p id="recommendation-line-3" class="summary-line"></p>
-            <p id="recommendation-line-4" class="summary-line"></p>
-            <p id="recommendation-line-5" class="summary-line"></p>
+            <p id="recommendation-kicker" class="summary-kicker"></p>
+            <p id="recommendation-description" class="summary-description"></p>
+            <p id="recommendation-meta" class="summary-meta"></p>
           </div>
 
           <button id="begin-reset-button" class="primary-button wide">
@@ -183,6 +181,14 @@
       <section id="active-screen" class="screen">
         <div class="active-reset">
           <div class="active-label">RESETTING</div>
+
+          <div class="phase-copy" aria-live="polite">
+            <p id="phase-title" class="phase-title">Settle in.</p>
+
+            <p id="phase-note" class="phase-note">Take a moment.</p>
+
+            <p id="phase-reflection" class="phase-reflection"></p>
+          </div>
 
           <div class="timer-wrapper">
             <div class="progress-ring">
