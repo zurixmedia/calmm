@@ -1,0 +1,689 @@
+/* ========================================
+   STILL — V1
+   Design System
+======================================== */
+
+:root {
+  --background: #0d1112;
+  --surface: #151c1e;
+  --surface-hover: #1b2426;
+
+  --accent: #a8c5c0;
+  --accent-dark: #819f9a;
+
+  --text-primary: #f1f5f4;
+  --text-secondary: #8d9a99;
+  --text-muted: #647170;
+
+  --border: #273133;
+
+  --warm: #d8c59a;
+
+  --radius-small: 12px;
+  --radius-medium: 18px;
+  --radius-large: 28px;
+
+  --transition: 250ms ease;
+}
+
+/* ========================================
+   RESET
+======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--text-primary);
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   APP
+======================================== */
+
+#app {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ========================================
+   SCREEN SYSTEM
+======================================== */
+
+.screen {
+  display: none;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 24px;
+
+  animation: screenIn 350ms ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   TOP BAR
+======================================== */
+
+.topbar {
+  width: 100%;
+  max-width: 900px;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+}
+
+.icon-button,
+.back-button {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  border-radius: 50%;
+
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+.icon-button:hover,
+.back-button:hover {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.header-spacer {
+  width: 42px;
+}
+
+/* ========================================
+   HOME
+======================================== */
+
+.home-content {
+  min-height: calc(100vh - 90px);
+  min-height: calc(100dvh - 90px);
+
+  max-width: 650px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.clock-area {
+  margin-bottom: 54px;
+}
+
+#current-time {
+  display: block;
+
+  font-size: clamp(52px, 12vw, 88px);
+  font-weight: 400;
+
+  letter-spacing: -0.045em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-area p {
+  margin-top: 14px;
+
+  color: var(--text-secondary);
+
+  font-size: 15px;
+}
+
+/* ========================================
+   PRIMARY BUTTON
+======================================== */
+
+.primary-button {
+  min-width: 180px;
+  min-height: 68px;
+
+  padding: 16px 28px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 3px;
+
+  border-radius: var(--radius-large);
+
+  background: var(--accent);
+  color: var(--background);
+
+  font-weight: 700;
+
+  transition:
+    transform var(--transition),
+    background var(--transition);
+}
+
+.primary-button:hover {
+  background: #bad1cd;
+  transform: translateY(-2px);
+}
+
+.primary-button:active {
+  transform: scale(0.97);
+}
+
+.primary-button span {
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.primary-button small {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.primary-button.wide {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ========================================
+   DURATION OPTIONS
+======================================== */
+
+.duration-options {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 24px;
+}
+
+.duration-button,
+.setup-duration {
+  padding: 9px 14px;
+
+  border-radius: 999px;
+
+  background: transparent;
+  color: var(--text-muted);
+
+  font-size: 13px;
+
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+.duration-button:hover,
+.setup-duration:hover {
+  color: var(--text-primary);
+  background: var(--surface);
+}
+
+.duration-button.selected,
+.setup-duration.selected {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+/* ========================================
+   SETUP
+======================================== */
+
+.setup-content {
+  width: 100%;
+  max-width: 500px;
+
+  margin: 0 auto;
+
+  padding-top: 15vh;
+}
+
+.eyebrow {
+  color: var(--text-muted);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+}
+
+.setup-content h1 {
+  margin-top: 12px;
+
+  font-size: 36px;
+  font-weight: 400;
+
+  letter-spacing: -0.03em;
+}
+
+.large-duration {
+  margin-top: 32px;
+
+  font-size: 72px;
+  font-weight: 400;
+
+  letter-spacing: -0.05em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.setup-durations {
+  display: flex;
+  gap: 8px;
+
+  margin-top: 24px;
+}
+
+.setup-duration {
+  background: var(--surface);
+
+  padding: 12px 20px;
+
+  border-radius: 999px;
+}
+
+.setup-duration.selected {
+  background: var(--accent);
+  color: var(--background);
+}
+
+/* ========================================
+   MUSIC CARD
+======================================== */
+
+.music-card {
+  margin-top: 48px;
+
+  padding: 18px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+
+  background: rgba(21, 28, 30, 0.7);
+}
+
+.music-icon {
+  width: 44px;
+  height: 44px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+
+  background: var(--surface);
+
+  color: var(--accent);
+
+  font-size: 20px;
+}
+
+.music-card div:last-child {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.music-card strong {
+  font-size: 14px;
+}
+
+.music-card span {
+  color: var(--text-secondary);
+
+  font-size: 12px;
+}
+
+.music-card + .primary-button {
+  margin-top: 24px;
+}
+
+/* ========================================
+   ACTIVE RESET
+======================================== */
+
+.active-reset {
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 30px;
+
+  text-align: center;
+}
+
+.active-label {
+  color: var(--text-muted);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+}
+
+/* ========================================
+   PROGRESS RING
+======================================== */
+
+.timer-wrapper {
+  width: min(72vw, 360px);
+  aspect-ratio: 1;
+}
+
+.progress-ring {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+}
+
+.progress-ring svg {
+  width: 100%;
+  height: 100%;
+
+  transform: rotate(-90deg);
+}
+
+.ring-background,
+.ring-progress {
+  fill: none;
+
+  stroke-width: 2;
+}
+
+.ring-background {
+  stroke: var(--border);
+}
+
+.ring-progress {
+  stroke: var(--accent);
+
+  stroke-linecap: round;
+
+  transition: stroke-dashoffset 1s linear;
+}
+
+.timer-text {
+  position: absolute;
+
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  font-size: clamp(44px, 12vw, 72px);
+  font-weight: 400;
+
+  letter-spacing: -0.05em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   NOW PLAYING
+======================================== */
+
+.now-playing {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  color: var(--text-secondary);
+}
+
+.now-playing > span {
+  color: var(--accent);
+
+  font-size: 18px;
+}
+
+.now-playing div {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 3px;
+}
+
+.now-playing strong {
+  color: var(--text-primary);
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.now-playing small {
+  font-size: 11px;
+}
+
+/* ========================================
+   ACTIVE CONTROLS
+======================================== */
+
+.active-controls {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 18px;
+}
+
+.pause-button {
+  width: 58px;
+  height: 58px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--surface);
+  color: var(--text-primary);
+
+  font-size: 18px;
+
+  transition:
+    transform var(--transition),
+    background var(--transition);
+}
+
+.pause-button:hover {
+  background: var(--surface-hover);
+}
+
+.pause-button:active {
+  transform: scale(0.95);
+}
+
+.text-button {
+  background: transparent;
+
+  color: var(--text-muted);
+
+  font-size: 12px;
+
+  transition: color var(--transition);
+}
+
+.text-button:hover {
+  color: var(--text-primary);
+}
+
+/* ========================================
+   COMPLETE
+======================================== */
+
+.complete-content {
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.complete-icon {
+  width: 72px;
+  height: 72px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 30px;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  color: var(--accent);
+
+  font-size: 26px;
+
+  animation: completeIn 500ms ease;
+}
+
+@keyframes completeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.complete-content h1 {
+  margin-top: 12px;
+
+  font-size: clamp(32px, 8vw, 46px);
+  font-weight: 400;
+
+  letter-spacing: -0.04em;
+}
+
+.complete-message {
+  margin-top: 12px;
+
+  color: var(--text-secondary);
+
+  font-size: 15px;
+}
+
+.complete-content .primary-button {
+  margin-top: 42px;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+  .screen {
+    padding: 20px;
+  }
+
+  .clock-area {
+    margin-bottom: 44px;
+  }
+
+  .setup-content {
+    padding-top: 10vh;
+  }
+
+  .large-duration {
+    font-size: 60px;
+  }
+
+  .setup-durations {
+    width: 100%;
+  }
+
+  .setup-duration {
+    flex: 1;
+  }
+}

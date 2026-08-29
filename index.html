@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Still — take a moment. Reset with calming music and a gentle timer."
+    />
+
+    <meta name="theme-color" content="#0D1112" />
+
+    <title>Still — 20 Minute Reset</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+
+  <body>
+    <main id="app">
+      <!-- HOME SCREEN -->
+      <section id="home-screen" class="screen active">
+        <header class="topbar">
+          <div class="logo">STILL</div>
+
+          <button
+            class="icon-button"
+            id="settings-button"
+            aria-label="Open settings"
+          >
+            ⚙
+          </button>
+        </header>
+
+        <div class="home-content">
+          <div class="clock-area">
+            <time id="current-time">10:42 PM</time>
+
+            <p>Take a moment.</p>
+          </div>
+
+          <button id="start-button" class="primary-button">
+            <span>20 MIN</span>
+            <small>RESET</small>
+          </button>
+
+          <div class="duration-options" aria-label="Choose reset duration">
+            <button class="duration-button" data-duration="5">5 min</button>
+
+            <button class="duration-button" data-duration="10">10 min</button>
+
+            <button class="duration-button selected" data-duration="20">
+              20 min
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESET SETUP SCREEN -->
+      <section id="setup-screen" class="screen">
+        <header class="topbar">
+          <button
+            class="back-button"
+            id="setup-back-button"
+            aria-label="Go back"
+          >
+            ←
+          </button>
+
+          <div class="logo">STILL</div>
+
+          <div class="header-spacer"></div>
+        </header>
+
+        <div class="setup-content">
+          <p class="eyebrow">YOUR RESET</p>
+
+          <h1>How long?</h1>
+
+          <div id="selected-duration" class="large-duration">20:00</div>
+
+          <div class="setup-durations">
+            <button class="setup-duration" data-duration="5">5 min</button>
+
+            <button class="setup-duration" data-duration="10">10 min</button>
+
+            <button class="setup-duration selected" data-duration="20">
+              20 min
+            </button>
+          </div>
+
+          <div class="music-card">
+            <div class="music-icon">♫</div>
+
+            <div>
+              <strong>Piano Evening</strong>
+              <span>Soft instrumental</span>
+            </div>
+          </div>
+
+          <button id="begin-reset-button" class="primary-button wide">
+            BEGIN RESET
+          </button>
+        </div>
+      </section>
+
+      <!-- ACTIVE RESET SCREEN -->
+      <section id="active-screen" class="screen">
+        <div class="active-reset">
+          <div class="active-label">RESETTING</div>
+
+          <div class="timer-wrapper">
+            <div class="progress-ring">
+              <svg viewBox="0 0 240 240">
+                <circle class="ring-background" cx="120" cy="120" r="108" />
+
+                <circle
+                  id="progress-circle"
+                  class="ring-progress"
+                  cx="120"
+                  cy="120"
+                  r="108"
+                />
+              </svg>
+
+              <div class="timer-text" id="timer-display">20:00</div>
+            </div>
+          </div>
+
+          <div class="now-playing">
+            <span>♫</span>
+
+            <div>
+              <strong>Piano Evening</strong>
+              <small id="playing-status">Playing</small>
+            </div>
+          </div>
+
+          <div class="active-controls">
+            <button
+              id="pause-button"
+              class="pause-button"
+              aria-label="Pause reset"
+            >
+              Ⅱ
+            </button>
+
+            <button id="end-reset-button" class="text-button">End reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPLETE SCREEN -->
+      <section id="complete-screen" class="screen">
+        <div class="complete-content">
+          <div class="complete-icon">✓</div>
+
+          <p id="complete-duration" class="eyebrow">20 MINUTES</p>
+
+          <h1>Reset complete.</h1>
+
+          <p class="complete-message">Welcome back.</p>
+
+          <button id="done-button" class="primary-button wide">DONE</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- AUDIO -->
+    <audio id="reset-music" preload="auto">
+      <source src="assets/audio/reset-music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
