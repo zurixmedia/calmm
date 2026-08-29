@@ -2,10 +2,11 @@
    STILL V1
 ======================================== */
 
-const PLAYLIST = [
-  "assets/audio/carefree.mp3",
-  "assets/audio/spring-flowers.mp3",
-  "assets/audio/sleep-music.mp3",
+const TRACKS = [
+  { src: "assets/audio/a million dreams.mp3", title: "A Million Dreams" },
+  { src: "assets/audio/sleep-music.mp3", title: "Sleep Music" },
+  { src: "assets/audio/spring-flowers.mp3", title: "Spring Flowers" },
+  { src: "assets/audio/the greatest show.mp3", title: "The Greatest Show" },
 ];
 
 const DEFAULT_MUSIC_VOLUME = 0.45;
@@ -23,6 +24,7 @@ const state = {
   isPaused: false,
   sessionId: 0,
   currentTrackIndex: 0,
+  currentTrackTitle: "",
   trackFailureCount: 0,
   wakeContext: null,
   wakeOscillator: null,
@@ -55,6 +57,7 @@ const pauseButton = document.getElementById("pause-button");
 const endResetButton = document.getElementById("end-reset-button");
 const doneButton = document.getElementById("done-button");
 const playingStatus = document.getElementById("playing-status");
+const nowPlayingTrack = document.querySelector(".now-playing strong");
 const musicPlayer = document.getElementById("reset-music");
 
 musicPlayer.preload = "auto";
@@ -107,6 +110,11 @@ function setPlayingStatus(text) {
   playingStatus.textContent = text;
 }
 
+function updateNowPlaying(title) {
+  state.currentTrackTitle = title;
+  nowPlayingTrack.textContent = title || "";
+}
+
 function updatePauseButton(isPaused) {
   pauseButton.textContent = isPaused ? "▶" : "Ⅱ";
 }
@@ -133,6 +141,33 @@ function updateProgress() {
   progressCircle.style.strokeDashoffset = offset;
 }
 
+function stopTimerLoop() {
+  clearInterval(state.timer);
+  state.timer = null;
+}
+
+function startTimerLoop(sessionId) {
+  stopTimerLoop();
+
+  state.timer = setInterval(() => {
+    if (
+      sessionId !== state.sessionId ||
+      !state.isRunning ||
+      state.isPaused
+    ) {
+      return;
+    }
+
+    state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
+    updateTimerDisplay();
+    updateProgress();
+
+    if (state.remainingSeconds === 0) {
+      finishReset(sessionId);
+    }
+  }, 1000);
+}
+
 function setDuration(minutes) {
   state.duration = minutes;
   state.remainingSeconds = minutes * 60;
@@ -144,16 +179,27 @@ function setDuration(minutes) {
   updateProgress();
 }
 
-function normalizeTrackIndex(index) {
-  return (index + PLAYLIST.length) % PLAYLIST.length;
+function pickRandomTrackIndex(excludedIndex = null) {
+  const candidates = TRACKS.map((_, index) => index).filter(
+    (index) => index !== excludedIndex,
+  );
+
+  const pool =
+    candidates.length > 0 ? candidates : TRACKS.map((_, index) => index);
+
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 
 function loadTrack(index) {
-  state.currentTrackIndex = normalizeTrackIndex(index);
+  const track = TRACKS[index];
 
-  musicPlayer.src = PLAYLIST[state.currentTrackIndex];
+  state.currentTrackIndex = index;
+  state.trackFailureCount = 0;
+
+  musicPlayer.src = track.src;
   musicPlayer.load();
   musicPlayer.volume = DEFAULT_MUSIC_VOLUME;
+  updateNowPlaying(track.title);
 }
 
 function playCurrentTrack() {
@@ -166,28 +212,47 @@ function playCurrentTrack() {
   }
 }
 
-function stopMusic(resetToFirstTrack = true) {
+function playTrack(index) {
+  loadTrack(index);
+  playCurrentTrack();
+}
+
+function playRandomTrack(excludedIndex = null) {
+  const nextIndex = pickRandomTrackIndex(excludedIndex);
+  playTrack(nextIndex);
+}
+
+function stopMusic(clearSource = true) {
   cancelAnimationFrame(state.fadeFrame);
   state.fadeFrame = null;
 
   musicPlayer.pause();
   musicPlayer.volume = DEFAULT_MUSIC_VOLUME;
 
-  if (resetToFirstTrack) {
-    loadTrack(0);
-    state.trackFailureCount = 0;
-  } else {
-    try {
-      musicPlayer.currentTime = 0;
-    } catch {
-      // Ignore if the source is not ready yet.
-    }
-
+  if (clearSource) {
     musicPlayer.removeAttribute("src");
     musicPlayer.load();
-    state.currentTrackIndex = 0;
-    state.trackFailureCount = 0;
   }
+
+  state.currentTrackIndex = -1;
+  state.currentTrackTitle = "";
+  state.trackFailureCount = 0;
+  updateNowPlaying("");
+}
+
+function handleTrackFailure(excludedIndex) {
+  if (!state.isRunning || state.isPaused) {
+    return;
+  }
+
+  state.trackFailureCount += 1;
+
+  if (state.trackFailureCount >= TRACKS.length) {
+    stopMusic(true);
+    return;
+  }
+
+  playRandomTrack(excludedIndex);
 }
 
 function stopWakeChime() {
@@ -306,8 +371,7 @@ function playWakeChime(sessionId) {
 }
 
 function resetSessionToHome() {
-  clearInterval(state.timer);
-  state.timer = null;
+  stopTimerLoop();
 
   state.isRunning = false;
   state.isPaused = false;
@@ -325,34 +389,12 @@ function resetSessionToHome() {
    AUDIO EVENTS
 ======================================== */
 
-function advanceTrack(isFailure = false) {
-  if (!state.isRunning || state.isPaused) {
-    return;
-  }
-
-  if (isFailure) {
-    state.trackFailureCount += 1;
-
-    if (state.trackFailureCount >= PLAYLIST.length) {
-      stopMusic(false);
-      return;
-    }
-  } else {
-    state.trackFailureCount = 0;
-  }
-
-  const nextTrackIndex = normalizeTrackIndex(state.currentTrackIndex + 1);
-
-  loadTrack(nextTrackIndex);
-  playCurrentTrack();
-}
-
 musicPlayer.addEventListener("ended", () => {
   if (!state.isRunning || state.isPaused) {
     return;
   }
 
-  advanceTrack(false);
+  playRandomTrack(state.currentTrackIndex);
 });
 
 musicPlayer.addEventListener("error", () => {
@@ -360,7 +402,7 @@ musicPlayer.addEventListener("error", () => {
     return;
   }
 
-  advanceTrack(true);
+  handleTrackFailure(state.currentTrackIndex);
 });
 
 musicPlayer.addEventListener("playing", () => {
@@ -381,8 +423,7 @@ async function finishReset(sessionId) {
     return;
   }
 
-  clearInterval(state.timer);
-  state.timer = null;
+  stopTimerLoop();
 
   state.isRunning = false;
   state.isPaused = false;
@@ -493,8 +534,7 @@ beginResetButton.addEventListener("click", () => {
 
   showScreen(screens.active);
 
-  loadTrack(0);
-  playCurrentTrack();
+  playRandomTrack();
 
   if (state.wakeContext && state.wakeContext.state === "suspended") {
     state.wakeContext.resume().catch(() => {
@@ -511,19 +551,7 @@ beginResetButton.addEventListener("click", () => {
 
   const sessionId = state.sessionId;
 
-  state.timer = setInterval(() => {
-    if (sessionId !== state.sessionId || !state.isRunning || state.isPaused) {
-      return;
-    }
-
-    state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
-    updateTimerDisplay();
-    updateProgress();
-
-    if (state.remainingSeconds === 0) {
-      finishReset(sessionId);
-    }
-  }, 1000);
+  startTimerLoop(sessionId);
 });
 
 pauseButton.addEventListener("click", () => {
@@ -539,24 +567,11 @@ pauseButton.addEventListener("click", () => {
 
     const sessionId = state.sessionId;
 
-    state.timer = setInterval(() => {
-      if (sessionId !== state.sessionId || !state.isRunning || state.isPaused) {
-        return;
-      }
-
-      state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
-      updateTimerDisplay();
-      updateProgress();
-
-      if (state.remainingSeconds === 0) {
-        finishReset(sessionId);
-      }
-    }, 1000);
+    startTimerLoop(sessionId);
     return;
   }
 
-  clearInterval(state.timer);
-  state.timer = null;
+  stopTimerLoop();
 
   state.isPaused = true;
   updatePauseButton(true);
