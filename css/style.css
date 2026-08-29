@@ -1,5 +1,5 @@
 /* ========================================
-   STILL — V1
+   STILL
    Design System
 ======================================== */
 
@@ -119,6 +119,7 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .logo {
@@ -128,32 +129,33 @@ button:focus-visible {
   letter-spacing: 0.22em;
 }
 
-.icon-button,
 .back-button {
-  width: 42px;
+  min-width: 74px;
   height: 42px;
+  padding: 0 14px;
 
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
   background: transparent;
   color: var(--text-secondary);
 
-  border-radius: 50%;
+  border-radius: 999px;
 
   transition:
     background var(--transition),
     color var(--transition);
 }
 
-.icon-button:hover,
 .back-button:hover {
   background: var(--surface);
   color: var(--text-primary);
 }
 
 .header-spacer {
-  width: 42px;
+  min-width: 74px;
+  height: 42px;
 }
 
 /* ========================================
@@ -252,57 +254,23 @@ button:focus-visible {
 }
 
 /* ========================================
-   DURATION OPTIONS
+   FLOW CONTENT
 ======================================== */
 
-.duration-options {
-  display: flex;
-  align-items: center;
-
-  gap: 8px;
-
-  margin-top: 24px;
-}
-
-.duration-button,
-.setup-duration {
-  padding: 9px 14px;
-
-  border-radius: 999px;
-
-  background: transparent;
-  color: var(--text-muted);
-
-  font-size: 13px;
-
-  transition:
-    background var(--transition),
-    color var(--transition);
-}
-
-.duration-button:hover,
-.setup-duration:hover {
-  color: var(--text-primary);
-  background: var(--surface);
-}
-
-.duration-button.selected,
-.setup-duration.selected {
-  background: var(--surface);
-  color: var(--accent);
-}
-
-/* ========================================
-   SETUP
-======================================== */
-
-.setup-content {
+.flow-content {
   width: 100%;
-  max-width: 500px;
+  max-width: 620px;
 
   margin: 0 auto;
+  padding-top: 11vh;
 
-  padding-top: 15vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 28px;
+
+  text-align: center;
 }
 
 .eyebrow {
@@ -314,101 +282,132 @@ button:focus-visible {
   letter-spacing: 0.18em;
 }
 
-.setup-content h1 {
-  margin-top: 12px;
+.flow-content h1 {
+  max-width: 14ch;
 
-  font-size: 36px;
+  font-size: clamp(32px, 7vw, 44px);
   font-weight: 400;
 
-  letter-spacing: -0.03em;
-}
-
-.large-duration {
-  margin-top: 32px;
-
-  font-size: 72px;
-  font-weight: 400;
-
-  letter-spacing: -0.05em;
-
-  font-variant-numeric: tabular-nums;
-}
-
-.setup-durations {
-  display: flex;
-  gap: 8px;
-
-  margin-top: 24px;
-}
-
-.setup-duration {
-  background: var(--surface);
-
-  padding: 12px 20px;
-
-  border-radius: 999px;
-}
-
-.setup-duration.selected {
-  background: var(--accent);
-  color: var(--background);
+  letter-spacing: -0.04em;
 }
 
 /* ========================================
-   MUSIC CARD
+   CHOICES
 ======================================== */
 
-.music-card {
-  margin-top: 48px;
+.choice-grid {
+  width: 100%;
 
-  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.mood-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.reason-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.duration-grid {
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+}
+
+.choice-card {
+  min-height: 72px;
+  padding: 18px 16px;
 
   display: flex;
   align-items: center;
-
-  gap: 14px;
+  justify-content: center;
 
   border: 1px solid var(--border);
   border-radius: var(--radius-medium);
-
-  background: rgba(21, 28, 30, 0.7);
-}
-
-.music-icon {
-  width: 44px;
-  height: 44px;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 12px;
-
   background: var(--surface);
+  color: var(--text-primary);
 
-  color: var(--accent);
+  text-align: center;
 
-  font-size: 20px;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
 }
 
-.music-card div:last-child {
+.choice-card:hover {
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+.choice-card.selected {
+  border-color: var(--accent);
+  background: rgba(168, 197, 192, 0.12);
+  color: var(--accent);
+}
+
+.duration-card {
+  min-height: 58px;
+  border-radius: 999px;
+  padding: 14px 12px;
+}
+
+/* ========================================
+   RECOMMENDATION
+======================================== */
+
+.recommendation-content {
+  max-width: 560px;
+}
+
+.summary-card {
+  width: 100%;
+  padding: 22px;
+
   display: flex;
   flex-direction: column;
+  gap: 12px;
 
-  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: rgba(21, 28, 30, 0.76);
+  text-align: left;
 }
 
-.music-card strong {
-  font-size: 14px;
+.summary-line {
+  color: var(--text-primary);
+
+  font-size: 15px;
+  line-height: 1.55;
 }
 
-.music-card span {
+.summary-line:first-child {
+  color: var(--text-primary);
+
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.summary-line:nth-child(2) {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.summary-line:nth-child(3) {
   color: var(--text-secondary);
-
-  font-size: 12px;
 }
 
-.music-card + .primary-button {
-  margin-top: 24px;
+.summary-line:nth-child(4) {
+  color: var(--text-secondary);
+}
+
+.summary-line:nth-child(5) {
+  color: var(--text-muted);
+}
+
+.recommendation-content .primary-button {
+  margin-top: 4px;
 }
 
 /* ========================================
@@ -671,19 +670,33 @@ button:focus-visible {
     margin-bottom: 44px;
   }
 
-  .setup-content {
-    padding-top: 10vh;
+  .flow-content {
+    padding-top: 9vh;
+    gap: 24px;
   }
 
-  .large-duration {
-    font-size: 60px;
+  .flow-content h1 {
+    font-size: clamp(30px, 8vw, 38px);
   }
 
-  .setup-durations {
-    width: 100%;
+  .mood-grid,
+  .reason-grid {
+    grid-template-columns: 1fr;
   }
 
-  .setup-duration {
-    flex: 1;
+  .duration-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .choice-card {
+    min-height: 68px;
+  }
+
+  .summary-card {
+    padding: 18px;
+  }
+
+  .primary-button.wide {
+    max-width: none;
   }
 }

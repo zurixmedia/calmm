@@ -6,12 +6,12 @@
 
     <meta
       name="description"
-      content="Still — take a moment. Reset with calming music and a gentle timer."
+      content="Still - take a moment. Reset with calming music and a gentle timer."
     />
 
     <meta name="theme-color" content="#0D1112" />
 
-    <title>Still — 20 Minute Reset</title>
+    <title>Still - Reset</title>
 
     <link rel="stylesheet" href="css/style.css" />
     <link rel="manifest" href="manifest.json" />
@@ -24,13 +24,7 @@
         <header class="topbar">
           <div class="logo">STILL</div>
 
-          <button
-            class="icon-button"
-            id="settings-button"
-            aria-label="Open settings"
-          >
-            ⚙
-          </button>
+          <div class="header-spacer" aria-hidden="true"></div>
         </header>
 
         <div class="home-content">
@@ -41,62 +35,142 @@
           </div>
 
           <button id="start-button" class="primary-button">
-            <span>20 MIN</span>
+            <span>START</span>
             <small>RESET</small>
           </button>
+        </div>
+      </section>
 
-          <div class="duration-options" aria-label="Choose reset duration">
-            <button class="duration-button" data-duration="5">5 min</button>
+      <!-- MOOD SCREEN -->
+      <section id="mood-screen" class="screen">
+        <header class="topbar">
+          <button class="back-button" id="mood-back-button" aria-label="Go back">
+            Back
+          </button>
 
-            <button class="duration-button" data-duration="10">10 min</button>
+          <div class="logo">STILL</div>
 
-            <button class="duration-button selected" data-duration="20">
+          <div class="header-spacer" aria-hidden="true"></div>
+        </header>
+
+        <div class="flow-content">
+          <p class="eyebrow">YOUR RESET</p>
+
+          <h1>How are you feeling right now?</h1>
+
+          <div id="mood-options" class="choice-grid mood-grid" aria-label="Choose your mood">
+            <button class="choice-card mood-card" data-mood="Calm" type="button">Calm</button>
+            <button class="choice-card mood-card" data-mood="Stressed" type="button">Stressed</button>
+            <button class="choice-card mood-card" data-mood="Low" type="button">Low</button>
+            <button class="choice-card mood-card" data-mood="Frustrated" type="button">Frustrated</button>
+            <button class="choice-card mood-card" data-mood="Tired" type="button">Tired</button>
+            <button class="choice-card mood-card" data-mood="Bored" type="button">Bored</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- REASON SCREEN -->
+      <section id="reason-screen" class="screen">
+        <header class="topbar">
+          <button
+            class="back-button"
+            id="reason-back-button"
+            aria-label="Go back"
+          >
+            Back
+          </button>
+
+          <div class="logo">STILL</div>
+
+          <div class="header-spacer" aria-hidden="true"></div>
+        </header>
+
+        <div class="flow-content">
+          <p class="eyebrow">YOUR RESET</p>
+
+          <h1 id="reason-question">What's weighing on you?</h1>
+
+          <div
+            id="reason-options"
+            class="choice-grid reason-grid"
+            aria-label="Choose your reason"
+            aria-live="polite"
+          ></div>
+        </div>
+      </section>
+
+      <!-- DURATION SCREEN -->
+      <section id="duration-screen" class="screen">
+        <header class="topbar">
+          <button
+            class="back-button"
+            id="duration-back-button"
+            aria-label="Go back"
+          >
+            Back
+          </button>
+
+          <div class="logo">STILL</div>
+
+          <div class="header-spacer" aria-hidden="true"></div>
+        </header>
+
+        <div class="flow-content">
+          <p class="eyebrow">YOUR RESET</p>
+
+          <h1>How much time do you have?</h1>
+
+          <div
+            id="duration-options"
+            class="choice-grid duration-grid"
+            aria-label="Choose a duration"
+          >
+            <button class="choice-card duration-card" data-duration="5" type="button">
+              5 min
+            </button>
+
+            <button class="choice-card duration-card" data-duration="10" type="button">
+              10 min
+            </button>
+
+            <button class="choice-card duration-card" data-duration="20" type="button">
               20 min
+            </button>
+
+            <button class="choice-card duration-card" data-duration="30" type="button">
+              30 min
             </button>
           </div>
         </div>
       </section>
 
-      <!-- RESET SETUP SCREEN -->
-      <section id="setup-screen" class="screen">
+      <!-- RECOMMENDATION SCREEN -->
+      <section id="recommendation-screen" class="screen">
         <header class="topbar">
           <button
             class="back-button"
-            id="setup-back-button"
+            id="recommendation-back-button"
             aria-label="Go back"
           >
-            ←
+            Back
           </button>
 
           <div class="logo">STILL</div>
 
-          <div class="header-spacer"></div>
+          <div class="header-spacer" aria-hidden="true"></div>
         </header>
 
-        <div class="setup-content">
+        <div class="flow-content recommendation-content">
           <p class="eyebrow">YOUR RESET</p>
 
-          <h1>How long?</h1>
+          <h1>Your reset is ready.</h1>
 
-          <div id="selected-duration" class="large-duration">20:00</div>
-
-          <div class="setup-durations">
-            <button class="setup-duration" data-duration="5">5 min</button>
-
-            <button class="setup-duration" data-duration="10">10 min</button>
-
-            <button class="setup-duration selected" data-duration="20">
-              20 min
-            </button>
-          </div>
-
-          <div class="music-card">
-            <div class="music-icon">♫</div>
-
-            <div>
-              <strong>Piano Evening</strong>
-              <span>Soft instrumental</span>
-            </div>
+          <div class="summary-card" aria-live="polite">
+            <p id="recommendation-line-1" class="summary-line"></p>
+            <p id="recommendation-line-2" class="summary-line"></p>
+            <p id="recommendation-line-3" class="summary-line"></p>
+            <p id="recommendation-line-4" class="summary-line"></p>
+            <p id="recommendation-line-5" class="summary-line"></p>
           </div>
 
           <button id="begin-reset-button" class="primary-button wide">
@@ -129,7 +203,7 @@
           </div>
 
           <div class="now-playing">
-            <span>♫</span>
+            <span>♪</span>
 
             <div>
               <strong>Piano Evening</strong>
@@ -143,7 +217,7 @@
               class="pause-button"
               aria-label="Pause reset"
             >
-              Ⅱ
+              ||
             </button>
 
             <button id="end-reset-button" class="text-button">End reset</button>
