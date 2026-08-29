@@ -1,6 +1,15 @@
 /* ========================================
-   STILL — V1
+   STILL V1
 ======================================== */
+
+const PLAYLIST = [
+  "assets/audio/carefree.mp3",
+  "assets/audio/spring-flowers.mp3",
+  "assets/audio/sleep-music.mp3",
+];
+
+const DEFAULT_MUSIC_VOLUME = 0.45;
+const FADE_OUT_DURATION = 1800;
 
 /* ========================================
    STATE
@@ -12,6 +21,13 @@ const state = {
   timer: null,
   isRunning: false,
   isPaused: false,
+  sessionId: 0,
+  currentTrackIndex: 0,
+  trackFailureCount: 0,
+  wakeContext: null,
+  wakeOscillator: null,
+  wakeGain: null,
+  fadeFrame: null,
 };
 
 /* ========================================
@@ -26,30 +42,23 @@ const screens = {
 };
 
 const currentTime = document.getElementById("current-time");
-
 const startButton = document.getElementById("start-button");
-
 const durationButtons = document.querySelectorAll(".duration-button");
-
 const setupDurationButtons = document.querySelectorAll(".setup-duration");
-
 const selectedDuration = document.getElementById("selected-duration");
-
 const setupBackButton = document.getElementById("setup-back-button");
-
 const beginResetButton = document.getElementById("begin-reset-button");
-
 const timerDisplay = document.getElementById("timer-display");
-
 const progressCircle = document.getElementById("progress-circle");
-
 const completeDuration = document.getElementById("complete-duration");
-
 const pauseButton = document.getElementById("pause-button");
-
 const endResetButton = document.getElementById("end-reset-button");
-
 const doneButton = document.getElementById("done-button");
+const playingStatus = document.getElementById("playing-status");
+const musicPlayer = document.getElementById("reset-music");
+
+musicPlayer.preload = "auto";
+musicPlayer.volume = DEFAULT_MUSIC_VOLUME;
 
 /* ========================================
    SCREEN NAVIGATION
@@ -77,12 +86,52 @@ function updateClock() {
 }
 
 updateClock();
-
 setInterval(updateClock, 1000);
 
 /* ========================================
-   DURATION
+   HELPERS
 ======================================== */
+
+function formatTime(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function updateTimerDisplay() {
+  timerDisplay.textContent = formatTime(state.remainingSeconds);
+}
+
+function setPlayingStatus(text) {
+  playingStatus.textContent = text;
+}
+
+function updatePauseButton(isPaused) {
+  pauseButton.textContent = isPaused ? "▶" : "Ⅱ";
+}
+
+function updateDurationButtons() {
+  durationButtons.forEach((button) => {
+    const duration = Number(button.dataset.duration);
+    button.classList.toggle("selected", duration === state.duration);
+  });
+
+  setupDurationButtons.forEach((button) => {
+    const duration = Number(button.dataset.duration);
+    button.classList.toggle("selected", duration === state.duration);
+  });
+}
+
+function updateProgress() {
+  const totalSeconds = state.duration * 60;
+  const circumference = 2 * Math.PI * 108;
+  const progress = totalSeconds > 0 ? state.remainingSeconds / totalSeconds : 0;
+  const offset = circumference * (1 - progress);
+
+  progressCircle.style.strokeDasharray = circumference;
+  progressCircle.style.strokeDashoffset = offset;
+}
 
 function setDuration(minutes) {
   state.duration = minutes;
@@ -95,26 +144,314 @@ function setDuration(minutes) {
   updateProgress();
 }
 
-function updateDurationButtons() {
-  durationButtons.forEach((button) => {
-    const duration = Number(button.dataset.duration);
+function normalizeTrackIndex(index) {
+  return (index + PLAYLIST.length) % PLAYLIST.length;
+}
 
-    button.classList.toggle("selected", duration === state.duration);
-  });
+function loadTrack(index) {
+  state.currentTrackIndex = normalizeTrackIndex(index);
 
-  setupDurationButtons.forEach((button) => {
-    const duration = Number(button.dataset.duration);
+  musicPlayer.src = PLAYLIST[state.currentTrackIndex];
+  musicPlayer.load();
+  musicPlayer.volume = DEFAULT_MUSIC_VOLUME;
+}
 
-    button.classList.toggle("selected", duration === state.duration);
+function playCurrentTrack() {
+  const playPromise = musicPlayer.play();
+
+  if (playPromise && typeof playPromise.catch === "function") {
+    playPromise.catch(() => {
+      // Load or playback failures are handled by the audio error event.
+    });
+  }
+}
+
+function stopMusic(resetToFirstTrack = true) {
+  cancelAnimationFrame(state.fadeFrame);
+  state.fadeFrame = null;
+
+  musicPlayer.pause();
+  musicPlayer.volume = DEFAULT_MUSIC_VOLUME;
+
+  if (resetToFirstTrack) {
+    loadTrack(0);
+    state.trackFailureCount = 0;
+  } else {
+    try {
+      musicPlayer.currentTime = 0;
+    } catch {
+      // Ignore if the source is not ready yet.
+    }
+
+    musicPlayer.removeAttribute("src");
+    musicPlayer.load();
+    state.currentTrackIndex = 0;
+    state.trackFailureCount = 0;
+  }
+}
+
+function stopWakeChime() {
+  if (state.wakeOscillator) {
+    try {
+      state.wakeOscillator.onended = null;
+      state.wakeOscillator.stop();
+    } catch {
+      // Ignore oscillator shutdown errors.
+    }
+
+    try {
+      state.wakeOscillator.disconnect();
+    } catch {
+      // Ignore disconnect issues.
+    }
+
+    state.wakeOscillator = null;
+  }
+
+  if (state.wakeGain) {
+    try {
+      state.wakeGain.disconnect();
+    } catch {
+      // Ignore disconnect issues.
+    }
+
+    state.wakeGain = null;
+  }
+
+  if (state.wakeContext) {
+    const context = state.wakeContext;
+    state.wakeContext = null;
+    context.close().catch(() => {
+      // Ignore close failures.
+    });
+  }
+}
+
+function ensureWakeContext() {
+  const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextCtor) {
+    return null;
+  }
+
+  if (state.wakeContext && state.wakeContext.state !== "closed") {
+    return state.wakeContext;
+  }
+
+  state.wakeContext = new AudioContextCtor();
+  return state.wakeContext;
+}
+
+function playWakeChime(sessionId) {
+  return new Promise((resolve) => {
+    if (sessionId !== state.sessionId) {
+      resolve();
+      return;
+    }
+
+    const context = ensureWakeContext();
+
+    if (!context) {
+      resolve();
+      return;
+    }
+
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+
+    state.wakeOscillator = oscillator;
+    state.wakeGain = gain;
+
+    oscillator.type = "sine";
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+
+    const startTime = context.currentTime + 0.05;
+    const endTime = startTime + 1.1;
+
+    oscillator.frequency.setValueAtTime(523.25, startTime);
+    oscillator.frequency.setValueAtTime(659.25, startTime + 0.36);
+    oscillator.frequency.setValueAtTime(783.99, startTime + 0.72);
+
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.exponentialRampToValueAtTime(0.05, startTime + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, endTime);
+
+    oscillator.onended = () => {
+      stopWakeChime();
+      resolve();
+    };
+
+    context
+      .resume()
+      .catch(() => {
+        // If the browser refuses to resume, we still try to play.
+      })
+      .finally(() => {
+        if (sessionId !== state.sessionId) {
+          stopWakeChime();
+          resolve();
+          return;
+        }
+
+        try {
+          oscillator.start(startTime);
+          oscillator.stop(endTime);
+        } catch {
+          stopWakeChime();
+          resolve();
+        }
+      });
   });
 }
+
+function resetSessionToHome() {
+  clearInterval(state.timer);
+  state.timer = null;
+
+  state.isRunning = false;
+  state.isPaused = false;
+
+  stopWakeChime();
+  stopMusic(true);
+  updatePauseButton(false);
+  setPlayingStatus("Playing");
+
+  setDuration(state.duration);
+  showScreen(screens.home);
+}
+
+/* ========================================
+   AUDIO EVENTS
+======================================== */
+
+function advanceTrack(isFailure = false) {
+  if (!state.isRunning || state.isPaused) {
+    return;
+  }
+
+  if (isFailure) {
+    state.trackFailureCount += 1;
+
+    if (state.trackFailureCount >= PLAYLIST.length) {
+      stopMusic(false);
+      return;
+    }
+  } else {
+    state.trackFailureCount = 0;
+  }
+
+  const nextTrackIndex = normalizeTrackIndex(state.currentTrackIndex + 1);
+
+  loadTrack(nextTrackIndex);
+  playCurrentTrack();
+}
+
+musicPlayer.addEventListener("ended", () => {
+  if (!state.isRunning || state.isPaused) {
+    return;
+  }
+
+  advanceTrack(false);
+});
+
+musicPlayer.addEventListener("error", () => {
+  if (!state.isRunning || state.isPaused) {
+    return;
+  }
+
+  advanceTrack(true);
+});
+
+musicPlayer.addEventListener("playing", () => {
+  if (!state.isRunning || state.isPaused) {
+    return;
+  }
+
+  state.trackFailureCount = 0;
+  setPlayingStatus("Playing");
+});
+
+/* ========================================
+   TIMER LOOP
+======================================== */
+
+async function finishReset(sessionId) {
+  if (sessionId !== state.sessionId) {
+    return;
+  }
+
+  clearInterval(state.timer);
+  state.timer = null;
+
+  state.isRunning = false;
+  state.isPaused = false;
+
+  updatePauseButton(false);
+  setPlayingStatus("Playing");
+
+  await fadeMusicOut(sessionId);
+
+  if (sessionId !== state.sessionId) {
+    return;
+  }
+
+  await playWakeChime(sessionId);
+
+  if (sessionId !== state.sessionId) {
+    return;
+  }
+
+  completeDuration.textContent = `${state.duration} MINUTES`;
+  showScreen(screens.complete);
+}
+
+function fadeMusicOut(sessionId) {
+  return new Promise((resolve) => {
+    if (sessionId !== state.sessionId) {
+      resolve();
+      return;
+    }
+
+    if (musicPlayer.paused) {
+      stopMusic(true);
+      resolve();
+      return;
+    }
+
+    const startVolume = musicPlayer.volume;
+    const startTime = performance.now();
+
+    const step = (now) => {
+      if (sessionId !== state.sessionId) {
+        resolve();
+        return;
+      }
+
+      const progress = Math.min((now - startTime) / FADE_OUT_DURATION, 1);
+      musicPlayer.volume = Math.max(0, startVolume * (1 - progress));
+
+      if (progress < 1) {
+        state.fadeFrame = requestAnimationFrame(step);
+        return;
+      }
+
+      stopMusic(true);
+      resolve();
+    };
+
+    state.fadeFrame = requestAnimationFrame(step);
+  });
+}
+
+/* ========================================
+   USER ACTIONS
+======================================== */
 
 durationButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const duration = Number(button.dataset.duration);
-
     setDuration(duration);
-
     showScreen(screens.setup);
   });
 });
@@ -122,52 +459,9 @@ durationButtons.forEach((button) => {
 setupDurationButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const duration = Number(button.dataset.duration);
-
     setDuration(duration);
   });
 });
-
-/* ========================================
-   TIMER DISPLAY
-======================================== */
-
-function formatTime(totalSeconds) {
-  const minutes = Math.floor(totalSeconds / 60);
-
-  const seconds = totalSeconds % 60;
-
-  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-}
-
-function updateTimerDisplay() {
-  timerDisplay.textContent = formatTime(state.remainingSeconds);
-}
-
-/* ========================================
-   PROGRESS RING
-======================================== */
-
-const radius = 108;
-
-const circumference = 2 * Math.PI * radius;
-
-progressCircle.style.strokeDasharray = circumference;
-
-function updateProgress() {
-  const totalSeconds = state.duration * 60;
-
-  const progress = state.remainingSeconds / totalSeconds;
-
-  const offset = circumference * (1 - progress);
-
-  progressCircle.style.strokeDashoffset = offset;
-}
-
-updateProgress();
-
-/* ========================================
-   SETUP NAVIGATION
-======================================== */
 
 startButton.addEventListener("click", () => {
   showScreen(screens.setup);
@@ -177,116 +471,113 @@ setupBackButton.addEventListener("click", () => {
   showScreen(screens.home);
 });
 
-/* ========================================
-   BEGIN RESET
-======================================== */
-
 beginResetButton.addEventListener("click", () => {
-  startReset();
-});
+  if (state.isRunning) {
+    return;
+  }
 
-function startReset() {
-  clearInterval(state.timer);
+  stopWakeChime();
+  cancelAnimationFrame(state.fadeFrame);
+  state.fadeFrame = null;
 
-  state.remainingSeconds = state.duration * 60;
-
+  state.sessionId += 1;
   state.isRunning = true;
   state.isPaused = false;
+  state.trackFailureCount = 0;
+  state.remainingSeconds = state.duration * 60;
 
   updateTimerDisplay();
   updateProgress();
+  updatePauseButton(false);
+  setPlayingStatus("Playing");
 
   showScreen(screens.active);
 
-  state.timer = setInterval(() => {
-    state.remainingSeconds--;
+  loadTrack(0);
+  playCurrentTrack();
 
+  if (state.wakeContext && state.wakeContext.state === "suspended") {
+    state.wakeContext.resume().catch(() => {
+      // The chime still has a later fallback if the resume call fails now.
+    });
+  } else {
+    ensureWakeContext();
+    if (state.wakeContext) {
+      state.wakeContext.resume().catch(() => {
+        // The chime will still attempt to play when the timer completes.
+      });
+    }
+  }
+
+  const sessionId = state.sessionId;
+
+  state.timer = setInterval(() => {
+    if (sessionId !== state.sessionId || !state.isRunning || state.isPaused) {
+      return;
+    }
+
+    state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
     updateTimerDisplay();
     updateProgress();
 
-    if (state.remainingSeconds <= 0) {
-      finishReset();
+    if (state.remainingSeconds === 0) {
+      finishReset(sessionId);
     }
   }, 1000);
-}
-
-/* ========================================
-   PAUSE
-======================================== */
+});
 
 pauseButton.addEventListener("click", () => {
-  if (state.isPaused) {
-    resumeReset();
-  } else {
-    pauseReset();
+  if (!state.isRunning) {
+    return;
   }
-});
 
-function pauseReset() {
+  if (state.isPaused) {
+    state.isPaused = false;
+    updatePauseButton(false);
+    setPlayingStatus("Playing");
+    playCurrentTrack();
+
+    const sessionId = state.sessionId;
+
+    state.timer = setInterval(() => {
+      if (sessionId !== state.sessionId || !state.isRunning || state.isPaused) {
+        return;
+      }
+
+      state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
+      updateTimerDisplay();
+      updateProgress();
+
+      if (state.remainingSeconds === 0) {
+        finishReset(sessionId);
+      }
+    }, 1000);
+    return;
+  }
+
   clearInterval(state.timer);
+  state.timer = null;
 
   state.isPaused = true;
-
-  pauseButton.textContent = "▶";
-
-  document.getElementById("playing-status").textContent = "Paused";
-}
-
-function resumeReset() {
-  state.isPaused = false;
-
-  pauseButton.textContent = "Ⅱ";
-
-  document.getElementById("playing-status").textContent = "Playing";
-
-  state.timer = setInterval(() => {
-    state.remainingSeconds--;
-
-    updateTimerDisplay();
-    updateProgress();
-
-    if (state.remainingSeconds <= 0) {
-      finishReset();
-    }
-  }, 1000);
-}
-
-/* ========================================
-   END RESET
-======================================== */
+  updatePauseButton(true);
+  setPlayingStatus("Paused");
+  musicPlayer.pause();
+});
 
 endResetButton.addEventListener("click", () => {
-  clearInterval(state.timer);
-
-  state.isRunning = false;
-  state.isPaused = false;
-
-  setDuration(state.duration);
-
-  showScreen(screens.home);
+  state.sessionId += 1;
+  resetSessionToHome();
 });
-
-/* ========================================
-   FINISH
-======================================== */
-
-function finishReset() {
-  clearInterval(state.timer);
-
-  state.isRunning = false;
-  state.isPaused = false;
-
-  completeDuration.textContent = `${state.duration} MINUTES`;
-
-  showScreen(screens.complete);
-}
-
-/* ========================================
-   DONE
-======================================== */
 
 doneButton.addEventListener("click", () => {
-  setDuration(state.duration);
-
-  showScreen(screens.home);
+  state.sessionId += 1;
+  resetSessionToHome();
 });
+
+/* ========================================
+   INITIAL STATE
+======================================== */
+
+setDuration(state.duration);
+updatePauseButton(false);
+setPlayingStatus("Playing");
