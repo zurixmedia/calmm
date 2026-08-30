@@ -82,6 +82,16 @@ const MOOD_LIBRARY = {
   },
 };
 
+const AUDIO_LIBRARY_PATHS = {
+  uplifting: "assets/audio/Uplifting/",
+};
+
+const UPLIFTING_LIBRARY = {
+  folder: "Uplifting",
+  path: AUDIO_LIBRARY_PATHS.uplifting,
+  tracks: [],
+};
+
 const REASON_LIBRARY = {
   Stressed: {
     question: "What's weighing on you?",
@@ -306,6 +316,10 @@ const FADE_OUT_DURATION = 1800;
 const PROGRESS_RADIUS = 108;
 const PROGRESS_CIRCUMFERENCE = 2 * Math.PI * PROGRESS_RADIUS;
 const TEST_MODE = new URLSearchParams(window.location.search).has("phaseTest");
+const TEST_TRACK_ADVANCE_MS = TEST_MODE ? 1200 : 0;
+const RECENT_TRACK_STORAGE_KEY = "still_recent_tracks";
+const RECENT_TRACK_LIMIT = 5;
+const RECENT_TRACK_MIN_POOL = 3;
 
 /* ========================================
    STATE
@@ -324,12 +338,20 @@ const state = {
   sessionDurationSeconds: 0,
   currentTrack: null,
   currentTrackIndex: -1,
+  currentTrackLibraryKey: null,
+  currentTrackStarted: false,
+  shuffleQueue: [],
+  shuffleQueueLibraryKey: null,
+  playedThisCycle: [],
   remainingSeconds: 0,
   timer: null,
   isRunning: false,
   isPaused: false,
   sessionId: 0,
   trackFailureCount: 0,
+  trackAdvanceTimer: null,
+  trackAdvanceToken: 0,
+  recentTrackIds: loadRecentTrackIds(),
   wakeContext: null,
   wakeOscillator: null,
   wakeGain: null,
@@ -427,6 +449,324 @@ function getReasonDefinition(mood) {
 
 function getSessionTypeDefinition(sessionType) {
   return sessionType ? SESSION_TYPES[sessionType] || SESSION_TYPES.CALM : SESSION_TYPES.CALM;
+}
+
+function loadRecentTrackIds() {
+  try {
+    const raw = localStorage.getItem(RECENT_TRACK_STORAGE_KEY);
+
+    if (!raw) {
+      return [];
+    }
+
+    const parsed = JSON.parse(raw);
+
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+
+    return parsed
+      .filter((item) => typeof item === "string" && item.length > 0)
+      .slice(0, RECENT_TRACK_LIMIT);
+  } catch {
+    return [];
+  }
+}
+
+function saveRecentTrackIds(trackIds) {
+  try {
+    localStorage.setItem(
+      RECENT_TRACK_STORAGE_KEY,
+      JSON.stringify(trackIds.slice(0, RECENT_TRACK_LIMIT)),
+    );
+  } catch {
+    // Ignore storage failures in privacy-restricted environments.
+  }
+}
+
+function updateRecentTrackIds(trackId) {
+  if (!trackId) {
+    return;
+  }
+
+  const recentTrackIds = loadRecentTrackIds();
+  const nextRecentTrackIds = [
+    trackId,
+    ...recentTrackIds.filter((item) => item !== trackId),
+  ].slice(0, RECENT_TRACK_LIMIT);
+
+  saveRecentTrackIds(nextRecentTrackIds);
+  state.recentTrackIds = nextRecentTrackIds;
+}
+
+function getTrackIdentifier(track) {
+  return track ? track.src : "";
+}
+
+function shuffleArray(items) {
+  const shuffled = items.slice();
+
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [
+      shuffled[swapIndex],
+      shuffled[index],
+    ];
+  }
+
+  return shuffled;
+}
+
+function getMoodTracks(mood) {
+  return getMoodDefinition(mood)?.tracks || [];
+}
+
+function getTracksForLibraryKey(libraryKey) {
+  if (libraryKey === "uplifting") {
+    return UPLIFTING_LIBRARY.tracks;
+  }
+
+  return getMoodTracks(libraryKey);
+}
+
+function hasUpliftingTracks() {
+  return UPLIFTING_LIBRARY.tracks.length > 0;
+}
+
+function shouldUseUpliftingLibrary(phaseId, mood) {
+  if (!hasUpliftingTracks()) {
+    return false;
+  }
+
+  if (phaseId === "uplift") {
+    return true;
+  }
+
+  return (
+    phaseId === "return" &&
+    ["Stressed", "Frustrated", "Low", "Bored"].includes(mood)
+  );
+}
+
+function getPreferredLibraryKeyForCurrentPhase() {
+  if (shouldUseUpliftingLibrary(state.currentPhase, state.mood)) {
+    return "uplifting";
+  }
+
+  return state.mood;
+}
+
+function buildTrackPool(tracks, options = {}) {
+  const {
+    avoidTrackId = null,
+    recentTrackIds = [],
+    useRecentHistory = false,
+  } = options;
+
+  if (!tracks.length) {
+    return [];
+  }
+
+  let candidates = tracks.slice();
+
+  if (avoidTrackId && candidates.length > 1) {
+    const withoutAvoidTrack = candidates.filter(
+      (track) => track.src !== avoidTrackId,
+    );
+
+    if (withoutAvoidTrack.length > 0) {
+      candidates = withoutAvoidTrack;
+    }
+  }
+
+  if (useRecentHistory && candidates.length > 1) {
+    const recentSet = new Set(recentTrackIds);
+    const withoutRecentTracks = candidates.filter(
+      (track) => !recentSet.has(track.src),
+    );
+    const minimumPoolSize = Math.min(RECENT_TRACK_MIN_POOL, candidates.length);
+
+    if (withoutRecentTracks.length >= minimumPoolSize) {
+      candidates = withoutRecentTracks;
+    } else if (withoutRecentTracks.length > 0) {
+      const restored = withoutRecentTracks.slice();
+
+      for (const trackId of recentTrackIds.slice().reverse()) {
+        if (restored.length >= minimumPoolSize) {
+          break;
+        }
+
+        if (trackId === avoidTrackId) {
+          continue;
+        }
+
+        const track = candidates.find((item) => item.src === trackId);
+
+        if (
+          track &&
+          !restored.some((item) => item.src === track.src)
+        ) {
+          restored.push(track);
+        }
+      }
+
+      candidates = restored;
+    }
+  }
+
+  return candidates;
+}
+
+function buildShuffleQueue(options = {}) {
+  const preferredLibraryKey = getPreferredLibraryKeyForCurrentPhase();
+  const recentTrackIds = loadRecentTrackIds();
+  const primaryTracks = getTracksForLibraryKey(preferredLibraryKey);
+  const pool = buildTrackPool(primaryTracks, {
+    avoidTrackId: options.avoidTrackId || null,
+    recentTrackIds,
+    useRecentHistory: Boolean(options.useRecentHistory),
+  });
+
+  if (pool.length > 0) {
+    return {
+      libraryKey: preferredLibraryKey,
+      queue: shuffleArray(pool),
+    };
+  }
+
+  if (preferredLibraryKey === "uplifting") {
+    const fallbackTracks = getTracksForLibraryKey(state.mood);
+    const fallbackPool = buildTrackPool(fallbackTracks, {
+      avoidTrackId: options.avoidTrackId || null,
+      recentTrackIds,
+      useRecentHistory: Boolean(options.useRecentHistory),
+    });
+
+    return {
+      libraryKey: state.mood,
+      queue: shuffleArray(fallbackPool),
+    };
+  }
+
+  return {
+    libraryKey: preferredLibraryKey,
+    queue: [],
+  };
+}
+
+function prepareShuffleQueue(options = {}) {
+  const { libraryKey, queue } = buildShuffleQueue(options);
+
+  state.shuffleQueue = queue;
+  state.shuffleQueueLibraryKey = queue.length > 0 ? libraryKey : null;
+  state.playedThisCycle = [];
+
+  if (queue.length > 1 && options.avoidTrackId) {
+    const firstTrackId = queue[0].src;
+
+    if (firstTrackId === options.avoidTrackId) {
+      const swapIndex = 1 + Math.floor(Math.random() * (queue.length - 1));
+      [queue[0], queue[swapIndex]] = [queue[swapIndex], queue[0]];
+    }
+  }
+
+  return queue.length > 0;
+}
+
+function clearTrackAdvanceTimer() {
+  if (state.trackAdvanceTimer) {
+    clearTimeout(state.trackAdvanceTimer);
+  }
+
+  state.trackAdvanceTimer = null;
+  state.trackAdvanceToken += 1;
+}
+
+function scheduleTrackAdvanceTimer() {
+  if (!TEST_MODE || !state.isRunning || state.isPaused || !state.currentTrack) {
+    return;
+  }
+
+  clearTrackAdvanceTimer();
+
+  const token = state.trackAdvanceToken;
+
+  state.trackAdvanceTimer = setTimeout(() => {
+    if (
+      token !== state.trackAdvanceToken ||
+      !state.isRunning ||
+      state.isPaused ||
+      !state.currentTrack
+    ) {
+      return;
+    }
+
+    musicPlayer.dispatchEvent(new Event("ended"));
+  }, TEST_TRACK_ADVANCE_MS);
+}
+
+function registerTrackStart(track) {
+  if (!track || state.currentTrackStarted) {
+    scheduleTrackAdvanceTimer();
+    return;
+  }
+
+  const trackId = getTrackIdentifier(track);
+
+  state.currentTrackStarted = true;
+  state.playedThisCycle.push(track);
+  updateRecentTrackIds(trackId);
+  scheduleTrackAdvanceTimer();
+}
+
+function getTrackIndexInLibrary(track, libraryKey) {
+  const tracks = getTracksForLibraryKey(libraryKey);
+
+  return tracks.findIndex((item) => item.src === track.src);
+}
+
+function ensureShuffleQueue(options = {}) {
+  const desiredLibraryKey = getPreferredLibraryKeyForCurrentPhase();
+
+  if (
+    !state.shuffleQueue.length ||
+    state.shuffleQueueLibraryKey !== desiredLibraryKey
+  ) {
+    return prepareShuffleQueue(options);
+  }
+
+  return true;
+}
+
+function clearShuffleState() {
+  state.shuffleQueue = [];
+  state.shuffleQueueLibraryKey = null;
+  state.playedThisCycle = [];
+  state.currentTrackStarted = false;
+  clearTrackAdvanceTimer();
+}
+
+function playNextTrackFromQueue(options = {}) {
+  const shouldUseRecentHistory = Boolean(options.useRecentHistory);
+  const avoidTrackId = options.avoidTrackId || state.currentTrack?.src || null;
+
+  if (!ensureShuffleQueue({ useRecentHistory: shouldUseRecentHistory, avoidTrackId })) {
+    return false;
+  }
+
+  const nextTrack = state.shuffleQueue.shift();
+
+  if (!nextTrack) {
+    return false;
+  }
+
+  const currentLibraryKey = state.shuffleQueueLibraryKey;
+  const trackIndex = getTrackIndexInLibrary(nextTrack, currentLibraryKey);
+
+  loadTrack(nextTrack, currentLibraryKey, trackIndex);
+  playCurrentTrack();
+
+  return true;
 }
 
 function formatTime(totalSeconds) {
@@ -738,39 +1078,22 @@ function renderRecommendationScreen() {
   recommendationMeta.textContent = `${state.mood} · ${state.reason} · ${sessionTypeDefinition.label}`;
 }
 
-function getActiveTracks() {
-  const moodDefinition = getMoodDefinition(state.mood);
-
-  return moodDefinition ? moodDefinition.tracks : [];
-}
-
-function pickRandomTrackIndex(tracks, excludedIndex = null) {
-  const candidates = tracks
-    .map((_, index) => index)
-    .filter((index) => index !== excludedIndex);
-
-  const pool = candidates.length > 0 ? candidates : tracks.map((_, index) => index);
-
-  return pool[Math.floor(Math.random() * pool.length)];
-}
-
-function loadTrack(index) {
-  const tracks = getActiveTracks();
-  const trackData = tracks[index];
-
-  if (!trackData) {
+function loadTrack(track, libraryKey, index) {
+  if (!track) {
     return null;
   }
 
   state.trackFailureCount = 0;
+  state.currentTrackStarted = false;
+  state.currentTrackLibraryKey = libraryKey;
 
-  musicPlayer.src = trackData.src;
+  musicPlayer.src = track.src;
   musicPlayer.load();
   musicPlayer.volume = DEFAULT_VOLUME;
 
-  updateNowPlaying(trackData, index);
+  updateNowPlaying(track, index);
 
-  return trackData;
+  return track;
 }
 
 function playCurrentTrack() {
@@ -783,8 +1106,8 @@ function playCurrentTrack() {
   }
 }
 
-function playTrack(index) {
-  const trackData = loadTrack(index);
+function playTrack(track, libraryKey, index) {
+  const trackData = loadTrack(track, libraryKey, index);
 
   if (!trackData) {
     return;
@@ -793,21 +1116,10 @@ function playTrack(index) {
   playCurrentTrack();
 }
 
-function playRandomTrack(excludedIndex = null) {
-  const tracks = getActiveTracks();
-
-  if (!tracks.length) {
-    return;
-  }
-
-  const nextIndex = pickRandomTrackIndex(tracks, excludedIndex);
-
-  playTrack(nextIndex);
-}
-
 function stopMusic(clearSource = true) {
   cancelAnimationFrame(state.fadeFrame);
   state.fadeFrame = null;
+  clearTrackAdvanceTimer();
 
   musicPlayer.pause();
   musicPlayer.volume = DEFAULT_VOLUME;
@@ -819,25 +1131,29 @@ function stopMusic(clearSource = true) {
 
   state.currentTrack = null;
   state.currentTrackIndex = -1;
+  state.currentTrackLibraryKey = null;
+  state.currentTrackStarted = false;
   state.trackFailureCount = 0;
   nowPlayingTrack.textContent = "";
 }
 
-function handleTrackFailure(excludedIndex) {
+function handleTrackFailure() {
   if (!state.isRunning || state.isPaused) {
     return;
   }
 
   state.trackFailureCount += 1;
 
-  const tracks = getActiveTracks();
+  const currentTracks = getTracksForLibraryKey(
+    getPreferredLibraryKeyForCurrentPhase(),
+  );
 
-  if (state.trackFailureCount >= tracks.length) {
+  if (state.trackFailureCount >= Math.max(currentTracks.length, 1)) {
     stopMusic(true);
     return;
   }
 
-  playRandomTrack(excludedIndex);
+  playNextTrackFromQueue({ avoidTrackId: state.currentTrack?.src || null });
 }
 
 function stopWakeChime() {
@@ -965,7 +1281,12 @@ function clearSessionState() {
   state.sessionDurationSeconds = 0;
   state.currentTrack = null;
   state.currentTrackIndex = -1;
+  state.currentTrackLibraryKey = null;
+  state.currentTrackStarted = false;
   state.remainingSeconds = 0;
+  state.shuffleQueue = [];
+  state.shuffleQueueLibraryKey = null;
+  state.playedThisCycle = [];
 }
 
 function clearSelectionState() {
@@ -988,6 +1309,7 @@ function resetSessionToHome() {
 
   stopWakeChime();
   stopMusic(true);
+  clearShuffleState();
   clearSessionState();
   clearSelectionState();
 
@@ -1031,6 +1353,8 @@ function startSession() {
   state.phasePlan = phasePlan;
   state.sessionDurationSeconds = sessionDurationSeconds;
   state.remainingSeconds = sessionDurationSeconds;
+  clearShuffleState();
+  state.recentTrackIds = loadRecentTrackIds();
 
   syncPhaseFromRemaining(true);
   updateTimerDisplay();
@@ -1039,7 +1363,10 @@ function startSession() {
   setPlayingStatus("Playing");
 
   showScreen(screens.active);
-  playRandomTrack();
+  playNextTrackFromQueue({
+    useRecentHistory: true,
+    avoidTrackId: state.recentTrackIds[0] || null,
+  });
 
   const sessionId = state.sessionId;
 
@@ -1065,19 +1392,23 @@ function startSession() {
 ======================================== */
 
 musicPlayer.addEventListener("ended", () => {
+  clearTrackAdvanceTimer();
+
   if (!state.isRunning || state.isPaused) {
     return;
   }
 
-  playRandomTrack(state.currentTrackIndex);
+  playNextTrackFromQueue({ avoidTrackId: state.currentTrack?.src || null });
 });
 
 musicPlayer.addEventListener("error", () => {
+  clearTrackAdvanceTimer();
+
   if (!state.isRunning || state.isPaused) {
     return;
   }
 
-  handleTrackFailure(state.currentTrackIndex);
+  handleTrackFailure();
 });
 
 musicPlayer.addEventListener("playing", () => {
@@ -1087,6 +1418,10 @@ musicPlayer.addEventListener("playing", () => {
 
   state.trackFailureCount = 0;
   setPlayingStatus("Playing");
+
+  if (state.currentTrack) {
+    registerTrackStart(state.currentTrack);
+  }
 });
 
 /* ========================================
@@ -1267,6 +1602,7 @@ pauseButton.addEventListener("click", () => {
   }
 
   stopTimerLoop();
+  clearTrackAdvanceTimer();
 
   state.isPaused = true;
   updatePauseButton(true);
