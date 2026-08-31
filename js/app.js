@@ -2,94 +2,231 @@
    STILL
 ======================================== */
 
-function track(folder, file, title) {
+const AUDIO_ROOT = "assets/audio";
+const PRIMARY_LAYER = "primary";
+const SHIFT_LAYER = "shift";
+const RETURN_LAYER = "return";
+const SYSTEM_LAYER = "system";
+const DEFAULT_MOOD = "Calm";
+
+function normalizeTrackIdentity(value) {
+  const baseName = String(value || "")
+    .split(/[\\/]/)
+    .pop()
+    .replace(/\.[^.]+$/, "");
+
+  return baseName
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function createLibraryKey(layer, folder) {
+  return `${layer}/${folder}`;
+}
+
+function createTrack(layer, folder, file, title, options = {}) {
+  const trackTitle = title || file.replace(/\.[^.]+$/, "");
+
   return {
-    src: `assets/audio/${folder}/${file}`,
+    layer,
+    folder,
+    src: `${AUDIO_ROOT}/${layer}/${folder}/${file}`,
+    title: trackTitle,
+    identity: options.identity || normalizeTrackIdentity(trackTitle || file),
+    playable: options.playable !== false,
+  };
+}
+
+function createSystemTrack(file, title) {
+  return {
+    layer: SYSTEM_LAYER,
+    folder: SYSTEM_LAYER,
+    src: `${AUDIO_ROOT}/${SYSTEM_LAYER}/${file}`,
     title,
+    identity: normalizeTrackIdentity(title || file),
+    playable: true,
   };
 }
 
 const MOOD_LIBRARY = {
   Calm: {
     folder: "calm",
+    libraryKey: createLibraryKey(PRIMARY_LAYER, "calm"),
     tracks: [
-      track("calm", "What A Wonderful World.mp3", "What A Wonderful World"),
-      track("calm", "Rock With You.mp3", "Rock With You"),
-      track("calm", "La vie en rose.mp3", "La vie en rose"),
-      track("calm", "L-O-V-E.mp3", "L-O-V-E"),
-      track("calm", "Human Nature.mp3", "Human Nature"),
-      track("calm", "Fly Me To The Moon.mp3", "Fly Me To The Moon"),
+      createTrack(PRIMARY_LAYER, "calm", "What A Wonderful World.mp3", "What A Wonderful World"),
+      createTrack(PRIMARY_LAYER, "calm", "Rock With You.mp3", "Rock With You"),
+      createTrack(PRIMARY_LAYER, "calm", "La vie en rose.mp3", "La vie en rose"),
+      createTrack(PRIMARY_LAYER, "calm", "L-O-V-E.mp3", "L-O-V-E"),
+      createTrack(PRIMARY_LAYER, "calm", "Human Nature.mp3", "Human Nature"),
+      createTrack(PRIMARY_LAYER, "calm", "Fly Me To The Moon.mp3", "Fly Me To The Moon"),
     ],
   },
   Stressed: {
     folder: "stressed",
+    libraryKey: createLibraryKey(PRIMARY_LAYER, "stressed"),
     tracks: [
-      track("stressed", "Yellow.mp3", "Yellow"),
-      track("stressed", "What A Wonderful World.mp3", "What A Wonderful World"),
-      track("stressed", "The Scientist.mp3", "The Scientist"),
-      track("stressed", "i want it that way.mp3", "I Want It That Way"),
-      track("stressed", "Human Nature.mp3", "Human Nature"),
-      track("stressed", "Fly Me To The Moon.mp3", "Fly Me To The Moon"),
+      createTrack(PRIMARY_LAYER, "stressed", "Yellow.mp3", "Yellow"),
+      createTrack(PRIMARY_LAYER, "stressed", "What A Wonderful World.mp3", "What A Wonderful World"),
+      createTrack(PRIMARY_LAYER, "stressed", "The Scientist.mp3", "The Scientist"),
+      createTrack(PRIMARY_LAYER, "stressed", "i want it that way.mp3", "I Want It That Way"),
+      createTrack(PRIMARY_LAYER, "stressed", "Human Nature.mp3", "Human Nature"),
+      createTrack(PRIMARY_LAYER, "stressed", "Fly Me To The Moon.mp3", "Fly Me To The Moon"),
     ],
   },
   Low: {
     folder: "Low",
+    libraryKey: createLibraryKey(PRIMARY_LAYER, "Low"),
     tracks: [
-      track("Low", "You Are Not Alone.mp3", "You Are Not Alone"),
-      track("Low", "What A Wonderful World.mp3", "What A Wonderful World"),
-      track("Low", "the scientist.mp3", "The Scientist"),
-      track("Low", "i want it that way.mp3", "I Want It That Way"),
-      track("Low", "give a little love.mp3", "Give a Little Love"),
-      track("Low", "Fix You.mp3", "Fix You"),
+      createTrack(PRIMARY_LAYER, "Low", "You Are Not Alone.mp3", "You Are Not Alone"),
+      createTrack(PRIMARY_LAYER, "Low", "What A Wonderful World.mp3", "What A Wonderful World"),
+      createTrack(PRIMARY_LAYER, "Low", "the scientist.mp3", "The Scientist"),
+      createTrack(PRIMARY_LAYER, "Low", "i want it that way.mp3", "I Want It That Way"),
+      createTrack(PRIMARY_LAYER, "Low", "give a little love.mp3", "Give a Little Love"),
+      createTrack(PRIMARY_LAYER, "Low", "Fix You.mp3", "Fix You"),
     ],
   },
   Frustrated: {
     folder: "Frustrated",
+    libraryKey: createLibraryKey(PRIMARY_LAYER, "Frustrated"),
     tracks: [
-      track("Frustrated", "You Rock My World.mp3", "You Rock My World"),
-      track("Frustrated", "Viva La Vida.mp3", "Viva La Vida"),
-      track("Frustrated", "the scientist.mp3", "The Scientist"),
-      track("Frustrated", "Shape Of My Heart.mp3", "Shape Of My Heart"),
-      track("Frustrated", "Human Nature.mp3", "Human Nature"),
-      track("Frustrated", "give a little love.mp3", "Give a Little Love"),
+      createTrack(PRIMARY_LAYER, "Frustrated", "You Rock My World.mp3", "You Rock My World"),
+      createTrack(PRIMARY_LAYER, "Frustrated", "Viva La Vida.mp3", "Viva La Vida"),
+      createTrack(PRIMARY_LAYER, "Frustrated", "the scientist.mp3", "The Scientist"),
+      createTrack(PRIMARY_LAYER, "Frustrated", "Shape Of My Heart.mp3", "Shape Of My Heart"),
+      createTrack(PRIMARY_LAYER, "Frustrated", "Human Nature.mp3", "Human Nature"),
+      createTrack(PRIMARY_LAYER, "Frustrated", "give a little love.mp3", "Give a Little Love"),
     ],
   },
   Tired: {
     folder: "Tired",
+    libraryKey: createLibraryKey(PRIMARY_LAYER, "Tired"),
     tracks: [
-      track("Tired", "Yellow.mp3", "Yellow"),
-      track("Tired", "What A Wonderful World.mp3", "What A Wonderful World"),
-      track("Tired", "The Scientist.mp3", "The Scientist"),
-      track("Tired", "Something Just Like This.mp3", "Something Just Like This"),
-      track("Tired", "Fly Me To The Moon.mp3", "Fly Me To The Moon"),
-      track("Tired", "a million dreams.mp3", "A Million Dreams"),
+      createTrack(PRIMARY_LAYER, "Tired", "Yellow.mp3", "Yellow"),
+      createTrack(PRIMARY_LAYER, "Tired", "What A Wonderful World.mp3", "What A Wonderful World"),
+      createTrack(PRIMARY_LAYER, "Tired", "The Scientist.mp3", "The Scientist"),
+      createTrack(PRIMARY_LAYER, "Tired", "Something Just Like This.mp3", "Something Just Like This"),
+      createTrack(PRIMARY_LAYER, "Tired", "Fly Me To The Moon.mp3", "Fly Me To The Moon"),
+      createTrack(PRIMARY_LAYER, "Tired", "a million dreams.mp3", "A Million Dreams"),
     ],
   },
   Bored: {
     folder: "Bored",
+    libraryKey: createLibraryKey(PRIMARY_LAYER, "Bored"),
     tracks: [
-      track("Bored", "Viva La Vida.mp3", "Viva La Vida"),
-      track("Bored", "the greatest show.mp3", "The Greatest Show"),
-      track("Bored", "Larger Than Life.mp3", "Larger Than Life"),
-      track("Bored", "i want it that way.mp3", "I Want It That Way"),
-      track(
+      createTrack(PRIMARY_LAYER, "Bored", "Viva La Vida.mp3", "Viva La Vida"),
+      createTrack(PRIMARY_LAYER, "Bored", "the greatest show.mp3", "The Greatest Show"),
+      createTrack(PRIMARY_LAYER, "Bored", "Larger Than Life.mp3", "Larger Than Life"),
+      createTrack(PRIMARY_LAYER, "Bored", "i want it that way.mp3", "I Want It That Way"),
+      createTrack(
+        PRIMARY_LAYER,
         "Bored",
         "Don't Stop 'Til You Get Enough.mp3",
         "Don't Stop 'Til You Get Enough",
       ),
-      track("Bored", "A Sky Full Of Stars.mp3", "A Sky Full Of Stars"),
+      createTrack(PRIMARY_LAYER, "Bored", "A Sky Full Of Stars.mp3", "A Sky Full Of Stars"),
     ],
   },
 };
 
-const AUDIO_LIBRARY_PATHS = {
-  uplifting: "assets/audio/Uplifting/",
+const SHIFT_LIBRARY = {
+  gentle: {
+    libraryKey: createLibraryKey(SHIFT_LAYER, "gentle"),
+    tracks: [
+      createTrack(SHIFT_LAYER, "gentle", "Ordinary.mp3", "Ordinary"),
+      createTrack(SHIFT_LAYER, "gentle", "Die With A Smile.mp3", "Die With A Smile", {
+        playable: false,
+      }),
+      createTrack(SHIFT_LAYER, "gentle", "Birds Of A Feather.mp3", "Birds Of A Feather"),
+      createTrack(SHIFT_LAYER, "gentle", "Beautiful Things.mp3", "Beautiful Things"),
+      createTrack(SHIFT_LAYER, "gentle", "A Sky Full Of Stars.mp3", "A Sky Full Of Stars"),
+    ],
+  },
+  reflective: {
+    libraryKey: createLibraryKey(SHIFT_LAYER, "reflective"),
+    tracks: [
+      createTrack(SHIFT_LAYER, "reflective", "The Scientist.mp3", "The Scientist"),
+      createTrack(SHIFT_LAYER, "reflective", "Shape Of My Heart.mp3", "Shape Of My Heart"),
+      createTrack(SHIFT_LAYER, "reflective", "Human Nature.mp3", "Human Nature"),
+      createTrack(SHIFT_LAYER, "reflective", "Fix You.mp3", "Fix You"),
+    ],
+  },
+  groove: {
+    libraryKey: createLibraryKey(SHIFT_LAYER, "groove"),
+    tracks: [
+      createTrack(SHIFT_LAYER, "groove", "Desce Vai.mp3", "Desce Vai"),
+      createTrack(SHIFT_LAYER, "groove", "SEM DEMORA.mp3", "SEM DEMORA"),
+      createTrack(SHIFT_LAYER, "groove", "MTG DIABÓLICA.mp3", "MTG DIABÓLICA"),
+      createTrack(SHIFT_LAYER, "groove", "MONTAGEM URANIUM.mp3", "MONTAGEM URANIUM"),
+      createTrack(SHIFT_LAYER, "groove", "MONTAGEM TACA.mp3", "MONTAGEM TACA"),
+      createTrack(SHIFT_LAYER, "groove", "MONTAGEM PEGADORA.mp3", "MONTAGEM PEGADORA"),
+      createTrack(SHIFT_LAYER, "groove", "MONTAGEM DELÍRIO.mp3", "MONTAGEM DELÍRIO"),
+    ],
+  },
 };
 
-const UPLIFTING_LIBRARY = {
-  folder: "Uplifting",
-  path: AUDIO_LIBRARY_PATHS.uplifting,
-  tracks: [],
+const RETURN_LIBRARY = {
+  gentle: {
+    libraryKey: createLibraryKey(RETURN_LAYER, "gentle"),
+    tracks: [
+      createTrack(RETURN_LAYER, "gentle", "Three Little Birds.mp3", "Three Little Birds"),
+      createTrack(RETURN_LAYER, "gentle", "Lovely Day.mp3", "Lovely Day"),
+      createTrack(RETURN_LAYER, "gentle", "Here Comes The Sun.mp3", "Here Comes The Sun"),
+      createTrack(RETURN_LAYER, "gentle", "Count on Me.mp3", "Count on Me"),
+      createTrack(RETURN_LAYER, "gentle", "A Sky Full Of Stars.mp3", "A Sky Full Of Stars"),
+    ],
+  },
+  groove: {
+    libraryKey: createLibraryKey(RETURN_LAYER, "groove"),
+    tracks: [
+      createTrack(RETURN_LAYER, "groove", "Skate.mp3", "Skate"),
+      createTrack(RETURN_LAYER, "groove", "MONTAGEM URANIUM.mp3", "MONTAGEM URANIUM"),
+      createTrack(RETURN_LAYER, "groove", "MONTAGEM ELDER.mp3", "MONTAGEM ELDER"),
+      createTrack(RETURN_LAYER, "groove", "Levitating.mp3", "Levitating"),
+      createTrack(RETURN_LAYER, "groove", "Leave the Door Open.mp3", "Leave the Door Open"),
+      createTrack(RETURN_LAYER, "groove", "Don't Start Now Lipa.mp3", "Don't Start Now"),
+      createTrack(RETURN_LAYER, "groove", "CUFF IT.mp3", "CUFF IT"),
+      createTrack(RETURN_LAYER, "groove", "BRODYAGA FUNK.mp3", "BRODYAGA FUNK"),
+      createTrack(RETURN_LAYER, "groove", "About Damn Time.mp3", "About Damn Time"),
+      createTrack(RETURN_LAYER, "groove", "24K Magic.mp3", "24K Magic"),
+    ],
+  },
+  energetic: {
+    libraryKey: createLibraryKey(RETURN_LAYER, "energetic"),
+    tracks: [
+      createTrack(RETURN_LAYER, "energetic", "Shadow.mp3", "Shadow"),
+      createTrack(RETURN_LAYER, "energetic", "RAYELO.mp3", "RAYELO"),
+      createTrack(RETURN_LAYER, "energetic", "RAVE.mp3", "RAVE"),
+      createTrack(RETURN_LAYER, "energetic", "NEON BLADE.mp3", "NEON BLADE"),
+      createTrack(RETURN_LAYER, "energetic", "MURDER IN MY MIND.mp3", "MURDER IN MY MIND"),
+      createTrack(RETURN_LAYER, "energetic", "MONTAGEM KURO.mp3", "MONTAGEM KURO"),
+      createTrack(RETURN_LAYER, "energetic", "METAMORPHOSIS.mp3", "METAMORPHOSIS"),
+      createTrack(RETURN_LAYER, "energetic", "KILLKA.mp3", "KILLKA"),
+      createTrack(RETURN_LAYER, "energetic", "Close Eyes.mp3", "Close Eyes"),
+    ],
+  },
+};
+
+const SYSTEM_AUDIO = {
+  wakeUp: createSystemTrack("WAKE UP.mp3", "WAKE UP"),
+};
+
+const AUDIO_LIBRARY_TRACKS = {
+  [MOOD_LIBRARY.Calm.libraryKey]: MOOD_LIBRARY.Calm.tracks,
+  [MOOD_LIBRARY.Stressed.libraryKey]: MOOD_LIBRARY.Stressed.tracks,
+  [MOOD_LIBRARY.Low.libraryKey]: MOOD_LIBRARY.Low.tracks,
+  [MOOD_LIBRARY.Frustrated.libraryKey]: MOOD_LIBRARY.Frustrated.tracks,
+  [MOOD_LIBRARY.Tired.libraryKey]: MOOD_LIBRARY.Tired.tracks,
+  [MOOD_LIBRARY.Bored.libraryKey]: MOOD_LIBRARY.Bored.tracks,
+  [SHIFT_LIBRARY.gentle.libraryKey]: SHIFT_LIBRARY.gentle.tracks,
+  [SHIFT_LIBRARY.reflective.libraryKey]: SHIFT_LIBRARY.reflective.tracks,
+  [SHIFT_LIBRARY.groove.libraryKey]: SHIFT_LIBRARY.groove.tracks,
+  [RETURN_LIBRARY.gentle.libraryKey]: RETURN_LIBRARY.gentle.tracks,
+  [RETURN_LIBRARY.groove.libraryKey]: RETURN_LIBRARY.groove.tracks,
+  [RETURN_LIBRARY.energetic.libraryKey]: RETURN_LIBRARY.energetic.tracks,
 };
 
 const REASON_LIBRARY = {
@@ -159,16 +296,16 @@ const REASON_LIBRARY = {
 const SESSION_TYPES = {
   CALM: {
     label: "Calm",
-    weights: [0.2, 0.6, 0.2],
+    weights: [0.22, 0.5, 0.28],
     phases: [
       {
-        id: "settle",
+        id: "primary",
         title: "Settle in.",
         note: "Take a moment.",
       },
       {
-        id: "reset",
-        title: "Let everything slow down.",
+        id: "shift",
+        title: "Let things soften.",
         note: "Keep breathing easy.",
       },
       {
@@ -180,36 +317,36 @@ const SESSION_TYPES = {
   },
   RELEASE: {
     label: "Release",
-    weights: [0.25, 0.5, 0.25],
+    weights: [0.25, 0.45, 0.3],
     phases: [
       {
-        id: "release",
+        id: "primary",
         title: "Let the tension settle.",
         note: "You do not have to hold it all.",
       },
       {
-        id: "settle",
-        title: "Let everything slow down.",
+        id: "shift",
+        title: "Ease into the next part.",
         note: "Give the edge some space.",
       },
       {
         id: "return",
-        title: "Come back gently.",
+        title: "Return without pressure.",
         note: "You can move at your own pace.",
       },
     ],
   },
   LIFT: {
     label: "Lift",
-    weights: [0.2, 0.6, 0.2],
+    weights: [0.2, 0.45, 0.35],
     phases: [
       {
-        id: "energize",
-        title: "Let's shift the energy.",
+        id: "primary",
+        title: "Start where you are.",
         note: "A small lift can go a long way.",
       },
       {
-        id: "uplift",
+        id: "shift",
         title: "Bring some energy back.",
         note: "Keep the pace light.",
       },
@@ -222,15 +359,15 @@ const SESSION_TYPES = {
   },
   FOCUS: {
     label: "Focus",
-    weights: [0.2, 0.6, 0.2],
+    weights: [0.24, 0.46, 0.3],
     phases: [
       {
-        id: "settle",
+        id: "primary",
         title: "Settle in.",
         note: "Clear a little room.",
       },
       {
-        id: "focus",
+        id: "shift",
         title: "Give this moment your attention.",
         note: "One steady step at a time.",
       },
@@ -243,16 +380,16 @@ const SESSION_TYPES = {
   },
   SHORT_RESET: {
     label: "Short reset",
-    weights: [0.2, 0.6, 0.2],
+    weights: [0.24, 0.46, 0.3],
     phases: [
       {
-        id: "settle",
+        id: "primary",
         title: "Take a brief pause.",
         note: "Just enough time to slow down.",
       },
       {
-        id: "reset",
-        title: "Let everything slow down.",
+        id: "shift",
+        title: "Let things slow down.",
         note: "Keep it simple.",
       },
       {
@@ -330,7 +467,9 @@ const state = {
   reason: null,
   duration: null,
   sessionType: null,
+  sessionAudio: null,
   currentPhase: null,
+  currentPhaseLibraryKey: null,
   phaseStartTime: null,
   phaseEndTime: null,
   phasePlan: [],
@@ -352,9 +491,6 @@ const state = {
   trackAdvanceTimer: null,
   trackAdvanceToken: 0,
   recentTrackIds: loadRecentTrackIds(),
-  wakeContext: null,
-  wakeOscillator: null,
-  wakeGain: null,
   fadeFrame: null,
 };
 
@@ -403,9 +539,12 @@ const doneButton = document.getElementById("done-button");
 const playingStatus = document.getElementById("playing-status");
 const nowPlayingTrack = document.querySelector(".now-playing strong");
 const musicPlayer = document.getElementById("reset-music");
+const completionPlayer = new Audio(SYSTEM_AUDIO.wakeUp.src);
 
 musicPlayer.preload = "auto";
 musicPlayer.volume = DEFAULT_VOLUME;
+completionPlayer.preload = "auto";
+completionPlayer.volume = DEFAULT_VOLUME;
 
 /* ========================================
    SCREEN NAVIGATION
@@ -467,6 +606,8 @@ function loadRecentTrackIds() {
 
     return parsed
       .filter((item) => typeof item === "string" && item.length > 0)
+      .map((item) => normalizeTrackIdentity(item))
+      .filter((item) => item.length > 0)
       .slice(0, RECENT_TRACK_LIMIT);
   } catch {
     return [];
@@ -500,7 +641,11 @@ function updateRecentTrackIds(trackId) {
 }
 
 function getTrackIdentifier(track) {
-  return track ? track.src : "";
+  if (!track) {
+    return "";
+  }
+
+  return track.identity || normalizeTrackIdentity(track.title || track.src);
 }
 
 function shuffleArray(items) {
@@ -522,56 +667,117 @@ function getMoodTracks(mood) {
 }
 
 function getTracksForLibraryKey(libraryKey) {
-  if (libraryKey === "uplifting") {
-    return UPLIFTING_LIBRARY.tracks;
-  }
-
-  return getMoodTracks(libraryKey);
+  return AUDIO_LIBRARY_TRACKS[libraryKey] || [];
 }
 
-function hasUpliftingTracks() {
-  return UPLIFTING_LIBRARY.tracks.length > 0;
+function getPrimaryLibraryKeyForMood(mood) {
+  const definition = getMoodDefinition(mood || DEFAULT_MOOD) || getMoodDefinition(DEFAULT_MOOD);
+
+  return definition?.libraryKey || MOOD_LIBRARY[DEFAULT_MOOD].libraryKey;
 }
 
-function shouldUseUpliftingLibrary(phaseId, mood) {
-  if (!hasUpliftingTracks()) {
-    return false;
+function resolveShiftLibraryKey(mood, reason, sessionType, duration) {
+  switch (mood) {
+    case "Bored":
+      return SHIFT_LIBRARY.groove.libraryKey;
+    case "Frustrated":
+      return sessionType === "RELEASE"
+        ? SHIFT_LIBRARY.reflective.libraryKey
+        : SHIFT_LIBRARY.groove.libraryKey;
+    case "Low":
+      return SHIFT_LIBRARY.reflective.libraryKey;
+    case "Tired":
+      return SHIFT_LIBRARY.gentle.libraryKey;
+    case "Stressed":
+      return reason === "School" || reason === "Work" || reason === "Deadlines"
+        ? SHIFT_LIBRARY.reflective.libraryKey
+        : SHIFT_LIBRARY.gentle.libraryKey;
+    case "Calm":
+    default:
+      return duration <= 5 ? SHIFT_LIBRARY.gentle.libraryKey : SHIFT_LIBRARY.gentle.libraryKey;
   }
-
-  if (phaseId === "uplift") {
-    return true;
-  }
-
-  return (
-    phaseId === "return" &&
-    ["Stressed", "Frustrated", "Low", "Bored"].includes(mood)
-  );
 }
 
-function getPreferredLibraryKeyForCurrentPhase() {
-  if (shouldUseUpliftingLibrary(state.currentPhase, state.mood)) {
-    return "uplifting";
+function resolveReturnLibraryKey(mood, reason, duration, sessionType) {
+  switch (mood) {
+    case "Bored":
+      return duration >= 20 || sessionType === "LIFT"
+        ? RETURN_LIBRARY.energetic.libraryKey
+        : RETURN_LIBRARY.groove.libraryKey;
+    case "Frustrated":
+      return RETURN_LIBRARY.groove.libraryKey;
+    case "Low":
+      return RETURN_LIBRARY.gentle.libraryKey;
+    case "Tired":
+      return RETURN_LIBRARY.gentle.libraryKey;
+    case "Stressed":
+      return duration >= 20 && sessionType !== "SHORT_RESET"
+        ? RETURN_LIBRARY.groove.libraryKey
+        : RETURN_LIBRARY.gentle.libraryKey;
+    case "Calm":
+    default:
+      return duration <= 5 ? RETURN_LIBRARY.gentle.libraryKey : RETURN_LIBRARY.groove.libraryKey;
+  }
+}
+
+function buildSessionAudio(mood, reason, duration, sessionType) {
+  const primaryLibraryKey = getPrimaryLibraryKeyForMood(mood);
+  const shiftLibraryKey = resolveShiftLibraryKey(mood, reason, sessionType, duration);
+  const returnLibraryKey = resolveReturnLibraryKey(mood, reason, duration, sessionType);
+
+  return {
+    primary: {
+      layer: PRIMARY_LAYER,
+      libraryKey: primaryLibraryKey,
+      tracks: getTracksForLibraryKey(primaryLibraryKey),
+    },
+    shift: {
+      layer: SHIFT_LAYER,
+      libraryKey: shiftLibraryKey,
+      tracks: getTracksForLibraryKey(shiftLibraryKey),
+    },
+    return: {
+      layer: RETURN_LAYER,
+      libraryKey: returnLibraryKey,
+      tracks: getTracksForLibraryKey(returnLibraryKey),
+    },
+  };
+}
+
+function getPhaseAudioDefinition(phaseId = state.currentPhase) {
+  return state.sessionAudio ? state.sessionAudio[phaseId] || null : null;
+}
+
+function getCurrentPhaseLibraryKey(phaseId = state.currentPhase) {
+  const phaseAudio = getPhaseAudioDefinition(phaseId);
+
+  if (phaseAudio?.libraryKey) {
+    return phaseAudio.libraryKey;
   }
 
-  return state.mood;
+  return getPrimaryLibraryKeyForMood(state.mood);
 }
 
 function buildTrackPool(tracks, options = {}) {
   const {
-    avoidTrackId = null,
+    avoidTrackIdentity = null,
     recentTrackIds = [],
     useRecentHistory = false,
   } = options;
 
-  if (!tracks.length) {
+  const playableTracks = tracks.filter(
+    (track) => track && track.playable !== false && track.src,
+  );
+
+  if (!playableTracks.length) {
     return [];
   }
 
-  let candidates = tracks.slice();
+  let candidates = playableTracks.slice();
 
-  if (avoidTrackId && candidates.length > 1) {
+  if (avoidTrackIdentity && candidates.length > 1) {
     const withoutAvoidTrack = candidates.filter(
-      (track) => track.src !== avoidTrackId,
+      (track) => getTrackIdentifier(track) !== avoidTrackIdentity,
     );
 
     if (withoutAvoidTrack.length > 0) {
@@ -582,7 +788,7 @@ function buildTrackPool(tracks, options = {}) {
   if (useRecentHistory && candidates.length > 1) {
     const recentSet = new Set(recentTrackIds);
     const withoutRecentTracks = candidates.filter(
-      (track) => !recentSet.has(track.src),
+      (track) => !recentSet.has(getTrackIdentifier(track)),
     );
     const minimumPoolSize = Math.min(RECENT_TRACK_MIN_POOL, candidates.length);
 
@@ -596,15 +802,15 @@ function buildTrackPool(tracks, options = {}) {
           break;
         }
 
-        if (trackId === avoidTrackId) {
+        if (trackId === avoidTrackIdentity) {
           continue;
         }
 
-        const track = candidates.find((item) => item.src === trackId);
+        const track = candidates.find((item) => getTrackIdentifier(item) === trackId);
 
         if (
           track &&
-          !restored.some((item) => item.src === track.src)
+          !restored.some((item) => getTrackIdentifier(item) === getTrackIdentifier(track))
         ) {
           restored.push(track);
         }
@@ -617,54 +823,40 @@ function buildTrackPool(tracks, options = {}) {
   return candidates;
 }
 
-function buildShuffleQueue(options = {}) {
-  const preferredLibraryKey = getPreferredLibraryKeyForCurrentPhase();
+function buildShuffleQueue(libraryKey, options = {}) {
+  const desiredLibraryKey = libraryKey || getCurrentPhaseLibraryKey();
   const recentTrackIds = loadRecentTrackIds();
-  const primaryTracks = getTracksForLibraryKey(preferredLibraryKey);
+  const primaryTracks = getTracksForLibraryKey(desiredLibraryKey);
   const pool = buildTrackPool(primaryTracks, {
-    avoidTrackId: options.avoidTrackId || null,
+    avoidTrackIdentity: options.avoidTrackIdentity || null,
     recentTrackIds,
     useRecentHistory: Boolean(options.useRecentHistory),
   });
 
   if (pool.length > 0) {
     return {
-      libraryKey: preferredLibraryKey,
+      libraryKey: desiredLibraryKey,
       queue: shuffleArray(pool),
     };
   }
 
-  if (preferredLibraryKey === "uplifting") {
-    const fallbackTracks = getTracksForLibraryKey(state.mood);
-    const fallbackPool = buildTrackPool(fallbackTracks, {
-      avoidTrackId: options.avoidTrackId || null,
-      recentTrackIds,
-      useRecentHistory: Boolean(options.useRecentHistory),
-    });
-
-    return {
-      libraryKey: state.mood,
-      queue: shuffleArray(fallbackPool),
-    };
-  }
-
   return {
-    libraryKey: preferredLibraryKey,
+    libraryKey: desiredLibraryKey,
     queue: [],
   };
 }
 
 function prepareShuffleQueue(options = {}) {
-  const { libraryKey, queue } = buildShuffleQueue(options);
+  const { libraryKey, queue } = buildShuffleQueue(options.libraryKey, options);
 
   state.shuffleQueue = queue;
   state.shuffleQueueLibraryKey = queue.length > 0 ? libraryKey : null;
   state.playedThisCycle = [];
 
-  if (queue.length > 1 && options.avoidTrackId) {
-    const firstTrackId = queue[0].src;
+  if (queue.length > 1 && options.avoidTrackIdentity) {
+    const firstTrackId = getTrackIdentifier(queue[0]);
 
-    if (firstTrackId === options.avoidTrackId) {
+    if (firstTrackId === options.avoidTrackIdentity) {
       const swapIndex = 1 + Math.floor(Math.random() * (queue.length - 1));
       [queue[0], queue[swapIndex]] = [queue[swapIndex], queue[0]];
     }
@@ -722,17 +914,22 @@ function registerTrackStart(track) {
 function getTrackIndexInLibrary(track, libraryKey) {
   const tracks = getTracksForLibraryKey(libraryKey);
 
-  return tracks.findIndex((item) => item.src === track.src);
+  return tracks.findIndex(
+    (item) => getTrackIdentifier(item) === getTrackIdentifier(track),
+  );
 }
 
 function ensureShuffleQueue(options = {}) {
-  const desiredLibraryKey = getPreferredLibraryKeyForCurrentPhase();
+  const desiredLibraryKey = options.libraryKey || getCurrentPhaseLibraryKey();
 
   if (
     !state.shuffleQueue.length ||
     state.shuffleQueueLibraryKey !== desiredLibraryKey
   ) {
-    return prepareShuffleQueue(options);
+    return prepareShuffleQueue({
+      ...options,
+      libraryKey: desiredLibraryKey,
+    });
   }
 
   return true;
@@ -748,9 +945,17 @@ function clearShuffleState() {
 
 function playNextTrackFromQueue(options = {}) {
   const shouldUseRecentHistory = Boolean(options.useRecentHistory);
-  const avoidTrackId = options.avoidTrackId || state.currentTrack?.src || null;
+  const avoidTrackIdentity =
+    options.avoidTrackIdentity || getTrackIdentifier(state.currentTrack) || null;
+  const desiredLibraryKey = options.libraryKey || getCurrentPhaseLibraryKey();
 
-  if (!ensureShuffleQueue({ useRecentHistory: shouldUseRecentHistory, avoidTrackId })) {
+  if (
+    !ensureShuffleQueue({
+      libraryKey: desiredLibraryKey,
+      useRecentHistory: shouldUseRecentHistory,
+      avoidTrackIdentity,
+    })
+  ) {
     return false;
   }
 
@@ -949,14 +1154,27 @@ function applyPhase(index, force = false) {
     return;
   }
 
+  const previousPhase = state.currentPhase;
   state.phaseIndex = index;
   state.currentPhase = phase.id;
+  state.currentPhaseLibraryKey = getCurrentPhaseLibraryKey(phase.id);
   state.phaseStartTime = phase.startRemaining;
   state.phaseEndTime = phase.endRemaining;
 
   phaseTitle.textContent = phase.title;
   phaseNote.textContent = phase.note;
   phaseReflection.textContent = getReflectionForMood(state.mood, phase.id);
+
+  if (
+    state.isRunning &&
+    (force || previousPhase !== phase.id || state.shuffleQueueLibraryKey !== state.currentPhaseLibraryKey)
+  ) {
+    prepareShuffleQueue({
+      libraryKey: state.currentPhaseLibraryKey,
+      useRecentHistory: true,
+      avoidTrackIdentity: getTrackIdentifier(state.currentTrack) || null,
+    });
+  }
 }
 
 function syncPhaseFromRemaining(force = false) {
@@ -1079,7 +1297,7 @@ function renderRecommendationScreen() {
 }
 
 function loadTrack(track, libraryKey, index) {
-  if (!track) {
+  if (!track || track.playable === false) {
     return null;
   }
 
@@ -1090,6 +1308,7 @@ function loadTrack(track, libraryKey, index) {
   musicPlayer.src = track.src;
   musicPlayer.load();
   musicPlayer.volume = DEFAULT_VOLUME;
+  musicPlayer.currentTime = 0;
 
   updateNowPlaying(track, index);
 
@@ -1144,136 +1363,68 @@ function handleTrackFailure() {
 
   state.trackFailureCount += 1;
 
-  const currentTracks = getTracksForLibraryKey(
-    getPreferredLibraryKeyForCurrentPhase(),
-  );
+  const currentTracks = getTracksForLibraryKey(getCurrentPhaseLibraryKey());
 
   if (state.trackFailureCount >= Math.max(currentTracks.length, 1)) {
     stopMusic(true);
     return;
   }
 
-  playNextTrackFromQueue({ avoidTrackId: state.currentTrack?.src || null });
+  playNextTrackFromQueue({
+    useRecentHistory: true,
+    avoidTrackIdentity: getTrackIdentifier(state.currentTrack) || null,
+    libraryKey: getCurrentPhaseLibraryKey(),
+  });
 }
 
-function stopWakeChime() {
-  if (state.wakeOscillator) {
-    try {
-      state.wakeOscillator.onended = null;
-      state.wakeOscillator.stop();
-    } catch {
-      // Ignore oscillator shutdown errors.
-    }
-
-    try {
-      state.wakeOscillator.disconnect();
-    } catch {
-      // Ignore disconnect issues.
-    }
-
-    state.wakeOscillator = null;
-  }
-
-  if (state.wakeGain) {
-    try {
-      state.wakeGain.disconnect();
-    } catch {
-      // Ignore disconnect issues.
-    }
-
-    state.wakeGain = null;
-  }
-
-  if (state.wakeContext) {
-    const context = state.wakeContext;
-    state.wakeContext = null;
-    context.close().catch(() => {
-      // Ignore close failures.
-    });
-  }
+function stopCompletionAudio() {
+  completionPlayer.pause();
+  completionPlayer.currentTime = 0;
 }
 
-function ensureWakeContext() {
-  const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
-
-  if (!AudioContextCtor) {
-    return null;
-  }
-
-  if (state.wakeContext && state.wakeContext.state !== "closed") {
-    return state.wakeContext;
-  }
-
-  state.wakeContext = new AudioContextCtor();
-  return state.wakeContext;
-}
-
-function playWakeChime(sessionId) {
+function playWakeUpSound(sessionId) {
   return new Promise((resolve) => {
     if (sessionId !== state.sessionId) {
       resolve();
       return;
     }
 
-    const context = ensureWakeContext();
+    stopCompletionAudio();
+    completionPlayer.src = SYSTEM_AUDIO.wakeUp.src;
+    completionPlayer.currentTime = 0;
 
-    if (!context) {
-      resolve();
-      return;
-    }
+    const cleanup = () => {
+      completionPlayer.removeEventListener("ended", onEnded);
+      completionPlayer.removeEventListener("error", onError);
+    };
 
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-
-    state.wakeOscillator = oscillator;
-    state.wakeGain = gain;
-
-    oscillator.type = "sine";
-    oscillator.connect(gain);
-    gain.connect(context.destination);
-
-    const startTime = context.currentTime + 0.05;
-    const endTime = startTime + 1.1;
-
-    oscillator.frequency.setValueAtTime(523.25, startTime);
-    oscillator.frequency.setValueAtTime(659.25, startTime + 0.36);
-    oscillator.frequency.setValueAtTime(783.99, startTime + 0.72);
-
-    gain.gain.setValueAtTime(0.0001, startTime);
-    gain.gain.exponentialRampToValueAtTime(0.05, startTime + 0.08);
-    gain.gain.exponentialRampToValueAtTime(0.0001, endTime);
-
-    oscillator.onended = () => {
-      stopWakeChime();
+    const onEnded = () => {
+      cleanup();
       resolve();
     };
 
-    context
-      .resume()
-      .catch(() => {
-        // If the browser refuses to resume, we still try to play.
-      })
-      .finally(() => {
-        if (sessionId !== state.sessionId) {
-          stopWakeChime();
-          resolve();
-          return;
-        }
+    const onError = () => {
+      cleanup();
+      resolve();
+    };
 
-        try {
-          oscillator.start(startTime);
-          oscillator.stop(endTime);
-        } catch {
-          stopWakeChime();
-          resolve();
-        }
+    completionPlayer.addEventListener("ended", onEnded, { once: true });
+    completionPlayer.addEventListener("error", onError, { once: true });
+
+    completionPlayer
+      .play()
+      .catch(() => {
+        cleanup();
+        resolve();
       });
   });
 }
 
 function clearSessionState() {
   state.sessionType = null;
+  state.sessionAudio = null;
   state.currentPhase = null;
+  state.currentPhaseLibraryKey = null;
   state.phaseStartTime = null;
   state.phaseEndTime = null;
   state.phasePlan = [];
@@ -1307,7 +1458,7 @@ function resetSessionToHome() {
   state.isRunning = false;
   state.isPaused = false;
 
-  stopWakeChime();
+  stopCompletionAudio();
   stopMusic(true);
   clearShuffleState();
   clearSessionState();
@@ -1340,8 +1491,14 @@ function startSession() {
   const sessionType = resolveSessionType(state.mood, state.reason, state.duration);
   const phasePlan = buildPhasePlan(sessionType, state.duration);
   const sessionDurationSeconds = getSessionRuntimeSeconds(state.duration);
+  const sessionAudio = buildSessionAudio(
+    state.mood,
+    state.reason,
+    state.duration,
+    sessionType,
+  );
 
-  stopWakeChime();
+  stopCompletionAudio();
   cancelAnimationFrame(state.fadeFrame);
   state.fadeFrame = null;
 
@@ -1350,6 +1507,7 @@ function startSession() {
   state.isPaused = false;
   state.trackFailureCount = 0;
   state.sessionType = sessionType;
+  state.sessionAudio = sessionAudio;
   state.phasePlan = phasePlan;
   state.sessionDurationSeconds = sessionDurationSeconds;
   state.remainingSeconds = sessionDurationSeconds;
@@ -1365,26 +1523,11 @@ function startSession() {
   showScreen(screens.active);
   playNextTrackFromQueue({
     useRecentHistory: true,
-    avoidTrackId: state.recentTrackIds[0] || null,
+    avoidTrackIdentity: state.recentTrackIds[0] || null,
+    libraryKey: getCurrentPhaseLibraryKey(),
   });
 
-  const sessionId = state.sessionId;
-
-  if (state.wakeContext && state.wakeContext.state === "suspended") {
-    state.wakeContext.resume().catch(() => {
-      // The chime can still recover later when the timer completes.
-    });
-  } else {
-    ensureWakeContext();
-
-    if (state.wakeContext) {
-      state.wakeContext.resume().catch(() => {
-        // The chime will still attempt to play when the timer completes.
-      });
-    }
-  }
-
-  startTimerLoop(sessionId);
+  startTimerLoop(state.sessionId);
 }
 
 /* ========================================
@@ -1398,7 +1541,11 @@ musicPlayer.addEventListener("ended", () => {
     return;
   }
 
-  playNextTrackFromQueue({ avoidTrackId: state.currentTrack?.src || null });
+  playNextTrackFromQueue({
+    useRecentHistory: true,
+    avoidTrackIdentity: getTrackIdentifier(state.currentTrack) || null,
+    libraryKey: getCurrentPhaseLibraryKey(),
+  });
 });
 
 musicPlayer.addEventListener("error", () => {
@@ -1466,7 +1613,7 @@ async function finishReset(sessionId) {
     return;
   }
 
-  await playWakeChime(sessionId);
+  await playWakeUpSound(sessionId);
 
   if (sessionId !== state.sessionId) {
     return;
