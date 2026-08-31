@@ -449,7 +449,6 @@ const REFLECTIONS = {
 };
 
 const DEFAULT_VOLUME = 0.45;
-const FADE_OUT_DURATION = 1800;
 const PROGRESS_RADIUS = 108;
 const PROGRESS_CIRCUMFERENCE = 2 * Math.PI * PROGRESS_RADIUS;
 const TEST_MODE = new URLSearchParams(window.location.search).has("phaseTest");
@@ -486,6 +485,7 @@ const state = {
   timer: null,
   isRunning: false,
   isPaused: false,
+  sessionStatus: "idle",
   sessionId: 0,
   trackFailureCount: 0,
   trackAdvanceTimer: null,
@@ -875,7 +875,13 @@ function clearTrackAdvanceTimer() {
 }
 
 function scheduleTrackAdvanceTimer() {
-  if (!TEST_MODE || !state.isRunning || state.isPaused || !state.currentTrack) {
+  if (
+    !TEST_MODE ||
+    state.sessionStatus !== "active" ||
+    !state.isRunning ||
+    state.isPaused ||
+    !state.currentTrack
+  ) {
     return;
   }
 
@@ -886,6 +892,7 @@ function scheduleTrackAdvanceTimer() {
   state.trackAdvanceTimer = setTimeout(() => {
     if (
       token !== state.trackAdvanceToken ||
+      state.sessionStatus !== "active" ||
       !state.isRunning ||
       state.isPaused ||
       !state.currentTrack
@@ -944,6 +951,10 @@ function clearShuffleState() {
 }
 
 function playNextTrackFromQueue(options = {}) {
+  if (state.sessionStatus !== "active" || !state.isRunning || state.isPaused) {
+    return false;
+  }
+
   const shouldUseRecentHistory = Boolean(options.useRecentHistory);
   const avoidTrackIdentity =
     options.avoidTrackIdentity || getTrackIdentifier(state.currentTrack) || null;
@@ -968,6 +979,7 @@ function playNextTrackFromQueue(options = {}) {
   const currentLibraryKey = state.shuffleQueueLibraryKey;
   const trackIndex = getTrackIndexInLibrary(nextTrack, currentLibraryKey);
 
+  console.info("[STILL] Selected track:", nextTrack.title);
   loadTrack(nextTrack, currentLibraryKey, trackIndex);
   playCurrentTrack();
 
@@ -1155,6 +1167,8 @@ function applyPhase(index, force = false) {
   }
 
   const previousPhase = state.currentPhase;
+  const previousTrackIdentity = getTrackIdentifier(state.currentTrack) || null;
+  const phaseChanged = Boolean(previousPhase && previousPhase !== phase.id);
   state.phaseIndex = index;
   state.currentPhase = phase.id;
   state.currentPhaseLibraryKey = getCurrentPhaseLibraryKey(phase.id);
@@ -1165,19 +1179,44 @@ function applyPhase(index, force = false) {
   phaseNote.textContent = phase.note;
   phaseReflection.textContent = getReflectionForMood(state.mood, phase.id);
 
+  if (phaseChanged) {
+    console.info("[STILL] Phase transition:", `${previousPhase.toUpperCase()} → ${phase.id.toUpperCase()}`);
+    console.info("[STILL] Active audio library:", state.currentPhaseLibraryKey);
+  }
+
   if (
+    state.sessionStatus === "active" &&
     state.isRunning &&
     (force || previousPhase !== phase.id || state.shuffleQueueLibraryKey !== state.currentPhaseLibraryKey)
   ) {
+    clearTrackAdvanceTimer();
+    if (phaseChanged) {
+      stopMusic(true);
+      state.shuffleQueue = [];
+      state.shuffleQueueLibraryKey = null;
+    }
+
     prepareShuffleQueue({
       libraryKey: state.currentPhaseLibraryKey,
       useRecentHistory: true,
-      avoidTrackIdentity: getTrackIdentifier(state.currentTrack) || null,
+      avoidTrackIdentity: previousTrackIdentity,
     });
+
+    if (phaseChanged) {
+      playNextTrackFromQueue({
+        useRecentHistory: true,
+        avoidTrackIdentity: previousTrackIdentity,
+        libraryKey: state.currentPhaseLibraryKey,
+      });
+    }
   }
 }
 
 function syncPhaseFromRemaining(force = false) {
+  if (state.sessionStatus !== "active" || !state.isRunning) {
+    return;
+  }
+
   const index = getPhaseIndexForRemaining(state.remainingSeconds);
 
   if (index === -1) {
@@ -1438,6 +1477,7 @@ function clearSessionState() {
   state.shuffleQueue = [];
   state.shuffleQueueLibraryKey = null;
   state.playedThisCycle = [];
+  state.sessionStatus = "idle";
 }
 
 function clearSelectionState() {
@@ -1457,6 +1497,7 @@ function resetSessionToHome() {
 
   state.isRunning = false;
   state.isPaused = false;
+  state.sessionStatus = "idle";
 
   stopCompletionAudio();
   stopMusic(true);
@@ -1505,6 +1546,7 @@ function startSession() {
   state.sessionId += 1;
   state.isRunning = true;
   state.isPaused = false;
+  state.sessionStatus = "active";
   state.trackFailureCount = 0;
   state.sessionType = sessionType;
   state.sessionAudio = sessionAudio;
@@ -1537,7 +1579,7 @@ function startSession() {
 musicPlayer.addEventListener("ended", () => {
   clearTrackAdvanceTimer();
 
-  if (!state.isRunning || state.isPaused) {
+  if (state.sessionStatus !== "active" || !state.isRunning || state.isPaused) {
     return;
   }
 
@@ -1551,7 +1593,7 @@ musicPlayer.addEventListener("ended", () => {
 musicPlayer.addEventListener("error", () => {
   clearTrackAdvanceTimer();
 
-  if (!state.isRunning || state.isPaused) {
+  if (state.sessionStatus !== "active" || !state.isRunning || state.isPaused) {
     return;
   }
 
@@ -1559,7 +1601,7 @@ musicPlayer.addEventListener("error", () => {
 });
 
 musicPlayer.addEventListener("playing", () => {
-  if (!state.isRunning || state.isPaused) {
+  if (state.sessionStatus !== "active" || !state.isRunning || state.isPaused) {
     return;
   }
 
@@ -1579,7 +1621,12 @@ function startTimerLoop(sessionId) {
   stopTimerLoop();
 
   state.timer = setInterval(() => {
-    if (sessionId !== state.sessionId || !state.isRunning || state.isPaused) {
+    if (
+      sessionId !== state.sessionId ||
+      state.sessionStatus !== "active" ||
+      !state.isRunning ||
+      state.isPaused
+    ) {
       return;
     }
 
@@ -1595,23 +1642,24 @@ function startTimerLoop(sessionId) {
 }
 
 async function finishReset(sessionId) {
-  if (sessionId !== state.sessionId) {
+  if (sessionId !== state.sessionId || state.sessionStatus !== "active") {
     return;
   }
 
-  stopTimerLoop();
-
+  // Invalidate every playback path before touching the audio element.
+  state.sessionStatus = "finishing";
   state.isRunning = false;
   state.isPaused = false;
+  stopTimerLoop();
+  clearTrackAdvanceTimer();
+  cancelAnimationFrame(state.fadeFrame);
+  state.fadeFrame = null;
+  state.shuffleQueue = [];
+  state.shuffleQueueLibraryKey = null;
+  stopMusic(true);
 
   updatePauseButton(false);
   setPlayingStatus("Playing");
-
-  await fadeMusicOut(sessionId);
-
-  if (sessionId !== state.sessionId) {
-    return;
-  }
 
   await playWakeUpSound(sessionId);
 
@@ -1620,45 +1668,8 @@ async function finishReset(sessionId) {
   }
 
   completeDuration.textContent = `${state.duration} MINUTES`;
+  state.sessionStatus = "complete";
   showScreen(screens.complete);
-}
-
-function fadeMusicOut(sessionId) {
-  return new Promise((resolve) => {
-    if (sessionId !== state.sessionId) {
-      resolve();
-      return;
-    }
-
-    if (musicPlayer.paused) {
-      stopMusic(true);
-      resolve();
-      return;
-    }
-
-    const startVolume = musicPlayer.volume;
-    const startTime = performance.now();
-
-    const step = (now) => {
-      if (sessionId !== state.sessionId) {
-        resolve();
-        return;
-      }
-
-      const progress = Math.min((now - startTime) / FADE_OUT_DURATION, 1);
-      musicPlayer.volume = Math.max(0, startVolume * (1 - progress));
-
-      if (progress < 1) {
-        state.fadeFrame = requestAnimationFrame(step);
-        return;
-      }
-
-      stopMusic(true);
-      resolve();
-    };
-
-    state.fadeFrame = requestAnimationFrame(step);
-  });
 }
 
 /* ========================================
