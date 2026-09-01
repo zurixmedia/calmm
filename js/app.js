@@ -1189,26 +1189,11 @@ function applyPhase(index, force = false) {
     state.isRunning &&
     (force || previousPhase !== phase.id || state.shuffleQueueLibraryKey !== state.currentPhaseLibraryKey)
   ) {
-    clearTrackAdvanceTimer();
-    if (phaseChanged) {
-      stopMusic(true);
-      state.shuffleQueue = [];
-      state.shuffleQueueLibraryKey = null;
-    }
-
     prepareShuffleQueue({
       libraryKey: state.currentPhaseLibraryKey,
       useRecentHistory: true,
       avoidTrackIdentity: previousTrackIdentity,
     });
-
-    if (phaseChanged) {
-      playNextTrackFromQueue({
-        useRecentHistory: true,
-        avoidTrackIdentity: previousTrackIdentity,
-        libraryKey: state.currentPhaseLibraryKey,
-      });
-    }
   }
 }
 
