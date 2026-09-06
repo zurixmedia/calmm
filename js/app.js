@@ -541,6 +541,7 @@ const state = {
   currentTrackIndex: -1,
   currentTrackLibraryKey: null,
   currentTrackStarted: false,
+  playbackToken: 0,
   shuffleQueue: [],
   shuffleQueueLibraryKey: null,
   playedThisCycle: [],
@@ -1289,20 +1290,16 @@ function applyPhase(index, force = false) {
     (force || previousPhase !== phase.id || state.shuffleQueueLibraryKey !== state.currentPhaseLibraryKey)
   ) {
     if (phaseChanged) {
-      stopMusic(true);
-    }
-
-    prepareShuffleQueue({
-      libraryKey: state.currentPhaseLibraryKey,
-      useRecentHistory: true,
-      avoidTrackIdentity: previousTrackIdentity,
-    });
-
-    if (phaseChanged) {
-      playNextTrackFromQueue({
+      // Keep the current song playing. The next ended event will build a
+      // queue from this newly active phase instead of the old phase.
+      state.shuffleQueue = [];
+      state.shuffleQueueLibraryKey = null;
+      state.playedThisCycle = [];
+    } else if (force) {
+      prepareShuffleQueue({
+        libraryKey: state.currentPhaseLibraryKey,
         useRecentHistory: true,
         avoidTrackIdentity: previousTrackIdentity,
-        libraryKey: state.currentPhaseLibraryKey,
       });
     }
   }
@@ -1439,6 +1436,7 @@ function loadTrack(track, libraryKey, index) {
   state.trackFailureCount = 0;
   state.failedTrackIds.delete(getTrackIdentifier(track));
   state.currentTrackStarted = false;
+  state.playbackToken += 1;
   state.currentTrackLibraryKey = libraryKey;
 
   musicPlayer.src = track.src;
@@ -1451,12 +1449,17 @@ function loadTrack(track, libraryKey, index) {
   return track;
 }
 
-function playCurrentTrack() {
+function playCurrentTrack(playbackToken = state.playbackToken) {
   const playPromise = musicPlayer.play();
 
   if (playPromise && typeof playPromise.catch === "function") {
     playPromise.catch(() => {
-      if (state.sessionStatus === "active" && state.isRunning && !state.isPaused) {
+      if (
+        playbackToken === state.playbackToken &&
+        state.sessionStatus === "active" &&
+        state.isRunning &&
+        !state.isPaused
+      ) {
         handleTrackFailure();
       }
     });
@@ -1479,6 +1482,7 @@ function stopMusic(clearSource = true) {
   clearTrackAdvanceTimer();
 
   musicPlayer.pause();
+  state.playbackToken += 1;
   musicPlayer.volume = DEFAULT_VOLUME;
 
   if (clearSource) {
@@ -1685,10 +1689,18 @@ function startSession() {
 musicPlayer.addEventListener("ended", () => {
   clearTrackAdvanceTimer();
 
-  if (state.sessionStatus !== "active" || !state.isRunning || state.isPaused) {
+  if (
+    state.sessionStatus !== "active" ||
+    !state.isRunning ||
+    state.isPaused ||
+    !state.currentTrackStarted ||
+    (!musicPlayer.ended && !TEST_MODE)
+  ) {
     return;
   }
 
+  // Resolve the library at the moment the track ends. A phase may have
+  // changed while this track was playing.
   playNextTrackFromQueue({
     useRecentHistory: true,
     avoidTrackIdentity: getTrackIdentifier(state.currentTrack) || null,
