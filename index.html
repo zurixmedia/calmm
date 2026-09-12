@@ -180,7 +180,7 @@
       <!-- ACTIVE RESET SCREEN -->
       <section id="active-screen" class="screen">
         <div class="active-reset">
-          <div class="active-label">RESETTING</div>
+          <div class="active-label">YOUR SESSION</div>
 
           <div class="phase-copy" aria-live="polite">
             <p id="phase-title" class="phase-title">Settle in.</p>
@@ -204,7 +204,12 @@
                 />
               </svg>
 
-              <div class="timer-text" id="timer-display">20:00</div>
+              <div
+                class="timer-text"
+                id="timer-display"
+                role="timer"
+                aria-live="polite"
+              >20:00</div>
             </div>
           </div>
 
@@ -221,12 +226,12 @@
             <button
               id="pause-button"
               class="pause-button"
-              aria-label="Pause reset"
+              aria-label="Pause session"
             >
               ||
             </button>
 
-            <button id="end-reset-button" class="text-button">End reset</button>
+            <button id="end-reset-button" class="text-button">End session</button>
           </div>
         </div>
       </section>
@@ -238,11 +243,13 @@
 
           <p id="complete-duration" class="eyebrow">20 MINUTES</p>
 
-          <h1>Reset complete.</h1>
+          <h1>You're back.</h1>
 
-          <p class="complete-message">Welcome back.</p>
+          <p class="complete-message">Take a moment before jumping back in.</p>
 
-          <button id="done-button" class="primary-button wide">DONE</button>
+          <button id="done-button" class="primary-button wide">
+            START ANOTHER SESSION
+          </button>
         </div>
       </section>
     </main>

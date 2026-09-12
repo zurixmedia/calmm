@@ -595,6 +595,7 @@ const beginResetButton = document.getElementById("begin-reset-button");
 const phaseTitle = document.getElementById("phase-title");
 const phaseNote = document.getElementById("phase-note");
 const phaseReflection = document.getElementById("phase-reflection");
+const phaseCopy = document.querySelector(".phase-copy");
 const timerDisplay = document.getElementById("timer-display");
 const progressCircle = document.getElementById("progress-circle");
 const completeDuration = document.getElementById("complete-duration");
@@ -1132,6 +1133,18 @@ function updateNowPlaying(track, index = -1) {
 
 function updatePauseButton(isPaused) {
   pauseButton.textContent = isPaused ? ">" : "||";
+  pauseButton.setAttribute(
+    "aria-label",
+    isPaused ? "Resume session" : "Pause session",
+  );
+}
+
+function animatePhaseChange() {
+  phaseCopy.classList.remove("phase-change");
+
+  requestAnimationFrame(() => {
+    phaseCopy.classList.add("phase-change");
+  });
 }
 
 function updateMoodButtons() {
@@ -1279,6 +1292,10 @@ function applyPhase(index, force = false) {
   phaseNote.textContent = phase.note;
   phaseReflection.textContent = getReflectionForMood(state.mood, phase.id);
 
+  if (phaseChanged) {
+    animatePhaseChange();
+  }
+
   if (phaseChanged && AUDIO_DEBUG) {
     console.info("[STILL] Phase transition:", `${previousPhase.toUpperCase()} → ${phase.id.toUpperCase()}`);
     console.info("[STILL] Active audio library:", state.currentPhaseLibraryKey);
@@ -1325,62 +1342,62 @@ function buildRecommendationCopy(mood, reason, duration, sessionType) {
   if (mood === "Stressed" && reason === "School") {
     return {
       title: "Let's slow things down.",
-      description: `You do not need to fix everything right now. This ${durationLabel} reset gives you time to settle, shift, and return.`,
+      description: `A calm ${durationLabel} reset to make a little room before you return.`,
     };
   }
 
   if (mood === "Frustrated" && reason === "Work") {
     return {
       title: "Let's give your mind some space.",
-      description: `A ${durationLabel} reset to step away, shift your headspace, and return.`,
+      description: `A ${durationLabel} reset to step away and come back gently.`,
     };
   }
 
   if (mood === "Tired" && reason === "Lack of sleep") {
     return {
       title: "You can rest for a while.",
-      description: `A gentle ${durationLabel} reset with room to settle and return.`,
+      description: `A gentle ${durationLabel} reset with time to rest and return.`,
     };
   }
 
   if (mood === "Bored" && reason === "Something uplifting") {
     return {
       title: "Let's change the energy.",
-      description: `A lighter ${durationLabel.toLowerCase()} reset to change the energy and return.`,
+      description: `A lighter ${durationLabel.toLowerCase()} reset to shift the energy.`,
     };
   }
 
   if (sessionType === "FOCUS") {
     return {
       title: "Give this moment your attention.",
-      description: `A steady ${durationLabel.toLowerCase()} reset for a clearer next step.`,
+      description: `A steady ${durationLabel.toLowerCase()} reset for the next step.`,
     };
   }
 
   if (sessionType === "RELEASE") {
     return {
       title: "Let's give your mind some space.",
-      description: `A ${durationLabel} reset to step away and come back.`,
+      description: `A ${durationLabel} reset to step away and come back gently.`,
     };
   }
 
   if (sessionType === "LIFT") {
     return {
       title: "Let's change the energy.",
-      description: `A lighter, more upbeat ${durationLabel.toLowerCase()} reset.`,
+      description: `A lighter ${durationLabel.toLowerCase()} reset to change the energy.`,
     };
   }
 
   if (sessionType === "SHORT_RESET") {
     return {
       title: "Let's take a brief pause.",
-      description: `A short ${durationLabel.toLowerCase()} reset.`,
+      description: `A short ${durationLabel.toLowerCase()} reset to settle and return.`,
     };
   }
 
   return {
     title: "Let's slow things down.",
-    description: `A ${durationLabel} reset with calm music.`,
+    description: "We'll start quietly, shift the energy, then bring you back.",
   };
 }
 
@@ -1665,6 +1682,9 @@ function startSession() {
   state.remainingSeconds = sessionDurationSeconds;
   clearShuffleState();
   state.recentTrackIds = loadRecentTrackIds();
+
+  nowPlayingTrack.textContent = `Preparing your ${formatDurationLabel(state.duration)} reset...`;
+  setPlayingStatus("Preparing");
 
   syncPhaseFromRemaining(true);
   updateTimerDisplay();
