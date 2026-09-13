@@ -258,7 +258,7 @@ const RETURN_LIBRARY = {
 };
 
 const SYSTEM_AUDIO = {
-  wakeUp: createSystemTrack("WAKE UP.mp3", "WAKE UP"),
+  completion: createSystemTrack("WAKE UP.mp3", "WAKE UP"),
 };
 
 const AUDIO_LIBRARY_TRACKS = {
@@ -551,6 +551,7 @@ const state = {
   isPaused: false,
   sessionStatus: "idle",
   sessionId: 0,
+  completionStarted: false,
   trackFailureCount: 0,
   failedTrackIds: new Set(),
   trackAdvanceTimer: null,
@@ -605,7 +606,7 @@ const doneButton = document.getElementById("done-button");
 const playingStatus = document.getElementById("playing-status");
 const nowPlayingTrack = document.querySelector(".now-playing strong");
 const musicPlayer = document.getElementById("reset-music");
-const completionPlayer = new Audio(SYSTEM_AUDIO.wakeUp.src);
+  const completionPlayer = new Audio(SYSTEM_AUDIO.completion.src);
 
 musicPlayer.preload = "auto";
 musicPlayer.volume = DEFAULT_VOLUME;
@@ -1548,15 +1549,16 @@ function stopCompletionAudio() {
   completionPlayer.currentTime = 0;
 }
 
-function playWakeUpSound(sessionId) {
+function playCompletionAudio(sessionId) {
   return new Promise((resolve) => {
-    if (sessionId !== state.sessionId) {
+    if (sessionId !== state.sessionId || state.completionStarted) {
       resolve();
       return;
     }
 
+    state.completionStarted = true;
     stopCompletionAudio();
-    completionPlayer.src = SYSTEM_AUDIO.wakeUp.src;
+    completionPlayer.src = SYSTEM_AUDIO.completion.src;
     completionPlayer.currentTime = 0;
 
     const cleanup = () => {
@@ -1605,6 +1607,7 @@ function clearSessionState() {
   state.shuffleQueueLibraryKey = null;
   state.playedThisCycle = [];
   state.sessionStatus = "idle";
+  state.completionStarted = false;
 }
 
 function clearSelectionState() {
@@ -1674,6 +1677,7 @@ function startSession() {
   state.isRunning = true;
   state.isPaused = false;
   state.sessionStatus = "active";
+  state.completionStarted = false;
   state.trackFailureCount = 0;
   state.sessionType = sessionType;
   state.sessionAudio = sessionAudio;
@@ -1799,7 +1803,7 @@ async function finishReset(sessionId) {
   updatePauseButton(false);
   setPlayingStatus("Playing");
 
-  await playWakeUpSound(sessionId);
+  await playCompletionAudio(sessionId);
 
   if (sessionId !== state.sessionId) {
     return;
