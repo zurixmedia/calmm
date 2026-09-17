@@ -1931,3 +1931,20 @@ setPlayingStatus("Playing");
 updateTimerDisplay();
 updateProgress();
 resetPhaseCopy();
+
+function registerServiceWorker() {
+  if (
+    !("serviceWorker" in navigator) ||
+    !["http:", "https:"].includes(window.location.protocol)
+  ) {
+    return;
+  }
+
+  navigator.serviceWorker
+    .register("./service-worker.js", { updateViaCache: "none" })
+    .catch(() => {
+      // Offline/PWA support must never prevent the app from starting.
+    });
+}
+
+registerServiceWorker();
