@@ -9,7 +9,7 @@
       content="Still - take a moment. Reset with calming music and a gentle timer."
     />
 
-    <meta name="theme-color" content="#0D1112" />
+    <meta name="theme-color" content="#0B1010" />
 
     <title>Still - Reset</title>
 
@@ -28,16 +28,25 @@
         </header>
 
         <div class="home-content">
-          <div class="clock-area">
-            <time id="current-time">10:42 PM</time>
+          <div class="home-intro">
+            <p class="eyebrow">A QUIET PLACE TO RESET</p>
+            <h1>Make space for<br />what matters.</h1>
+          </div>
 
+          <div class="clock-card">
+            <div>
+              <p class="card-label">RIGHT NOW</p>
+              <time id="current-time">10:42 PM</time>
+            </div>
             <p>Take a moment.</p>
           </div>
 
           <button id="start-button" class="primary-button">
-            <span>START</span>
-            <small>RESET</small>
+            <span>START RESET</span>
+            <small>Choose a little time for yourself</small>
           </button>
+
+          <p class="home-note">A gentle timer and music-led pause.</p>
         </div>
       </section>
 
@@ -59,12 +68,12 @@
           <h1>How are you feeling right now?</h1>
 
           <div id="mood-options" class="choice-grid mood-grid" aria-label="Choose your mood">
-            <button class="choice-card mood-card" data-mood="Calm" type="button">Calm</button>
-            <button class="choice-card mood-card" data-mood="Stressed" type="button">Stressed</button>
-            <button class="choice-card mood-card" data-mood="Low" type="button">Low</button>
-            <button class="choice-card mood-card" data-mood="Frustrated" type="button">Frustrated</button>
-            <button class="choice-card mood-card" data-mood="Tired" type="button">Tired</button>
-            <button class="choice-card mood-card" data-mood="Bored" type="button">Bored</button>
+            <button class="choice-card mood-card" data-mood="Calm" type="button"><span class="choice-orb" aria-hidden="true"></span><span>Calm</span></button>
+            <button class="choice-card mood-card" data-mood="Stressed" type="button"><span class="choice-orb" aria-hidden="true"></span><span>Stressed</span></button>
+            <button class="choice-card mood-card" data-mood="Low" type="button"><span class="choice-orb" aria-hidden="true"></span><span>Low</span></button>
+            <button class="choice-card mood-card" data-mood="Frustrated" type="button"><span class="choice-orb" aria-hidden="true"></span><span>Frustrated</span></button>
+            <button class="choice-card mood-card" data-mood="Tired" type="button"><span class="choice-orb" aria-hidden="true"></span><span>Tired</span></button>
+            <button class="choice-card mood-card" data-mood="Bored" type="button"><span class="choice-orb" aria-hidden="true"></span><span>Bored</span></button>
           </div>
         </div>
       </section>
@@ -166,9 +175,12 @@
           <h1 id="recommendation-title">Your reset is ready.</h1>
 
           <div class="summary-card" aria-live="polite">
-            <p id="recommendation-kicker" class="summary-kicker"></p>
-            <p id="recommendation-description" class="summary-description"></p>
-            <p id="recommendation-meta" class="summary-meta"></p>
+            <div class="summary-art" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="summary-copy">
+              <p id="recommendation-kicker" class="summary-kicker"></p>
+              <p id="recommendation-description" class="summary-description"></p>
+              <p id="recommendation-meta" class="summary-meta"></p>
+            </div>
           </div>
 
           <button id="begin-reset-button" class="primary-button wide">
@@ -180,11 +192,18 @@
       <!-- ACTIVE RESET SCREEN -->
       <section id="active-screen" class="screen">
         <div class="active-reset">
-          <div class="active-label">YOUR SESSION</div>
+          <div class="active-topline">
+            <div class="active-label">YOUR SESSION</div>
+            <div id="phase-title" class="phase-badge" aria-live="polite">Settling</div>
+          </div>
+
+          <div class="session-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-core"></div>
+          </div>
 
           <div class="phase-copy" aria-live="polite">
-            <p id="phase-title" class="phase-title">Settle in.</p>
-
             <p id="phase-note" class="phase-note">Take a moment.</p>
 
             <p id="phase-reflection" class="phase-reflection"></p>
@@ -228,7 +247,7 @@
               class="pause-button"
               aria-label="Pause session"
             >
-              ||
+              <span aria-hidden="true">&#10074;&#10074;</span>
             </button>
 
             <button id="end-reset-button" class="text-button">End session</button>
@@ -239,7 +258,7 @@
       <!-- COMPLETE SCREEN -->
       <section id="complete-screen" class="screen">
         <div class="complete-content">
-          <div class="complete-icon">✓</div>
+          <div class="complete-art" aria-hidden="true"><span>&#10003;</span></div>
 
           <p id="complete-duration" class="eyebrow">20 MINUTES</p>
 
