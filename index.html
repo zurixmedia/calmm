@@ -21,32 +21,82 @@
     <main id="app">
       <!-- HOME SCREEN -->
       <section id="home-screen" class="screen active">
-        <header class="topbar">
-          <div class="logo">STILL</div>
+        <div class="still-home-card">
+          <header class="topbar">
+            <div class="logo">STILL</div>
 
-          <div class="header-spacer" aria-hidden="true"></div>
-        </header>
+            <div class="header-spacer" aria-hidden="true"></div>
+          </header>
 
-        <div class="home-content">
-          <div class="home-intro">
-            <p class="eyebrow">A QUIET PLACE TO RESET</p>
-            <h1>Make space for<br />what matters.</h1>
+          <div class="still-home-landscape" aria-hidden="true">
+            <svg viewBox="0 0 400 470" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="still-sky" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#82928a" />
+                  <stop offset="100%" stop-color="#61756f" />
+                </linearGradient>
+              </defs>
+              <rect width="400" height="470" fill="url(#still-sky)" />
+              <path d="M0 238 C34 203 65 188 102 194 C139 200 153 166 192 162 C235 157 251 190 289 185 C333 178 365 197 400 182 V470 H0Z" fill="#a0aaa0" opacity=".48" />
+              <path d="M0 268 C50 227 89 233 129 222 C175 210 193 186 238 201 C277 214 307 207 340 223 C365 236 383 231 400 222 V470 H0Z" fill="#71847d" opacity=".9" />
+              <path d="M0 303 C45 267 84 260 124 271 C164 282 190 263 224 251 C277 232 315 266 350 259 C371 255 386 247 400 239 V470 H0Z" fill="#49645f" />
+              <path d="M0 334 C42 304 78 299 115 307 C157 316 186 290 227 289 C273 288 294 309 329 301 C357 294 381 303 400 315 V470 H0Z" fill="#294745" />
+              <g fill="#3e5a55" opacity=".72">
+                <path d="M23 357 l14-47 14 47-8-5 11 25H20l11-25Z" />
+                <path d="M62 361 l11-60 12 60-7-7 12 30H54l12-30Z" />
+                <path d="M106 361 l13-44 14 44-8-5 10 25H98l11-25Z" />
+                <path d="M159 355 l12-62 13 62-8-7 13 34h-38l13-34Z" />
+                <path d="M215 360 l10-48 11 48-7-6 10 27h-33l10-27Z" />
+                <path d="M272 355 l15-67 15 67-9-8 14 38h-42l14-38Z" />
+                <path d="M332 359 l10-51 12 51-7-7 11 31h-34l11-31Z" />
+                <path d="M378 353 l12-63 14 63-8-7 13 37h-39l13-37Z" />
+              </g>
+              <g fill="#183536">
+                <path d="M1 398 l20-78 20 78-12-9 18 48H0l17-48Z" />
+                <path d="M40 399 l16-104 18 104-11-11 18 57H27l18-57Z" />
+                <path d="M91 402 l17-82 18 82-11-9 17 47H80l17-47Z" />
+                <path d="M146 399 l23-111 23 111-14-12 20 60h-57l20-60Z" />
+                <path d="M210 402 l17-84 18 84-11-9 17 48h-52l17-48Z" />
+                <path d="M259 399 l21-105 22 105-13-11 20 59h-58l20-59Z" />
+                <path d="M324 400 l18-91 20 91-12-10 18 51h-54l18-51Z" />
+                <path d="M368 398 l17-108 20 108-12-11 19 61h-57l19-61Z" />
+              </g>
+            </svg>
           </div>
 
-          <div class="clock-card">
-            <div>
-              <p class="card-label">RIGHT NOW</p>
-              <time id="current-time">10:42 PM</time>
+          <div class="home-content">
+            <div class="still-home-symbol" aria-hidden="true">
+              <svg viewBox="0 0 96 72" fill="none">
+                <circle cx="48" cy="25" r="13" stroke="currentColor" stroke-width="2" />
+                <path d="M25 48C31 43 38 41 48 41C58 41 65 43 71 48" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M16 57C24 51 35 49 48 49C61 49 72 51 80 57" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M29 65C35 61 41 60 48 60C55 60 61 61 67 65" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
             </div>
-            <p>Take a moment.</p>
+
+            <div class="home-intro">
+              <p class="eyebrow">A QUIET PLACE TO RESET</p>
+              <h1>
+                <span class="desktop-home-heading">Make space for<br />what matters.</span>
+                <span class="mobile-home-heading">Take a moment.</span>
+              </h1>
+            </div>
+
+            <div class="clock-card">
+              <div>
+                <p class="card-label">RIGHT NOW</p>
+                <time id="current-time">10:42 PM</time>
+              </div>
+              <p>Take a moment.</p>
+            </div>
+
+            <button id="start-button" class="primary-button still-home-start">
+              <span>START RESET</span>
+              <small>Choose a little time for yourself</small>
+            </button>
+
+            <p class="home-note">A gentle timer and music-led pause.</p>
           </div>
-
-          <button id="start-button" class="primary-button">
-            <span>START RESET</span>
-            <small>Choose a little time for yourself</small>
-          </button>
-
-          <p class="home-note">A gentle timer and music-led pause.</p>
         </div>
       </section>
 
