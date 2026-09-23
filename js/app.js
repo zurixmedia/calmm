@@ -582,7 +582,7 @@ const durationBackButton = document.getElementById("duration-back-button");
 const recommendationBackButton = document.getElementById(
   "recommendation-back-button",
 );
-const moodButtons = document.querySelectorAll(".mood-card");
+const moodButtons = document.querySelectorAll(".mood-tile");
 const reasonQuestion = document.getElementById("reason-question");
 const reasonOptions = document.getElementById("reason-options");
 const durationButtons = document.querySelectorAll(".duration-card");
