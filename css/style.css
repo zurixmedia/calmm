@@ -156,10 +156,10 @@ button:focus-visible { outline: 2px solid var(--color-accent-strong); outline-of
 /* Scene background colours (fill the <div> behind the SVG for crisp loading) */
 .mood-scene-calm { background: #40856B; }
 .mood-scene-stressed { background: #8FA3B5; }
-.mood-scene-low { background: #BBAEA6; }
+.mood-scene-low { background: #8FA3B5; }
 .mood-scene-bored { background: #A6A495; }
-.mood-scene-frustrated { background: #C88787; }
-.mood-scene-tired { background: #E2A38E; }
+.mood-scene-frustrated { background: #BBAEA6; }
+.mood-scene-tired { background: #A6A495; }
 
 .recommendation-content { max-width: 620px; }
 .summary-card { width: 100%; padding: 16px; display: grid; grid-template-columns: 126px 1fr; gap: 20px; align-items: center; border: 1px solid var(--color-border); border-radius: 28px; background: rgba(23, 43, 43, 0.78); box-shadow: var(--shadow-soft); text-align: left; }
