@@ -1,426 +1,436 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta
-      name="description"
-      content="Still - take a moment. Reset with calming music and a gentle timer."
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta name="theme-color" content="#0B1010" />
+  <meta name="description" content="Still - take a moment. Reset with calming music and a gentle timer." />
 
-    <title>Still - Reset</title>
+  <meta name="theme-color" content="#0B1010" />
 
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="manifest" href="manifest.json" />
-  </head>
+  <title>Still - Reset</title>
 
-  <body>
-    <main id="app">
-      <!-- HOME SCREEN -->
-      <section id="home-screen" class="screen active">
-        <div class="still-home-card">
-          <header class="topbar">
-            <div class="logo">STILL</div>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
 
-            <div class="header-spacer" aria-hidden="true"></div>
-          </header>
+<body>
+  <main id="app">
+    <!-- HOME SCREEN -->
+    <section id="home-screen" class="screen active">
+      <div class="still-home-card">
+        <header class="topbar">
+          <div class="logo">STILL</div>
 
-          <div class="still-home-landscape" aria-hidden="true">
-            <svg viewBox="0 0 400 470" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="still-sky" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0%" stop-color="#82928a" />
-                  <stop offset="100%" stop-color="#61756f" />
-                </linearGradient>
-              </defs>
-              <rect width="400" height="470" fill="url(#still-sky)" />
-              <path d="M0 238 C34 203 65 188 102 194 C139 200 153 166 192 162 C235 157 251 190 289 185 C333 178 365 197 400 182 V470 H0Z" fill="#a0aaa0" opacity=".48" />
-              <path d="M0 268 C50 227 89 233 129 222 C175 210 193 186 238 201 C277 214 307 207 340 223 C365 236 383 231 400 222 V470 H0Z" fill="#71847d" opacity=".9" />
-              <path d="M0 303 C45 267 84 260 124 271 C164 282 190 263 224 251 C277 232 315 266 350 259 C371 255 386 247 400 239 V470 H0Z" fill="#49645f" />
-              <path d="M0 334 C42 304 78 299 115 307 C157 316 186 290 227 289 C273 288 294 309 329 301 C357 294 381 303 400 315 V470 H0Z" fill="#294745" />
-              <g fill="#3e5a55" opacity=".72">
-                <path d="M23 357 l14-47 14 47-8-5 11 25H20l11-25Z" />
-                <path d="M62 361 l11-60 12 60-7-7 12 30H54l12-30Z" />
-                <path d="M106 361 l13-44 14 44-8-5 10 25H98l11-25Z" />
-                <path d="M159 355 l12-62 13 62-8-7 13 34h-38l13-34Z" />
-                <path d="M215 360 l10-48 11 48-7-6 10 27h-33l10-27Z" />
-                <path d="M272 355 l15-67 15 67-9-8 14 38h-42l14-38Z" />
-                <path d="M332 359 l10-51 12 51-7-7 11 31h-34l11-31Z" />
-                <path d="M378 353 l12-63 14 63-8-7 13 37h-39l13-37Z" />
-              </g>
-              <g fill="#183536">
-                <path d="M1 398 l20-78 20 78-12-9 18 48H0l17-48Z" />
-                <path d="M40 399 l16-104 18 104-11-11 18 57H27l18-57Z" />
-                <path d="M91 402 l17-82 18 82-11-9 17 47H80l17-47Z" />
-                <path d="M146 399 l23-111 23 111-14-12 20 60h-57l20-60Z" />
-                <path d="M210 402 l17-84 18 84-11-9 17 48h-52l17-48Z" />
-                <path d="M259 399 l21-105 22 105-13-11 20 59h-58l20-59Z" />
-                <path d="M324 400 l18-91 20 91-12-10 18 51h-54l18-51Z" />
-                <path d="M368 398 l17-108 20 108-12-11 19 61h-57l19-61Z" />
-              </g>
+          <div class="header-spacer" aria-hidden="true"></div>
+        </header>
+
+        <div class="still-home-landscape" aria-hidden="true">
+          <svg viewBox="0 0 400 470" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="still-sky" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#82928a" />
+                <stop offset="100%" stop-color="#61756f" />
+              </linearGradient>
+            </defs>
+            <rect width="400" height="470" fill="url(#still-sky)" />
+            <path
+              d="M0 238 C34 203 65 188 102 194 C139 200 153 166 192 162 C235 157 251 190 289 185 C333 178 365 197 400 182 V470 H0Z"
+              fill="#a0aaa0" opacity=".48" />
+            <path
+              d="M0 268 C50 227 89 233 129 222 C175 210 193 186 238 201 C277 214 307 207 340 223 C365 236 383 231 400 222 V470 H0Z"
+              fill="#71847d" opacity=".9" />
+            <path
+              d="M0 303 C45 267 84 260 124 271 C164 282 190 263 224 251 C277 232 315 266 350 259 C371 255 386 247 400 239 V470 H0Z"
+              fill="#49645f" />
+            <path
+              d="M0 334 C42 304 78 299 115 307 C157 316 186 290 227 289 C273 288 294 309 329 301 C357 294 381 303 400 315 V470 H0Z"
+              fill="#294745" />
+            <g fill="#3e5a55" opacity=".72">
+              <path d="M23 357 l14-47 14 47-8-5 11 25H20l11-25Z" />
+              <path d="M62 361 l11-60 12 60-7-7 12 30H54l12-30Z" />
+              <path d="M106 361 l13-44 14 44-8-5 10 25H98l11-25Z" />
+              <path d="M159 355 l12-62 13 62-8-7 13 34h-38l13-34Z" />
+              <path d="M215 360 l10-48 11 48-7-6 10 27h-33l10-27Z" />
+              <path d="M272 355 l15-67 15 67-9-8 14 38h-42l14-38Z" />
+              <path d="M332 359 l10-51 12 51-7-7 11 31h-34l11-31Z" />
+              <path d="M378 353 l12-63 14 63-8-7 13 37h-39l13-37Z" />
+            </g>
+            <g fill="#183536">
+              <path d="M1 398 l20-78 20 78-12-9 18 48H0l17-48Z" />
+              <path d="M40 399 l16-104 18 104-11-11 18 57H27l18-57Z" />
+              <path d="M91 402 l17-82 18 82-11-9 17 47H80l17-47Z" />
+              <path d="M146 399 l23-111 23 111-14-12 20 60h-57l20-60Z" />
+              <path d="M210 402 l17-84 18 84-11-9 17 48h-52l17-48Z" />
+              <path d="M259 399 l21-105 22 105-13-11 20 59h-58l20-59Z" />
+              <path d="M324 400 l18-91 20 91-12-10 18 51h-54l18-51Z" />
+              <path d="M368 398 l17-108 20 108-12-11 19 61h-57l19-61Z" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="home-content">
+          <div class="still-home-symbol" aria-hidden="true">
+            <svg viewBox="126 190 141 165" fill="none">
+              <path
+                d="M251.134 299.718V279.71H258.362C266.773 279.71 266.838 299.718 258.244 299.718H251.134ZM141.868 279.714V299.718H134.643C126.233 299.718 126.168 279.71 134.765 279.71L141.868 279.714Z"
+                stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M251.133 279.714C251.133 190.662 142.977 190.78 141.867 279.714M154.323 269.241V288.037M165.89 259.355V297.08M176.98 266.565V290.713M216.032 317.931V336.734M227.24 308.411V346.616M238.087 315.258V338.781"
+                stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M203.012 332.151L203.614 266.565C209.219 269.992 215.01 274.255 220.488 278.22C229.406 283.832 229.006 292.669 229.913 301.056C245.586 289.23 237.751 270.503 217.957 258.151C206.702 251.124 196.279 244.483 188.669 234.646L187.468 312.582C180.385 311.667 173.755 311.693 165.89 316.726C147.917 328.236 155.607 352.277 176.98 353.966C191.963 355.152 203.012 339.406 203.012 332.151Z"
+                stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
 
-          <div class="home-content">
-            <div class="still-home-symbol" aria-hidden="true">
-              <svg viewBox="126 190 141 165" fill="none">
-                <path d="M251.134 299.718V279.71H258.362C266.773 279.71 266.838 299.718 258.244 299.718H251.134ZM141.868 279.714V299.718H134.643C126.233 299.718 126.168 279.71 134.765 279.71L141.868 279.714Z" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M251.133 279.714C251.133 190.662 142.977 190.78 141.867 279.714M154.323 269.241V288.037M165.89 259.355V297.08M176.98 266.565V290.713M216.032 317.931V336.734M227.24 308.411V346.616M238.087 315.258V338.781" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M203.012 332.151L203.614 266.565C209.219 269.992 215.01 274.255 220.488 278.22C229.406 283.832 229.006 292.669 229.913 301.056C245.586 289.23 237.751 270.503 217.957 258.151C206.702 251.124 196.279 244.483 188.669 234.646L187.468 312.582C180.385 311.667 173.755 311.693 165.89 316.726C147.917 328.236 155.607 352.277 176.98 353.966C191.963 355.152 203.012 339.406 203.012 332.151Z" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </div>
-
-            <div class="home-intro">
-              <p class="eyebrow">A QUIET PLACE TO RESET</p>
-              <h1>
-                <span class="desktop-home-heading">Make space for<br />what matters.</span>
-                <span class="mobile-home-heading">Take a moment.</span>
-              </h1>
-              <p class="mobile-home-copy">Make space for what matters.</p>
-            </div>
-
-            <div class="clock-card">
-              <div>
-                <p class="card-label">RIGHT NOW</p>
-                <time id="current-time">10:42 PM</time>
-              </div>
-              <p>Take a moment.</p>
-            </div>
-
-            <button id="start-button" class="primary-button still-home-start">
-              <span>START RESET</span>
-              <small>Choose a little time for yourself</small>
-            </button>
-
-            <p class="home-note">A gentle timer and music-led pause.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- MOOD SCREEN -->
-      <section id="mood-screen" class="screen">
-        <header class="topbar">
-          <button class="back-button" id="mood-back-button" aria-label="Go back">
-            Back
-          </button>
-
-          <div class="logo">STILL</div>
-
-          <div class="header-spacer" aria-hidden="true"></div>
-        </header>
-
-        <div class="flow-content">
-          <p class="eyebrow">YOUR RESET</p>
-
-          <h1>How are you feeling right now?</h1>
-
-          <div id="mood-options" class="mood-card-grid" aria-label="Choose your mood">
-
-            <!-- CALM -->
-            <button class="mood-tile" data-mood="Calm" type="button" id="mood-calm">
-              <div class="mood-tile-scene mood-scene-calm" aria-hidden="true">
-                <svg class="mood-landscape" viewBox="33 279 156 115" preserveAspectRatio="xMidYMid slice" fill="none">
-                  <rect x="33" y="279" width="156" height="115" rx="20" fill="#40856B"/>
-                  <path d="M65.5 297.697C76.2124 302.494 81.2445 306.245 88.5 314.697C97.486 313.186 102.518 313.385 111.5 314.697C121.918 316.702 126.293 320.62 133.5 327.197C144.687 314.747 151.615 312.1 158.5 309.197C169.398 305.67 179.579 305.248 189.5 311.697V399.697H32V298.697C45.098 293.91 52.4416 293.984 65.5 297.697Z" fill="#2D5C55"/>
-                  <!-- Calm face icon bottom-left -->
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M72.666 321.454C66.288 317.771 58.134 319.956 54.452 326.334C50.771 332.711 52.955 340.866 59.332 344.547C65.71 348.228 73.866 346.044 77.546 339.667C81.226 333.29 79.043 325.135 72.666 321.454ZM56.762 327.667C57.457 326.444 58.387 325.371 59.499 324.509C60.611 323.647 61.882 323.013 63.24 322.645C64.597 322.276 66.014 322.18 67.409 322.361C68.804 322.543 70.15 322.998 71.368 323.701C72.586 324.405 73.653 325.342 74.508 326.46C75.362 327.577 75.987 328.853 76.347 330.213C76.706 331.573 76.793 332.99 76.603 334.384C76.412 335.778 75.948 337.12 75.236 338.334C73.812 340.763 71.484 342.531 68.761 343.251C66.038 343.971 63.14 343.585 60.701 342.176C58.262 340.768 56.478 338.452 55.74 335.734C55.002 333.015 55.37 330.116 56.762 327.667Z" fill="white"/>
-                  <path d="M61.537 337.091C61.662 336.967 61.809 336.869 61.971 336.802C62.133 336.735 62.306 336.701 62.482 336.702C62.657 336.702 62.83 336.737 62.992 336.804C63.154 336.872 63.301 336.97 63.424 337.095C63.646 337.317 64.024 337.525 64.543 337.675C65.047 337.821 65.582 337.881 65.999 337.881C66.416 337.881 66.951 337.821 67.455 337.675C67.972 337.525 68.352 337.317 68.575 337.095C68.827 336.857 69.161 336.727 69.508 336.731C69.854 336.736 70.185 336.875 70.43 337.119C70.676 337.364 70.817 337.694 70.823 338.04C70.829 338.386 70.701 338.722 70.464 338.975C69.806 339.637 68.954 340.019 68.195 340.237C67.481 340.442 66.742 340.546 65.999 340.547C65.256 340.546 64.517 340.442 63.803 340.237C63.044 340.019 62.192 339.637 61.534 338.976C61.284 338.725 61.144 338.386 61.145 338.033C61.146 337.679 61.287 337.34 61.537 337.091ZM59.532 330.485C59.728 330.827 60.402 331.529 61.332 331.529C62.263 331.529 62.936 330.827 63.132 330.485L64.866 331.483C64.47 332.172 63.246 333.529 61.332 333.529C59.419 333.529 58.195 332.172 57.799 331.483L59.532 330.485ZM68.866 330.485C69.062 330.827 69.735 331.529 70.666 331.529C71.596 331.529 72.27 330.827 72.466 330.485L74.199 331.483C73.803 332.172 72.579 333.529 70.666 333.529C68.752 333.529 67.528 332.172 67.132 331.483L68.866 330.485Z" fill="white"/>
-                </svg>
-              </div>
-              <div class="mood-tile-footer">
-                <span class="mood-tile-dot" style="background:#7ecbb5"></span>
-                <span class="mood-tile-label">Calm</span>
-              </div>
-            </button>
-
-            <!-- STRESSED -->
-            <button class="mood-tile" data-mood="Stressed" type="button" id="mood-stressed">
-              <div class="mood-tile-scene mood-scene-stressed" aria-hidden="true">
-                <svg class="mood-landscape" viewBox="205 279 156 115" preserveAspectRatio="xMidYMid slice" fill="none">
-                  <rect x="205" y="279" width="156" height="115" rx="20" fill="#8FA3B5"/>
-                  <path d="M237.5 297.697C248.212 302.494 253.244 306.245 260.5 314.697C269.486 313.186 274.518 313.385 283.5 314.697C293.918 316.702 298.293 320.62 305.5 327.197C316.687 314.747 323.615 312.1 330.5 309.197C341.398 305.67 351.579 305.248 361.5 311.697V399.697H204V298.697C217.098 293.91 224.442 293.984 237.5 297.697Z" fill="#5C6B78"/>
-                  <!-- Headphones icon bottom-left -->
-                  <path d="M245 342.381V335C245 334.169 244.331 333.5 243.5 333.5C242.669 333.5 242 334.169 242 335V344.538C240.206 345.475 238.163 346 236 346C233.838 346 231.794 345.469 230 344.538V335C230 334.169 229.331 333.5 228.5 333.5C227.669 333.5 227 334.169 227 335V342.381C224.538 340.013 223 336.688 223 333C223 325.819 228.819 320 236 320C243.181 320 249 325.819 249 333C249 336.688 247.463 340.013 245 342.381ZM236 349C240.243 349 244.313 347.314 247.314 344.314C250.314 341.313 252 337.243 252 333C252 328.757 250.314 324.687 247.314 321.686C244.313 318.686 240.243 317 236 317C231.757 317 227.687 318.686 224.686 321.686C221.686 324.687 220 328.757 220 333C220 337.243 221.686 341.313 224.686 344.314C227.687 347.314 231.757 349 236 349Z" fill="white"/>
-                </svg>
-              </div>
-              <div class="mood-tile-footer">
-                <span class="mood-tile-dot" style="background:#9eb9c6"></span>
-                <span class="mood-tile-label">Stressed</span>
-              </div>
-            </button>
-
-            <!-- LOW -->
-            <button class="mood-tile" data-mood="Low" type="button" id="mood-low">
-              <div class="mood-tile-scene mood-scene-low" aria-hidden="true">
-                <svg class="mood-landscape" viewBox="33 412 156 115" preserveAspectRatio="xMidYMid slice" fill="none">
-                  <rect x="32" y="412" width="156" height="115" rx="20" fill="#8FA3B5"/>
-                  <path d="M64.5 430.697C75.2124 435.494 80.2445 439.245 87.5 447.697C96.486 446.186 101.518 446.385 110.5 447.697C120.918 449.702 125.293 453.62 132.5 460.197C143.687 447.747 150.615 445.1 157.5 442.197C168.398 438.67 178.579 438.248 188.5 444.697V532.697H31V431.697C44.098 426.91 51.4416 426.984 64.5 430.697Z" fill="#5C6B78"/>
-                  <!-- Headphones icon bottom-left (Low mood = listening to cope) -->
-                  <path d="M73 476.381V469C73 468.169 72.331 467.5 71.5 467.5C70.669 467.5 70 468.169 70 469V478.538C68.206 479.475 66.163 480 64 480C61.838 480 59.794 479.469 58 478.538V469C58 468.169 57.331 467.5 56.5 467.5C55.669 467.5 55 468.169 55 469V476.381C52.538 474.013 51 470.688 51 467C51 459.819 56.819 454 64 454C71.181 454 77 459.819 77 467C77 470.688 75.463 474.013 73 476.381ZM64 483C68.243 483 72.313 481.314 75.314 478.314C78.314 475.313 80 471.243 80 467C80 462.757 78.314 458.687 75.314 455.686C72.313 452.686 68.243 451 64 451C59.757 451 55.687 452.686 52.686 455.686C49.686 458.687 48 462.757 48 467C48 471.243 49.686 475.313 52.686 478.314C55.687 481.314 59.757 483 64 483Z" fill="white"/>
-                </svg>
-              </div>
-              <div class="mood-tile-footer">
-                <span class="mood-tile-dot" style="background:#c7aa98"></span>
-                <span class="mood-tile-label">Low</span>
-              </div>
-            </button>
-
-            <!-- BORED -->
-            <button class="mood-tile" data-mood="Bored" type="button" id="mood-bored">
-              <div class="mood-tile-scene mood-scene-bored" aria-hidden="true">
-                <svg class="mood-landscape" viewBox="205 412 156 115" preserveAspectRatio="xMidYMid slice" fill="none">
-                  <rect x="205" y="412" width="156" height="115" rx="20" fill="#A6A495"/>
-                  <path d="M258 430.697C242.038 415.196 229.471 419.216 204 436.884V516.697H361V439.884C335.258 431.28 323.721 434.941 305.5 448.384C290.581 433.422 280.071 429.72 258 430.697Z" fill="#908D78"/>
-                  <!-- Bored face icon bottom-left -->
-                  <path d="M238 451C229.715 451 223 457.715 223 466C223 474.285 229.715 481 238 481C246.285 481 253 474.285 253 466C253 457.715 246.285 451 238 451ZM238 479.75C230.418 479.75 224.25 473.582 224.25 466C224.25 458.418 230.418 452.25 238 452.25C245.582 452.25 251.75 458.418 251.75 466C251.75 473.582 245.582 479.75 238 479.75Z" fill="white"/>
-                  <path d="M247.75 461.763C248.101 461.696 247.846 460.628 247.557 460.685C245.472 461.059 243.329 460.485 241.71 459.119C241.489 458.925 240.733 459.721 241.004 459.956C241.926 460.735 243.009 461.3 244.175 461.613C245.341 461.925 246.561 461.977 247.75 461.763ZM228.249 461.688C229.437 461.902 230.657 461.85 231.823 461.538C232.989 461.225 234.072 460.66 234.995 459.881C235.266 459.646 234.51 458.849 234.289 459.044C233.489 459.719 232.551 460.209 231.541 460.48C230.53 460.75 229.473 460.795 228.443 460.61C228.153 460.553 227.897 461.621 228.249 461.688ZM247.733 463.952C245.263 465.009 242.002 463.976 240.541 462.026C240.158 462.158 239.87 462.174 239.919 462.394C240.925 466.78 245.022 467.877 248.087 464.582C248.239 464.416 247.997 464.259 247.733 463.952ZM236.08 462.394C236.128 462.174 235.841 462.158 235.458 462.025C233.848 464.175 230.508 464.911 228.267 463.953C228.003 464.258 227.76 464.416 227.912 464.583C230.977 467.879 235.073 466.78 236.08 462.394ZM238 469C233.103 469 231.02 470.203 230.163 472C229.704 472.96 230.359 474.5 230.359 474.5C231.178 476.441 231.063 477 238.001 477C244.929 477 244.822 476.441 245.64 474.5C245.64 474.5 246.295 472.96 245.838 472C244.98 470.203 242.897 469 238 469Z" fill="white"/>
-                </svg>
-              </div>
-              <div class="mood-tile-footer">
-                <span class="mood-tile-dot" style="background:#bfce91"></span>
-                <span class="mood-tile-label">Bored</span>
-              </div>
-            </button>
-
-            <!-- FRUSTRATED -->
-            <button class="mood-tile" data-mood="Frustrated" type="button" id="mood-frustrated">
-              <div class="mood-tile-scene mood-scene-frustrated" aria-hidden="true">
-                <svg class="mood-landscape" viewBox="33 545 156 115" preserveAspectRatio="xMidYMid slice" fill="none">
-                  <rect x="33" y="545" width="156" height="115" rx="20" fill="#BBAEA6"/>
-                  <path d="M86 574.384C70.038 559.196 57.471 563.216 32 580.884V660.384H189V583.884C163.258 575.28 151.721 578.941 133.5 592.384C118.581 577.422 108.071 573.72 86 574.384Z" fill="#A08D82"/>
-                  <!-- Frustrated / sad face icon bottom-left -->
-                  <path d="M66 586C57.715 586 51 592.715 51 601C51 609.285 57.715 616 66 616C74.285 616 81 609.285 81 601C81 592.715 74.285 586 66 586ZM66 614.75C58.418 614.75 52.25 608.582 52.25 601C52.25 593.418 58.418 587.25 66 587.25C73.582 587.25 79.75 593.418 79.75 601C79.75 608.582 73.582 614.75 66 614.75Z" fill="black"/>
-                  <path d="M75.75 596.763C76.101 596.696 75.846 595.628 75.557 595.685C73.472 596.059 71.329 595.485 69.71 594.119C69.489 593.925 68.733 594.721 69.004 594.956C69.926 595.735 71.009 596.3 72.175 596.613C73.341 596.925 74.561 596.977 75.75 596.763ZM56.249 596.688C57.437 596.902 58.657 596.85 59.823 596.538C60.989 596.225 62.072 595.66 62.995 594.881C63.266 594.646 62.51 593.849 62.289 594.044C61.489 594.719 60.551 595.209 59.541 595.48C58.53 595.75 57.473 595.795 56.443 595.61C56.153 595.553 55.897 596.621 56.249 596.688ZM75.733 598.952C73.263 600.009 70.002 598.976 68.54 597.026C68.158 597.158 67.87 597.174 67.919 597.394C68.924 601.78 73.022 602.877 76.086 599.582C76.239 599.416 75.997 599.259 75.733 598.952ZM64.08 597.394C64.129 597.174 63.841 597.158 63.458 597.025C61.848 599.175 58.508 599.911 56.267 598.953C56.003 599.258 55.76 599.416 55.913 599.583C58.977 602.879 63.074 601.78 64.08 597.394ZM66 604C61.103 604 59.02 605.203 58.163 607C57.704 607.96 58.359 609.5 58.359 609.5C59.178 611.441 59.063 612 66.001 612C72.929 612 72.822 611.441 73.64 609.5C73.64 609.5 74.295 607.96 73.838 607C72.98 605.203 70.897 604 66 604Z" fill="black"/>
-                </svg>
-              </div>
-              <div class="mood-tile-footer mood-tile-footer--dark">
-                <span class="mood-tile-dot" style="background:#d2b99e"></span>
-                <span class="mood-tile-label">Frustrated</span>
-              </div>
-            </button>
-
-            <!-- TIRED -->
-            <button class="mood-tile" data-mood="Tired" type="button" id="mood-tired">
-              <div class="mood-tile-scene mood-scene-tired" aria-hidden="true">
-                <svg class="mood-landscape" viewBox="205 545 156 115" preserveAspectRatio="xMidYMid slice" fill="none">
-                  <rect x="205" y="545" width="156" height="115" rx="20" fill="#A6A495"/>
-                  <path d="M258 574.384C242.038 559.196 229.471 563.216 204 580.884V660.384H361V583.884C335.258 575.28 323.721 578.941 305.5 592.384C290.581 577.422 280.071 573.72 258 574.384Z" fill="#908D78"/>
-                  <!-- Bored/tired face icon bottom-left -->
-                  <path d="M238 586C229.715 586 223 592.715 223 601C223 609.285 229.715 616 238 616C246.285 616 253 609.285 253 601C253 592.715 246.285 586 238 586ZM238 614.75C230.418 614.75 224.25 608.582 224.25 601C224.25 593.418 230.418 587.25 238 587.25C245.582 587.25 251.75 593.418 251.75 601C251.75 608.582 245.582 614.75 238 614.75Z" fill="white"/>
-                  <path d="M247.75 596.763C248.101 596.696 247.846 595.628 247.557 595.685C245.472 596.059 243.329 595.485 241.71 594.119C241.489 593.925 240.733 594.721 241.004 594.956C241.926 595.735 243.009 596.3 244.175 596.613C245.341 596.925 246.561 596.977 247.75 596.763ZM228.249 596.688C229.437 596.902 230.657 596.85 231.823 596.538C232.989 596.225 234.072 595.66 234.995 594.881C235.266 594.646 234.51 593.849 234.289 594.044C233.489 594.719 232.551 595.209 231.541 595.48C230.53 595.75 229.473 595.795 228.443 595.61C228.153 595.553 227.897 596.621 228.249 596.688ZM247.733 598.952C245.263 600.009 242.002 598.976 240.541 597.026C240.158 597.158 239.87 597.174 239.919 597.394C240.925 601.78 245.022 602.877 248.087 599.582C248.239 599.416 247.997 599.259 247.733 598.952ZM236.08 597.394C236.128 597.174 235.841 597.158 235.458 597.025C233.848 599.175 230.508 599.911 228.267 598.953C228.003 599.258 227.76 599.416 227.912 599.583C230.977 602.879 235.073 601.78 236.08 597.394ZM238 604C233.103 604 231.02 605.203 230.163 607C229.704 607.96 230.359 609.5 230.359 609.5C231.178 611.441 231.063 612 238.001 612C244.929 612 244.822 611.441 245.64 609.5C245.64 609.5 246.295 607.96 245.838 607C244.98 605.203 242.897 604 238 604Z" fill="white"/>
-                </svg>
-              </div>
-              <div class="mood-tile-footer">
-                <span class="mood-tile-dot" style="background:#b7b4d0"></span>
-                <span class="mood-tile-label">Tired</span>
-              </div>
-            </button>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- REASON SCREEN -->
-      <section id="reason-screen" class="screen">
-        <header class="topbar">
-          <button
-            class="back-button"
-            id="reason-back-button"
-            aria-label="Go back"
-          >
-            Back
-          </button>
-
-          <div class="logo">STILL</div>
-
-          <div class="header-spacer" aria-hidden="true"></div>
-        </header>
-
-        <div class="flow-content">
-          <p class="eyebrow">YOUR RESET</p>
-
-          <h1 id="reason-question">What's weighing on you?</h1>
-
-          <div
-            id="reason-options"
-            class="choice-grid reason-grid"
-            aria-label="Choose your reason"
-            aria-live="polite"
-          ></div>
-        </div>
-      </section>
-
-      <!-- DURATION SCREEN -->
-      <section id="duration-screen" class="screen">
-        <header class="topbar">
-          <button
-            class="back-button"
-            id="duration-back-button"
-            aria-label="Go back"
-          >
-            Back
-          </button>
-
-          <div class="logo">STILL</div>
-
-          <div class="header-spacer" aria-hidden="true"></div>
-        </header>
-
-        <div class="flow-content">
-          <p class="eyebrow">YOUR RESET</p>
-
-          <h1>How much time do you have?</h1>
-
-          <div
-            id="duration-options"
-            class="choice-grid duration-grid"
-            aria-label="Choose a duration"
-          >
-            <button class="choice-card duration-card" data-duration="5" type="button">
-              5 min
-            </button>
-
-            <button class="choice-card duration-card" data-duration="10" type="button">
-              10 min
-            </button>
-
-            <button class="choice-card duration-card" data-duration="20" type="button">
-              20 min
-            </button>
-
-            <button class="choice-card duration-card" data-duration="30" type="button">
-              30 min
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- RECOMMENDATION SCREEN -->
-      <section id="recommendation-screen" class="screen">
-        <header class="topbar">
-          <button
-            class="back-button"
-            id="recommendation-back-button"
-            aria-label="Go back"
-          >
-            Back
-          </button>
-
-          <div class="logo">STILL</div>
-
-          <div class="header-spacer" aria-hidden="true"></div>
-        </header>
-
-        <div class="flow-content recommendation-content">
-          <p class="eyebrow">YOUR RESET</p>
-
-          <h1 id="recommendation-title">Your reset is ready.</h1>
-
-          <div class="summary-card" aria-live="polite">
-            <div class="summary-art" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="summary-copy">
-              <p id="recommendation-kicker" class="summary-kicker"></p>
-              <p id="recommendation-description" class="summary-description"></p>
-              <p id="recommendation-meta" class="summary-meta"></p>
-            </div>
+          <div class="home-intro">
+            <p class="eyebrow">A QUIET PLACE TO RESET</p>
+            <h1>
+              <span class="desktop-home-heading">Make space for<br />what matters.</span>
+              <span class="mobile-home-heading">Take a moment.</span>
+            </h1>
+            <p class="mobile-home-copy">Make space for what matters.</p>
           </div>
 
-          <button id="begin-reset-button" class="primary-button wide">
-            BEGIN RESET
-          </button>
-        </div>
-      </section>
-
-      <!-- ACTIVE RESET SCREEN -->
-      <section id="active-screen" class="screen">
-        <div class="active-reset">
-          <div class="active-topline">
-            <div class="active-label">YOUR SESSION</div>
-            <div id="phase-title" class="phase-badge" aria-live="polite">Settling</div>
-          </div>
-
-          <div class="session-art" aria-hidden="true">
-            <div class="art-orbit orbit-one"></div>
-            <div class="art-orbit orbit-two"></div>
-            <div class="art-core"></div>
-          </div>
-
-          <div class="phase-copy" aria-live="polite">
-            <p id="phase-note" class="phase-note">Take a moment.</p>
-
-            <p id="phase-reflection" class="phase-reflection"></p>
-          </div>
-
-          <div class="timer-wrapper">
-            <div class="progress-ring">
-              <svg viewBox="0 0 240 240">
-                <circle class="ring-background" cx="120" cy="120" r="108" />
-
-                <circle
-                  id="progress-circle"
-                  class="ring-progress"
-                  cx="120"
-                  cy="120"
-                  r="108"
-                />
-              </svg>
-
-              <div
-                class="timer-text"
-                id="timer-display"
-                role="timer"
-                aria-live="polite"
-              >20:00</div>
-            </div>
-          </div>
-
-          <div class="now-playing">
-            <span>♪</span>
-
+          <div class="clock-card">
             <div>
-              <strong>Preparing your reset...</strong>
-              <small id="playing-status">Playing</small>
+              <p class="card-label">RIGHT NOW</p>
+              <time id="current-time">10:42 PM</time>
             </div>
+            <p>Take a moment.</p>
           </div>
 
-          <div class="active-controls">
-            <button
-              id="pause-button"
-              class="pause-button"
-              aria-label="Pause session"
-            >
-              <span aria-hidden="true">&#10074;&#10074;</span>
-            </button>
+          <button id="start-button" class="primary-button still-home-start">
+            <span>START RESET</span>
+            <small>Choose a little time for yourself</small>
+          </button>
 
-            <button id="end-reset-button" class="text-button">End session</button>
-          </div>
+          <p class="home-note">A gentle timer and music-led pause.</p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- COMPLETE SCREEN -->
-      <section id="complete-screen" class="screen">
-        <div class="complete-content">
-          <div class="complete-art" aria-hidden="true"><span>&#10003;</span></div>
+    <!-- MOOD SCREEN -->
+    <section id="mood-screen" class="screen">
+      <header class="topbar">
+        <button class="back-button" id="mood-back-button" aria-label="Go back">
+          Back
+        </button>
 
-          <p id="complete-duration" class="eyebrow">20 MINUTES</p>
+        <div class="logo">STILL</div>
 
-          <h1>You're back.</h1>
+        <div class="header-spacer" aria-hidden="true"></div>
+      </header>
 
-          <p class="complete-message">Take a moment before jumping back in.</p>
+      <div class="flow-content">
+        <p class="eyebrow">YOUR RESET</p>
 
-          <button id="done-button" class="primary-button wide">
-            START ANOTHER SESSION
+        <h1>How are you feeling right now?</h1>
+
+        <div id="mood-options" class="mood-card-grid" aria-label="Choose your mood">
+
+          <!-- CALM -->
+          <button class="mood-tile" data-mood="Calm" type="button" id="mood-calm">
+            <div class="mood-tile-scene mood-scene-calm" aria-hidden="true">
+              <svg class="mood-landscape" viewBox="33 279 156 115" preserveAspectRatio="xMidYMid slice" fill="none">
+                <rect x="33" y="279" width="156" height="115" rx="20" fill="#40856B" />
+                <path
+                  d="M65.5 297.697C76.2124 302.494 81.2445 306.245 88.5 314.697C97.486 313.186 102.518 313.385 111.5 314.697C121.918 316.702 126.293 320.62 133.5 327.197C144.687 314.747 151.615 312.1 158.5 309.197C169.398 305.67 179.579 305.248 189.5 311.697V399.697H32V298.697C45.098 293.91 52.4416 293.984 65.5 297.697Z"
+                  fill="#2D5C55" />
+                <!-- Calm face icon bottom-left -->
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M72.666 321.454C66.288 317.771 58.134 319.956 54.452 326.334C50.771 332.711 52.955 340.866 59.332 344.547C65.71 348.228 73.866 346.044 77.546 339.667C81.226 333.29 79.043 325.135 72.666 321.454ZM56.762 327.667C57.457 326.444 58.387 325.371 59.499 324.509C60.611 323.647 61.882 323.013 63.24 322.645C64.597 322.276 66.014 322.18 67.409 322.361C68.804 322.543 70.15 322.998 71.368 323.701C72.586 324.405 73.653 325.342 74.508 326.46C75.362 327.577 75.987 328.853 76.347 330.213C76.706 331.573 76.793 332.99 76.603 334.384C76.412 335.778 75.948 337.12 75.236 338.334C73.812 340.763 71.484 342.531 68.761 343.251C66.038 343.971 63.14 343.585 60.701 342.176C58.262 340.768 56.478 338.452 55.74 335.734C55.002 333.015 55.37 330.116 56.762 327.667Z"
+                  fill="white" />
+                <path
+                  d="M61.537 337.091C61.662 336.967 61.809 336.869 61.971 336.802C62.133 336.735 62.306 336.701 62.482 336.702C62.657 336.702 62.83 336.737 62.992 336.804C63.154 336.872 63.301 336.97 63.424 337.095C63.646 337.317 64.024 337.525 64.543 337.675C65.047 337.821 65.582 337.881 65.999 337.881C66.416 337.881 66.951 337.821 67.455 337.675C67.972 337.525 68.352 337.317 68.575 337.095C68.827 336.857 69.161 336.727 69.508 336.731C69.854 336.736 70.185 336.875 70.43 337.119C70.676 337.364 70.817 337.694 70.823 338.04C70.829 338.386 70.701 338.722 70.464 338.975C69.806 339.637 68.954 340.019 68.195 340.237C67.481 340.442 66.742 340.546 65.999 340.547C65.256 340.546 64.517 340.442 63.803 340.237C63.044 340.019 62.192 339.637 61.534 338.976C61.284 338.725 61.144 338.386 61.145 338.033C61.146 337.679 61.287 337.34 61.537 337.091ZM59.532 330.485C59.728 330.827 60.402 331.529 61.332 331.529C62.263 331.529 62.936 330.827 63.132 330.485L64.866 331.483C64.47 332.172 63.246 333.529 61.332 333.529C59.419 333.529 58.195 332.172 57.799 331.483L59.532 330.485ZM68.866 330.485C69.062 330.827 69.735 331.529 70.666 331.529C71.596 331.529 72.27 330.827 72.466 330.485L74.199 331.483C73.803 332.172 72.579 333.529 70.666 333.529C68.752 333.529 67.528 332.172 67.132 331.483L68.866 330.485Z"
+                  fill="white" />
+              </svg>
+            </div>
+            <div class="mood-tile-footer">
+              <span class="mood-tile-dot" style="background:#7ecbb5"></span>
+              <span class="mood-tile-label">Calm</span>
+            </div>
+          </button>
+
+          <!-- STRESSED -->
+          <button class="mood-tile" data-mood="Stressed" type="button" id="mood-stressed">
+            <div class="mood-tile-scene mood-scene-stressed" aria-hidden="true">
+              <svg class="mood-landscape" viewBox="205 279 156 115" preserveAspectRatio="xMidYMid slice" fill="none">
+                <rect x="205" y="279" width="156" height="115" rx="20" fill="#8FA3B5" />
+                <path
+                  d="M237.5 297.697C248.212 302.494 253.244 306.245 260.5 314.697C269.486 313.186 274.518 313.385 283.5 314.697C293.918 316.702 298.293 320.62 305.5 327.197C316.687 314.747 323.615 312.1 330.5 309.197C341.398 305.67 351.579 305.248 361.5 311.697V399.697H204V298.697C217.098 293.91 224.442 293.984 237.5 297.697Z"
+                  fill="#5C6B78" />
+                <!-- Headphones icon bottom-left -->
+                <path
+                  d="M245 342.381V335C245 334.169 244.331 333.5 243.5 333.5C242.669 333.5 242 334.169 242 335V344.538C240.206 345.475 238.163 346 236 346C233.838 346 231.794 345.469 230 344.538V335C230 334.169 229.331 333.5 228.5 333.5C227.669 333.5 227 334.169 227 335V342.381C224.538 340.013 223 336.688 223 333C223 325.819 228.819 320 236 320C243.181 320 249 325.819 249 333C249 336.688 247.463 340.013 245 342.381ZM236 349C240.243 349 244.313 347.314 247.314 344.314C250.314 341.313 252 337.243 252 333C252 328.757 250.314 324.687 247.314 321.686C244.313 318.686 240.243 317 236 317C231.757 317 227.687 318.686 224.686 321.686C221.686 324.687 220 328.757 220 333C220 337.243 221.686 341.313 224.686 344.314C227.687 347.314 231.757 349 236 349Z"
+                  fill="white" />
+              </svg>
+            </div>
+            <div class="mood-tile-footer">
+              <span class="mood-tile-dot" style="background:#9eb9c6"></span>
+              <span class="mood-tile-label">Stressed</span>
+            </div>
+          </button>
+
+          <!-- LOW -->
+          <button class="mood-tile" data-mood="Low" type="button" id="mood-low">
+            <div class="mood-tile-scene mood-scene-low" aria-hidden="true">
+              <svg class="mood-landscape" viewBox="33 412 156 115" preserveAspectRatio="xMidYMid slice" fill="none">
+                <rect x="32" y="412" width="156" height="115" rx="20" fill="#8FA3B5" />
+                <path
+                  d="M64.5 430.697C75.2124 435.494 80.2445 439.245 87.5 447.697C96.486 446.186 101.518 446.385 110.5 447.697C120.918 449.702 125.293 453.62 132.5 460.197C143.687 447.747 150.615 445.1 157.5 442.197C168.398 438.67 178.579 438.248 188.5 444.697V532.697H31V431.697C44.098 426.91 51.4416 426.984 64.5 430.697Z"
+                  fill="#5C6B78" />
+                <!-- Headphones icon bottom-left (Low mood = listening to cope) -->
+                <path
+                  d="M73 476.381V469C73 468.169 72.331 467.5 71.5 467.5C70.669 467.5 70 468.169 70 469V478.538C68.206 479.475 66.163 480 64 480C61.838 480 59.794 479.469 58 478.538V469C58 468.169 57.331 467.5 56.5 467.5C55.669 467.5 55 468.169 55 469V476.381C52.538 474.013 51 470.688 51 467C51 459.819 56.819 454 64 454C71.181 454 77 459.819 77 467C77 470.688 75.463 474.013 73 476.381ZM64 483C68.243 483 72.313 481.314 75.314 478.314C78.314 475.313 80 471.243 80 467C80 462.757 78.314 458.687 75.314 455.686C72.313 452.686 68.243 451 64 451C59.757 451 55.687 452.686 52.686 455.686C49.686 458.687 48 462.757 48 467C48 471.243 49.686 475.313 52.686 478.314C55.687 481.314 59.757 483 64 483Z"
+                  fill="white" />
+              </svg>
+            </div>
+            <div class="mood-tile-footer">
+              <span class="mood-tile-dot" style="background:#c7aa98"></span>
+              <span class="mood-tile-label">Low</span>
+            </div>
+          </button>
+
+          <!-- BORED -->
+          <button class="mood-tile" data-mood="Bored" type="button" id="mood-bored">
+            <div class="mood-tile-scene mood-scene-bored" aria-hidden="true">
+              <svg class="mood-landscape" viewBox="205 412 156 115" preserveAspectRatio="xMidYMid slice" fill="none">
+                <rect x="205" y="412" width="156" height="115" rx="20" fill="#A6A495" />
+                <path
+                  d="M258 430.697C242.038 415.196 229.471 419.216 204 436.884V516.697H361V439.884C335.258 431.28 323.721 434.941 305.5 448.384C290.581 433.422 280.071 429.72 258 430.697Z"
+                  fill="#908D78" />
+                <!-- Bored face icon bottom-left -->
+                <path
+                  d="M238 451C229.715 451 223 457.715 223 466C223 474.285 229.715 481 238 481C246.285 481 253 474.285 253 466C253 457.715 246.285 451 238 451ZM238 479.75C230.418 479.75 224.25 473.582 224.25 466C224.25 458.418 230.418 452.25 238 452.25C245.582 452.25 251.75 458.418 251.75 466C251.75 473.582 245.582 479.75 238 479.75Z"
+                  fill="white" />
+                <path
+                  d="M247.75 461.763C248.101 461.696 247.846 460.628 247.557 460.685C245.472 461.059 243.329 460.485 241.71 459.119C241.489 458.925 240.733 459.721 241.004 459.956C241.926 460.735 243.009 461.3 244.175 461.613C245.341 461.925 246.561 461.977 247.75 461.763ZM228.249 461.688C229.437 461.902 230.657 461.85 231.823 461.538C232.989 461.225 234.072 460.66 234.995 459.881C235.266 459.646 234.51 458.849 234.289 459.044C233.489 459.719 232.551 460.209 231.541 460.48C230.53 460.75 229.473 460.795 228.443 460.61C228.153 460.553 227.897 461.621 228.249 461.688ZM247.733 463.952C245.263 465.009 242.002 463.976 240.541 462.026C240.158 462.158 239.87 462.174 239.919 462.394C240.925 466.78 245.022 467.877 248.087 464.582C248.239 464.416 247.997 464.259 247.733 463.952ZM236.08 462.394C236.128 462.174 235.841 462.158 235.458 462.025C233.848 464.175 230.508 464.911 228.267 463.953C228.003 464.258 227.76 464.416 227.912 464.583C230.977 467.879 235.073 466.78 236.08 462.394ZM238 469C233.103 469 231.02 470.203 230.163 472C229.704 472.96 230.359 474.5 230.359 474.5C231.178 476.441 231.063 477 238.001 477C244.929 477 244.822 476.441 245.64 474.5C245.64 474.5 246.295 472.96 245.838 472C244.98 470.203 242.897 469 238 469Z"
+                  fill="white" />
+              </svg>
+            </div>
+            <div class="mood-tile-footer">
+              <span class="mood-tile-dot" style="background:#bfce91"></span>
+              <span class="mood-tile-label">Bored</span>
+            </div>
+          </button>
+
+          <!-- FRUSTRATED -->
+          <button class="mood-tile" data-mood="Frustrated" type="button" id="mood-frustrated">
+            <div class="mood-tile-scene mood-scene-frustrated" aria-hidden="true">
+              <svg class="mood-landscape" viewBox="33 545 156 115" preserveAspectRatio="xMidYMid slice" fill="none">
+                <rect x="33" y="545" width="156" height="115" rx="20" fill="#BBAEA6" />
+                <path
+                  d="M86 574.384C70.038 559.196 57.471 563.216 32 580.884V660.384H189V583.884C163.258 575.28 151.721 578.941 133.5 592.384C118.581 577.422 108.071 573.72 86 574.384Z"
+                  fill="#A08D82" />
+                <!-- Frustrated / sad face icon bottom-left -->
+                <path
+                  d="M66 586C57.715 586 51 592.715 51 601C51 609.285 57.715 616 66 616C74.285 616 81 609.285 81 601C81 592.715 74.285 586 66 586ZM66 614.75C58.418 614.75 52.25 608.582 52.25 601C52.25 593.418 58.418 587.25 66 587.25C73.582 587.25 79.75 593.418 79.75 601C79.75 608.582 73.582 614.75 66 614.75Z"
+                  fill="black" />
+                <path
+                  d="M75.75 596.763C76.101 596.696 75.846 595.628 75.557 595.685C73.472 596.059 71.329 595.485 69.71 594.119C69.489 593.925 68.733 594.721 69.004 594.956C69.926 595.735 71.009 596.3 72.175 596.613C73.341 596.925 74.561 596.977 75.75 596.763ZM56.249 596.688C57.437 596.902 58.657 596.85 59.823 596.538C60.989 596.225 62.072 595.66 62.995 594.881C63.266 594.646 62.51 593.849 62.289 594.044C61.489 594.719 60.551 595.209 59.541 595.48C58.53 595.75 57.473 595.795 56.443 595.61C56.153 595.553 55.897 596.621 56.249 596.688ZM75.733 598.952C73.263 600.009 70.002 598.976 68.54 597.026C68.158 597.158 67.87 597.174 67.919 597.394C68.924 601.78 73.022 602.877 76.086 599.582C76.239 599.416 75.997 599.259 75.733 598.952ZM64.08 597.394C64.129 597.174 63.841 597.158 63.458 597.025C61.848 599.175 58.508 599.911 56.267 598.953C56.003 599.258 55.76 599.416 55.913 599.583C58.977 602.879 63.074 601.78 64.08 597.394ZM66 604C61.103 604 59.02 605.203 58.163 607C57.704 607.96 58.359 609.5 58.359 609.5C59.178 611.441 59.063 612 66.001 612C72.929 612 72.822 611.441 73.64 609.5C73.64 609.5 74.295 607.96 73.838 607C72.98 605.203 70.897 604 66 604Z"
+                  fill="black" />
+              </svg>
+            </div>
+            <div class="mood-tile-footer mood-tile-footer--dark">
+              <span class="mood-tile-dot" style="background:#d2b99e"></span>
+              <span class="mood-tile-label">Frustrated</span>
+            </div>
+          </button>
+
+          <!-- TIRED -->
+          <button class="mood-tile" data-mood="Tired" type="button" id="mood-tired">
+            <div class="mood-tile-scene mood-scene-tired" aria-hidden="true">
+              <svg class="mood-landscape" viewBox="205 545 156 115" preserveAspectRatio="xMidYMid slice" fill="none">
+                <rect x="205" y="545" width="156" height="115" rx="20" fill="#A6A495" />
+                <path
+                  d="M258 574.384C242.038 559.196 229.471 563.216 204 580.884V660.384H361V583.884C335.258 575.28 323.721 578.941 305.5 592.384C290.581 577.422 280.071 573.72 258 574.384Z"
+                  fill="#908D78" />
+                <!-- Bored/tired face icon bottom-left -->
+                <path
+                  d="M238 586C229.715 586 223 592.715 223 601C223 609.285 229.715 616 238 616C246.285 616 253 609.285 253 601C253 592.715 246.285 586 238 586ZM238 614.75C230.418 614.75 224.25 608.582 224.25 601C224.25 593.418 230.418 587.25 238 587.25C245.582 587.25 251.75 593.418 251.75 601C251.75 608.582 245.582 614.75 238 614.75Z"
+                  fill="white" />
+                <path
+                  d="M247.75 596.763C248.101 596.696 247.846 595.628 247.557 595.685C245.472 596.059 243.329 595.485 241.71 594.119C241.489 593.925 240.733 594.721 241.004 594.956C241.926 595.735 243.009 596.3 244.175 596.613C245.341 596.925 246.561 596.977 247.75 596.763ZM228.249 596.688C229.437 596.902 230.657 596.85 231.823 596.538C232.989 596.225 234.072 595.66 234.995 594.881C235.266 594.646 234.51 593.849 234.289 594.044C233.489 594.719 232.551 595.209 231.541 595.48C230.53 595.75 229.473 595.795 228.443 595.61C228.153 595.553 227.897 596.621 228.249 596.688ZM247.733 598.952C245.263 600.009 242.002 598.976 240.541 597.026C240.158 597.158 239.87 597.174 239.919 597.394C240.925 601.78 245.022 602.877 248.087 599.582C248.239 599.416 247.997 599.259 247.733 598.952ZM236.08 597.394C236.128 597.174 235.841 597.158 235.458 597.025C233.848 599.175 230.508 599.911 228.267 598.953C228.003 599.258 227.76 599.416 227.912 599.583C230.977 602.879 235.073 601.78 236.08 597.394ZM238 604C233.103 604 231.02 605.203 230.163 607C229.704 607.96 230.359 609.5 230.359 609.5C231.178 611.441 231.063 612 238.001 612C244.929 612 244.822 611.441 245.64 609.5C245.64 609.5 246.295 607.96 245.838 607C244.98 605.203 242.897 604 238 604Z"
+                  fill="white" />
+              </svg>
+            </div>
+            <div class="mood-tile-footer">
+              <span class="mood-tile-dot" style="background:#b7b4d0"></span>
+              <span class="mood-tile-label">Tired</span>
+            </div>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- REASON SCREEN -->
+    <section id="reason-screen" class="screen">
+      <header class="topbar">
+        <button class="back-button" id="reason-back-button" aria-label="Go back">
+          Back
+        </button>
+
+        <div class="logo">STILL</div>
+
+        <div class="header-spacer" aria-hidden="true"></div>
+      </header>
+
+      <div class="flow-content">
+        <p class="eyebrow">YOUR RESET</p>
+
+        <h1 id="reason-question">What's weighing on you?</h1>
+
+        <div id="reason-options" class="choice-grid reason-grid" aria-label="Choose your reason" aria-live="polite">
+        </div>
+      </div>
+    </section>
+
+    <!-- DURATION SCREEN -->
+    <section id="duration-screen" class="screen">
+      <header class="topbar">
+        <button class="back-button" id="duration-back-button" aria-label="Go back">
+          Back
+        </button>
+
+        <div class="logo">STILL</div>
+
+        <div class="header-spacer" aria-hidden="true"></div>
+      </header>
+
+      <div class="flow-content">
+        <p class="eyebrow">YOUR RESET</p>
+
+        <h1>How much time do you have?</h1>
+
+        <div id="duration-options" class="choice-grid duration-grid" aria-label="Choose a duration">
+          <button class="choice-card duration-card" data-duration="5" type="button">
+            5 min
+          </button>
+
+          <button class="choice-card duration-card" data-duration="10" type="button">
+            10 min
+          </button>
+
+          <button class="choice-card duration-card" data-duration="20" type="button">
+            20 min
+          </button>
+
+          <button class="choice-card duration-card" data-duration="30" type="button">
+            30 min
           </button>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <!-- AUDIO -->
-    <audio id="reset-music" preload="auto"></audio>
+    <!-- RECOMMENDATION SCREEN -->
+    <section id="recommendation-screen" class="screen">
+      <header class="topbar">
+        <button class="back-button" id="recommendation-back-button" aria-label="Go back">
+          Back
+        </button>
 
-    <script src="js/app.js"></script>
-  </body>
+        <div class="logo">STILL</div>
+
+        <div class="header-spacer" aria-hidden="true"></div>
+      </header>
+
+      <div class="flow-content recommendation-content">
+        <p class="eyebrow">YOUR RESET</p>
+
+        <h1 id="recommendation-title">Your reset is ready.</h1>
+
+        <div class="summary-card" aria-live="polite">
+          <div class="summary-art" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="summary-copy">
+            <p id="recommendation-kicker" class="summary-kicker"></p>
+            <p id="recommendation-description" class="summary-description"></p>
+            <p id="recommendation-meta" class="summary-meta"></p>
+          </div>
+        </div>
+
+        <button id="begin-reset-button" class="primary-button wide">
+          BEGIN RESET
+        </button>
+      </div>
+    </section>
+
+    <!-- ACTIVE RESET SCREEN -->
+    <section id="active-screen" class="screen">
+      <div class="active-reset">
+        <div class="active-topline">
+          <div class="active-label">YOUR SESSION</div>
+          <div id="phase-title" class="phase-badge" aria-live="polite">Settling</div>
+        </div>
+
+        <div class="session-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-core"></div>
+        </div>
+
+        <div class="phase-copy" aria-live="polite">
+          <p id="phase-note" class="phase-note">Take a moment.</p>
+
+          <p id="phase-reflection" class="phase-reflection"></p>
+        </div>
+
+        <div class="timer-wrapper">
+          <div class="progress-ring">
+            <svg viewBox="0 0 240 240">
+              <circle class="ring-background" cx="120" cy="120" r="108" />
+
+              <circle id="progress-circle" class="ring-progress" cx="120" cy="120" r="108" />
+            </svg>
+
+            <div class="timer-text" id="timer-display" role="timer" aria-live="polite">20:00</div>
+          </div>
+        </div>
+
+        <div class="now-playing">
+          <span>♪</span>
+
+          <div>
+            <strong>Preparing your reset...</strong>
+            <small id="playing-status">Playing</small>
+          </div>
+        </div>
+
+        <div class="active-controls">
+          <button id="pause-button" class="pause-button" aria-label="Pause session">
+            <span aria-hidden="true">&#10074;&#10074;</span>
+          </button>
+
+          <button id="end-reset-button" class="text-button">End session</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE SCREEN -->
+    <section id="complete-screen" class="screen">
+      <div class="complete-content">
+        <div class="complete-art" aria-hidden="true"><span>&#10003;</span></div>
+
+        <p id="complete-duration" class="eyebrow">20 MINUTES</p>
+
+        <h1>You're back.</h1>
+
+        <p class="complete-message">Take a moment before jumping back in.</p>
+
+        <button id="done-button" class="primary-button wide">
+          START ANOTHER SESSION
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUDIO -->
+  <audio id="reset-music" preload="auto"></audio>
+
+  <script src="js/app.js"></script>
+</body>
+
 </html>
