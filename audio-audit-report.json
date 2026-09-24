@@ -1,0 +1,2080 @@
+{
+  "summary": {
+    "total_files_scanned": 129,
+    "valid_files": 128,
+    "invalid_corrupted_files": 0,
+    "empty_0byte_files": 1,
+    "unreadable_files": 0,
+    "files_with_missing_unusable_metadata": 0
+  },
+  "problematic_files": [
+    {
+      "relative_path": "assets/audio/shift/gentle/Die With A Smile.mp3",
+      "filename": "Die With A Smile.mp3",
+      "file_size_bytes": 0,
+      "status": "EMPTY",
+      "problem_category": "empty_file",
+      "metadata": null,
+      "error_diagnostic": "File is 0 bytes (empty file)"
+    }
+  ],
+  "all_files": [
+    {
+      "relative_path": "assets/audio/primary/Bored/A Sky Full Of Stars.mp3",
+      "filename": "A Sky Full Of Stars.mp3",
+      "file_size_bytes": 10662838,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 266.57,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Bored/APT..mp3",
+      "filename": "APT..mp3",
+      "file_size_bytes": 6817072,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 170.42,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Bored/Don't Stop 'Til You Get Enough.mp3",
+      "filename": "Don't Stop 'Til You Get Enough.mp3",
+      "file_size_bytes": 10132002,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 253.3,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Bored/Espresso.mp3",
+      "filename": "Espresso.mp3",
+      "file_size_bytes": 7030185,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 175.75,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Bored/Larger Than Life.mp3",
+      "filename": "Larger Than Life.mp3",
+      "file_size_bytes": 9317878,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 232.94,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Bored/Levitating.mp3",
+      "filename": "Levitating.mp3",
+      "file_size_bytes": 8082345,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 202.06,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Bored/Ordinary.mp3",
+      "filename": "Ordinary.mp3",
+      "file_size_bytes": 7433386,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 185.83,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Bored/Pink Pony Club.mp3",
+      "filename": "Pink Pony Club.mp3",
+      "file_size_bytes": 10251026,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 256.27,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Bored/Shake It Off.mp3",
+      "filename": "Shake It Off.mp3",
+      "file_size_bytes": 8762034,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 219.05,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Bored/Viva La Vida.mp3",
+      "filename": "Viva La Vida.mp3",
+      "file_size_bytes": 9685556,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 242.14,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Bored/i want it that way.mp3",
+      "filename": "i want it that way.mp3",
+      "file_size_bytes": 8772622,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 219.31,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Bored/the greatest show.mp3",
+      "filename": "the greatest show.mp3",
+      "file_size_bytes": 10513807,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "channels": 2,
+        "duration_seconds": 262.77,
+        "bit_rate": 320095,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/calm/Birds of a Feather.mp3",
+      "filename": "Birds of a Feather.mp3",
+      "file_size_bytes": 8422191,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 210.55,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/calm/Dandelions.mp3",
+      "filename": "Dandelions.mp3",
+      "file_size_bytes": 9154669,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 228.86,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/calm/Fly Me To The Moon.mp3",
+      "filename": "Fly Me To The Moon.mp3",
+      "file_size_bytes": 5888800,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 147.22,
+        "bit_rate": 320008,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/calm/Golden Hour.mp3",
+      "filename": "Golden Hour.mp3",
+      "file_size_bytes": 8383784,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 209.59,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/calm/Human Nature.mp3",
+      "filename": "Human Nature.mp3",
+      "file_size_bytes": 9903493,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 247.58,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/calm/L-O-V-E.mp3",
+      "filename": "L-O-V-E.mp3",
+      "file_size_bytes": 6172985,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 154.32,
+        "bit_rate": 320009,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/calm/La vie en rose.mp3",
+      "filename": "La vie en rose.mp3",
+      "file_size_bytes": 8155318,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 203.88,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/calm/Ordinary.mp3",
+      "filename": "Ordinary.mp3",
+      "file_size_bytes": 7433386,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 185.83,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/calm/Rock With You.mp3",
+      "filename": "Rock With You.mp3",
+      "file_size_bytes": 8058385,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 201.46,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/calm/Snooze.mp3",
+      "filename": "Snooze.mp3",
+      "file_size_bytes": 8135135,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 203.38,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/calm/Until I Found You.mp3",
+      "filename": "Until I Found You.mp3",
+      "file_size_bytes": 7038858,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 175.97,
+        "bit_rate": 320006,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/calm/What A Wonderful World.mp3",
+      "filename": "What A Wonderful World.mp3",
+      "file_size_bytes": 5550863,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 138.77,
+        "bit_rate": 320008,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Frustrated/Back to Friends.mp3",
+      "filename": "Back to Friends.mp3",
+      "file_size_bytes": 7963313,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 199.08,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Frustrated/Beautiful Things.mp3",
+      "filename": "Beautiful Things.mp3",
+      "file_size_bytes": 7070520,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 176.76,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Frustrated/Human Nature.mp3",
+      "filename": "Human Nature.mp3",
+      "file_size_bytes": 9903493,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 247.58,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Frustrated/Lose Control.mp3",
+      "filename": "Lose Control.mp3",
+      "file_size_bytes": 8372288,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 209.3,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Frustrated/Love Me Not.mp3",
+      "filename": "Love Me Not.mp3",
+      "file_size_bytes": 8746687,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 218.66,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Frustrated/Shape Of My Heart.mp3",
+      "filename": "Shape Of My Heart.mp3",
+      "file_size_bytes": 9159501,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 228.98,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Frustrated/That's So True.mp3",
+      "filename": "That's So True.mp3",
+      "file_size_bytes": 6702838,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 167.57,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Frustrated/Too Sweet.mp3",
+      "filename": "Too Sweet.mp3",
+      "file_size_bytes": 9930353,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 248.26,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Frustrated/Viva La Vida.mp3",
+      "filename": "Viva La Vida.mp3",
+      "file_size_bytes": 9685556,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 242.14,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Frustrated/You Rock My World.mp3",
+      "filename": "You Rock My World.mp3",
+      "file_size_bytes": 10809017,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 337.78,
+        "bit_rate": 256004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Frustrated/give a little love.mp3",
+      "filename": "give a little love.mp3",
+      "file_size_bytes": 8709226,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 217.73,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Frustrated/the scientist.mp3",
+      "filename": "the scientist.mp3",
+      "file_size_bytes": 10610040,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 265.25,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Low/Back to Friends.mp3",
+      "filename": "Back to Friends.mp3",
+      "file_size_bytes": 7963313,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 199.08,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Low/Beautiful Things.mp3",
+      "filename": "Beautiful Things.mp3",
+      "file_size_bytes": 7070520,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 176.76,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Low/Count on Me.mp3",
+      "filename": "Count on Me.mp3",
+      "file_size_bytes": 7717565,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 192.94,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Low/Dandelions.mp3",
+      "filename": "Dandelions.mp3",
+      "file_size_bytes": 9154669,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 228.86,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Low/Fix You.mp3",
+      "filename": "Fix You.mp3",
+      "file_size_bytes": 8310536,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "channels": 2,
+        "duration_seconds": 296.75,
+        "bit_rate": 224040,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Low/Ordinary.mp3",
+      "filename": "Ordinary.mp3",
+      "file_size_bytes": 7433386,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 185.83,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Low/Until I Found You.mp3",
+      "filename": "Until I Found You.mp3",
+      "file_size_bytes": 7038858,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 175.97,
+        "bit_rate": 320006,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Low/What A Wonderful World.mp3",
+      "filename": "What A Wonderful World.mp3",
+      "file_size_bytes": 5550863,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 138.77,
+        "bit_rate": 320008,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Low/Wildflower.mp3",
+      "filename": "Wildflower.mp3",
+      "file_size_bytes": 10449733,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 261.24,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Low/You Are Not Alone.mp3",
+      "filename": "You Are Not Alone.mp3",
+      "file_size_bytes": 13436298,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 335.9,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Low/give a little love.mp3",
+      "filename": "give a little love.mp3",
+      "file_size_bytes": 8709226,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 217.73,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Low/i want it that way.mp3",
+      "filename": "i want it that way.mp3",
+      "file_size_bytes": 8772622,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 219.31,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Low/the scientist.mp3",
+      "filename": "the scientist.mp3",
+      "file_size_bytes": 10610040,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 265.25,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/stressed/Birds of a Feather.mp3",
+      "filename": "Birds of a Feather.mp3",
+      "file_size_bytes": 8422191,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 210.55,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/stressed/Dandelions.mp3",
+      "filename": "Dandelions.mp3",
+      "file_size_bytes": 9154669,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 228.86,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/stressed/Fly Me To The Moon.mp3",
+      "filename": "Fly Me To The Moon.mp3",
+      "file_size_bytes": 5888800,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 147.22,
+        "bit_rate": 320008,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/stressed/Golden Hour.mp3",
+      "filename": "Golden Hour.mp3",
+      "file_size_bytes": 8383784,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 209.59,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/stressed/Human Nature.mp3",
+      "filename": "Human Nature.mp3",
+      "file_size_bytes": 9903493,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 247.58,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/stressed/Sweet Creature.mp3",
+      "filename": "Sweet Creature.mp3",
+      "file_size_bytes": 9025080,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 225.62,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/stressed/That's So True.mp3",
+      "filename": "That's So True.mp3",
+      "file_size_bytes": 8221577,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 205.54,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/stressed/The Scientist.mp3",
+      "filename": "The Scientist.mp3",
+      "file_size_bytes": 12343815,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 308.59,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/stressed/Until I Found You.mp3",
+      "filename": "Until I Found You.mp3",
+      "file_size_bytes": 7038858,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 175.97,
+        "bit_rate": 320006,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/stressed/What A Wonderful World.mp3",
+      "filename": "What A Wonderful World.mp3",
+      "file_size_bytes": 5550863,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 138.77,
+        "bit_rate": 320008,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/stressed/Wildflower.mp3",
+      "filename": "Wildflower.mp3",
+      "file_size_bytes": 10449733,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 261.24,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/stressed/Yellow.mp3",
+      "filename": "Yellow.mp3",
+      "file_size_bytes": 10889390,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 272.23,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/stressed/i want it that way.mp3",
+      "filename": "i want it that way.mp3",
+      "file_size_bytes": 8772622,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 219.31,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Tired/Birds of a Feather.mp3",
+      "filename": "Birds of a Feather.mp3",
+      "file_size_bytes": 8422191,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 210.55,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Tired/Count on Me.mp3",
+      "filename": "Count on Me.mp3",
+      "file_size_bytes": 7717565,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 192.94,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Tired/Dandelions.mp3",
+      "filename": "Dandelions.mp3",
+      "file_size_bytes": 9154669,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 228.86,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Tired/Fly Me To The Moon.mp3",
+      "filename": "Fly Me To The Moon.mp3",
+      "file_size_bytes": 5888800,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 147.22,
+        "bit_rate": 320008,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Tired/Golden Hour.mp3",
+      "filename": "Golden Hour.mp3",
+      "file_size_bytes": 8383784,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 209.59,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Tired/Something Just Like This.mp3",
+      "filename": "Something Just Like This.mp3",
+      "file_size_bytes": 7755043,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 193.87,
+        "bit_rate": 320006,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Tired/Sweet Creature.mp3",
+      "filename": "Sweet Creature.mp3",
+      "file_size_bytes": 9025080,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 225.62,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Tired/The Scientist.mp3",
+      "filename": "The Scientist.mp3",
+      "file_size_bytes": 12343815,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 308.59,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Tired/Until I Found You.mp3",
+      "filename": "Until I Found You.mp3",
+      "file_size_bytes": 7038858,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 175.97,
+        "bit_rate": 320006,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Tired/What A Wonderful World.mp3",
+      "filename": "What A Wonderful World.mp3",
+      "file_size_bytes": 6543523,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 163.58,
+        "bit_rate": 320007,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Tired/Yellow.mp3",
+      "filename": "Yellow.mp3",
+      "file_size_bytes": 10896126,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 272.4,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/primary/Tired/a million dreams.mp3",
+      "filename": "a million dreams.mp3",
+      "file_size_bytes": 11266133,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "channels": 2,
+        "duration_seconds": 281.57,
+        "bit_rate": 320089,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/Close Eyes.mp3",
+      "filename": "Close Eyes.mp3",
+      "file_size_bytes": 5321389,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 133.03,
+        "bit_rate": 320006,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/KILLKA.mp3",
+      "filename": "KILLKA.mp3",
+      "file_size_bytes": 6814278,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 170.35,
+        "bit_rate": 320009,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/METAMORPHOSIS.mp3",
+      "filename": "METAMORPHOSIS.mp3",
+      "file_size_bytes": 5714986,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 142.87,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/MONTAGEM DELÍRIO.mp3",
+      "filename": "MONTAGEM DELÍRIO.mp3",
+      "file_size_bytes": 4101225,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 102.53,
+        "bit_rate": 320008,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/MONTAGEM ELDER.mp3",
+      "filename": "MONTAGEM ELDER.mp3",
+      "file_size_bytes": 4024425,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 100.61,
+        "bit_rate": 320008,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/MONTAGEM KURO.mp3",
+      "filename": "MONTAGEM KURO.mp3",
+      "file_size_bytes": 5277248,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 131.93,
+        "bit_rate": 320007,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/MONTAGEM PEGADORA.mp3",
+      "filename": "MONTAGEM PEGADORA.mp3",
+      "file_size_bytes": 4084080,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 102.1,
+        "bit_rate": 320018,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/MONTAGEM TACA.mp3",
+      "filename": "MONTAGEM TACA.mp3",
+      "file_size_bytes": 3168131,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 79.2,
+        "bit_rate": 320013,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/MONTAGEM URANIUM.mp3",
+      "filename": "MONTAGEM URANIUM.mp3",
+      "file_size_bytes": 13040738,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 326.02,
+        "bit_rate": 320002,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/MTG DIABÓLICA.mp3",
+      "filename": "MTG DIABÓLICA.mp3",
+      "file_size_bytes": 5153409,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 128.83,
+        "bit_rate": 320008,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/MURDER IN MY MIND.mp3",
+      "filename": "MURDER IN MY MIND.mp3",
+      "file_size_bytes": 5802344,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 145.06,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/NEON BLADE.mp3",
+      "filename": "NEON BLADE.mp3",
+      "file_size_bytes": 10659944,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 266.5,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/RAVE.mp3",
+      "filename": "RAVE.mp3",
+      "file_size_bytes": 6771940,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 169.3,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/RAYELO.mp3",
+      "filename": "RAYELO.mp3",
+      "file_size_bytes": 5803368,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 145.08,
+        "bit_rate": 320009,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/SEM DEMORA.mp3",
+      "filename": "SEM DEMORA.mp3",
+      "file_size_bytes": 4665826,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 116.64,
+        "bit_rate": 320015,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/energetic/Shadow.mp3",
+      "filename": "Shadow.mp3",
+      "file_size_bytes": 9089381,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 227.23,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/gentle/A Sky Full Of Stars.mp3",
+      "filename": "A Sky Full Of Stars.mp3",
+      "file_size_bytes": 10662838,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 266.57,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/gentle/Count on Me.mp3",
+      "filename": "Count on Me.mp3",
+      "file_size_bytes": 7717565,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 192.94,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/gentle/Here Comes The Sun.mp3",
+      "filename": "Here Comes The Sun.mp3",
+      "file_size_bytes": 7392121,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 184.8,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/gentle/Lovely Day.mp3",
+      "filename": "Lovely Day.mp3",
+      "file_size_bytes": 10080113,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 252.0,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/gentle/Ordinary.mp3",
+      "filename": "Ordinary.mp3",
+      "file_size_bytes": 7433386,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 185.83,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/gentle/Three Little Birds.mp3",
+      "filename": "Three Little Birds.mp3",
+      "file_size_bytes": 7241399,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 181.03,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/groove/24K Magic.mp3",
+      "filename": "24K Magic.mp3",
+      "file_size_bytes": 9065403,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 226.63,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/groove/APT..mp3",
+      "filename": "APT..mp3",
+      "file_size_bytes": 6817072,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 170.42,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/groove/About Damn Time.mp3",
+      "filename": "About Damn Time.mp3",
+      "file_size_bytes": 7650354,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 191.26,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/groove/CUFF IT.mp3",
+      "filename": "CUFF IT.mp3",
+      "file_size_bytes": 9023142,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 225.58,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/groove/Don't Start Now Lipa.mp3",
+      "filename": "Don't Start Now Lipa.mp3",
+      "file_size_bytes": 7246205,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 181.15,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/groove/Espresso.mp3",
+      "filename": "Espresso.mp3",
+      "file_size_bytes": 8022836,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 200.57,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/groove/Leave the Door Open.mp3",
+      "filename": "Leave the Door Open.mp3",
+      "file_size_bytes": 9933275,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 248.33,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/groove/Levitating.mp3",
+      "filename": "Levitating.mp3",
+      "file_size_bytes": 8082345,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 202.06,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/groove/Manchild.mp3",
+      "filename": "Manchild.mp3",
+      "file_size_bytes": 8552755,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 213.82,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/groove/Pink Pony Club.mp3",
+      "filename": "Pink Pony Club.mp3",
+      "file_size_bytes": 10251026,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 256.27,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/return/groove/Skate.mp3",
+      "filename": "Skate.mp3",
+      "file_size_bytes": 8149573,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 203.74,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/gentle/A Sky Full Of Stars.mp3",
+      "filename": "A Sky Full Of Stars.mp3",
+      "file_size_bytes": 10147323,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 253.68,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/gentle/Beautiful Things.mp3",
+      "filename": "Beautiful Things.mp3",
+      "file_size_bytes": 7706054,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 192.65,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/gentle/Birds Of A Feather.mp3",
+      "filename": "Birds Of A Feather.mp3",
+      "file_size_bytes": 9233421,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 230.83,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/gentle/Die With A Smile.mp3",
+      "filename": "Die With A Smile.mp3",
+      "file_size_bytes": 0,
+      "status": "EMPTY",
+      "problem_category": "empty_file",
+      "metadata": null,
+      "error_diagnostic": "File is 0 bytes (empty file)"
+    },
+    {
+      "relative_path": "assets/audio/shift/gentle/Lovely.mp3",
+      "filename": "Lovely.mp3",
+      "file_size_bytes": 8001717,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 200.04,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/gentle/Ordinary.mp3",
+      "filename": "Ordinary.mp3",
+      "file_size_bytes": 7479478,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 186.98,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/gentle/Wildflower.mp3",
+      "filename": "Wildflower.mp3",
+      "file_size_bytes": 10449733,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 261.24,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/groove/APT..mp3",
+      "filename": "APT..mp3",
+      "file_size_bytes": 6817072,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 170.42,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/groove/Desce Vai.mp3",
+      "filename": "Desce Vai.mp3",
+      "file_size_bytes": 4097454,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 102.43,
+        "bit_rate": 320013,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/groove/Espresso.mp3",
+      "filename": "Espresso.mp3",
+      "file_size_bytes": 8022836,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 200.57,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/groove/Manchild.mp3",
+      "filename": "Manchild.mp3",
+      "file_size_bytes": 8552755,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 213.82,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/groove/Pink Pony Club.mp3",
+      "filename": "Pink Pony Club.mp3",
+      "file_size_bytes": 10251026,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 256.27,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/reflective/Back to Friends.mp3",
+      "filename": "Back to Friends.mp3",
+      "file_size_bytes": 7963299,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 199.08,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/reflective/Fix You.mp3",
+      "filename": "Fix You.mp3",
+      "file_size_bytes": 8310536,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "channels": 2,
+        "duration_seconds": 296.75,
+        "bit_rate": 224040,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/reflective/Human Nature.mp3",
+      "filename": "Human Nature.mp3",
+      "file_size_bytes": 9903493,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 247.58,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/reflective/Love Me Not.mp3",
+      "filename": "Love Me Not.mp3",
+      "file_size_bytes": 8746687,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 218.66,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/reflective/Shape Of My Heart.mp3",
+      "filename": "Shape Of My Heart.mp3",
+      "file_size_bytes": 9159501,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 228.98,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/reflective/That's So True.mp3",
+      "filename": "That's So True.mp3",
+      "file_size_bytes": 6702838,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 167.57,
+        "bit_rate": 320005,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/reflective/The Scientist.mp3",
+      "filename": "The Scientist.mp3",
+      "file_size_bytes": 12343815,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 308.59,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/shift/reflective/Too Sweet.mp3",
+      "filename": "Too Sweet.mp3",
+      "file_size_bytes": 9930353,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 248.26,
+        "bit_rate": 320003,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/system/Arcano.mp3",
+      "filename": "Arcano.mp3",
+      "file_size_bytes": 3775839,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 94.39,
+        "bit_rate": 320013,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    },
+    {
+      "relative_path": "assets/audio/system/WAKE UP.mp3",
+      "filename": "WAKE UP.mp3",
+      "file_size_bytes": 5523925,
+      "status": "VALID",
+      "problem_category": null,
+      "metadata": {
+        "codec": "mp3",
+        "sample_rate": 48000,
+        "channels": 2,
+        "duration_seconds": 138.1,
+        "bit_rate": 320004,
+        "format_name": "mp3"
+      },
+      "error_diagnostic": null
+    }
+  ]
+}
