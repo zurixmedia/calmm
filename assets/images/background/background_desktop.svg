@@ -1,12 +1,15 @@
 <svg width="1728" height="1117" viewBox="0 0 1728 1117" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g clip-path="url(#clip0_5774_288)">
-<rect width="1728" height="1117" fill="white"/>
+<rect width="1728" height="1117" fill="#173338"/>
 <g filter="url(#filter0_n_5774_288)">
-<rect y="0" width="1728" height="1117" fill="url(#pattern0_5774_288)"/>
+<rect y="-88" width="1728" height="973" fill="url(#pattern0_5774_288)"/>
+</g>
+<g filter="url(#filter1_n_5774_288)">
+<rect y="885" width="1728" height="232" fill="#173338"/>
 </g>
 </g>
 <defs>
-<filter id="filter0_n_5774_288" x="0" y="0" width="1728" height="1117" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_n_5774_288" x="0" y="-88" width="1728" height="973" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="3097" />
