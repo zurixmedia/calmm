@@ -300,7 +300,10 @@
 
         <div class="summary-card" aria-live="polite">
           <div class="summary-art" aria-hidden="true">
-            <img src="assets/images/tree.jpg" alt="" class="summary-tree-img" />
+            <picture>
+              <source media="(min-width: 860px)" srcset="assets/images/background/background_desktop.svg" />
+              <img src="assets/images/background/background_mobile.svg" alt="" class="summary-tree-img" />
+            </picture>
           </div>
           <div class="summary-copy">
             <p id="recommendation-kicker" class="summary-kicker"></p>
