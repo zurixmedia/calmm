@@ -307,17 +307,6 @@ button:focus-visible { outline: 2px solid var(--color-accent-strong); outline-of
   background: #173338 url("../assets/images/background/background_desktop.svg") center center / cover no-repeat;
 }
 
-#home-screen .still-home-card::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: clamp(140px, 20.7%, 232px);
-  background: #173338;
-}
-
 #home-screen .topbar {
   position: absolute;
   z-index: 3;
@@ -487,10 +476,6 @@ button:focus-visible { outline: 2px solid var(--color-accent-strong); outline-of
 @media (max-width: 599px) {
   #home-screen .still-home-card {
     background: #10282d url("../assets/images/background/background_mobile.svg") center top / cover no-repeat;
-  }
-  #home-screen .still-home-card::after {
-    height: 17%;
-    background: #182e33;
   }
   #home-screen .topbar {
     padding: 58px 26px 0;
