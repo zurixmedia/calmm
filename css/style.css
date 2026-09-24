@@ -120,39 +120,6 @@ button:focus-visible { outline: 2px solid var(--color-accent-strong); outline-of
   left: 0;
 }
 
-.mood-tile-footer {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 13px 12px;
-  background: rgba(15, 28, 28, 0.82);
-  backdrop-filter: blur(6px);
-}
-
-.mood-tile-footer--dark {
-  background: rgba(240, 230, 220, 0.88);
-}
-
-.mood-tile-dot {
-  width: 9px;
-  height: 9px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
-}
-
-.mood-tile-label {
-  color: #fff;
-  font-size: 13px;
-  font-weight: 650;
-  letter-spacing: 0.02em;
-  line-height: 1;
-}
-
-.mood-tile-footer--dark .mood-tile-label {
-  color: #2a1e18;
-}
-
 /* Scene background colours (fill the <div> behind the SVG for crisp loading) */
 .mood-scene-calm { background: #40856B; }
 .mood-scene-stressed { background: #E2A38E; }

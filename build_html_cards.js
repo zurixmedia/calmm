@@ -79,15 +79,11 @@ cards.forEach(c => {
 
   buttonsHtml += `
           <!-- ${c.mood.toUpperCase()} -->
-          <button class="mood-tile" data-mood="${c.mood}" type="button" id="${c.id}">
+          <button class="mood-tile" data-mood="${c.mood}" type="button" id="${c.id}" aria-label="${c.mood}">
             <div class="mood-tile-scene ${c.sceneClass}" aria-hidden="true">
               <svg class="mood-landscape" viewBox="${c.viewBox}" preserveAspectRatio="xMidYMid slice" fill="none">${defsBlock}
                 ${c.svgContent}
               </svg>
-            </div>
-            <div class="mood-tile-footer">
-              <span class="mood-tile-dot" style="background:${c.dotColor}"></span>
-              <span class="mood-tile-label">${c.mood}</span>
             </div>
           </button>\n`;
 });
