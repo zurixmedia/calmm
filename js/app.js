@@ -593,6 +593,8 @@ const recommendationDescription = document.getElementById(
 );
 const recommendationMeta = document.getElementById("recommendation-meta");
 const beginResetButton = document.getElementById("begin-reset-button");
+const activeBackButton = document.getElementById("active-back-button");
+const sessionWaveform = document.getElementById("session-waveform");
 const phaseTitle = document.getElementById("phase-title");
 const phaseNote = document.getElementById("phase-note");
 const phaseReflection = document.getElementById("phase-reflection");
@@ -1181,8 +1183,17 @@ function updateProgress() {
   const progress = totalSeconds > 0 ? state.remainingSeconds / totalSeconds : 0;
   const offset = PROGRESS_CIRCUMFERENCE * (1 - progress);
 
-  progressCircle.style.strokeDasharray = String(PROGRESS_CIRCUMFERENCE);
-  progressCircle.style.strokeDashoffset = String(offset);
+  if (progressCircle) {
+    progressCircle.style.strokeDasharray = String(PROGRESS_CIRCUMFERENCE);
+    progressCircle.style.strokeDashoffset = String(offset);
+  }
+
+  const elapsedRatio = totalSeconds > 0 ? Math.max(0, Math.min(1, 1 - progress)) : 0;
+  const waveform = sessionWaveform || document.getElementById("session-waveform");
+  if (waveform) {
+    waveform.style.setProperty("--progress-pct", `${(elapsedRatio * 100).toFixed(2)}%`);
+    waveform.setAttribute("aria-valuenow", String(Math.round(elapsedRatio * 100)));
+  }
 }
 
 function stopTimerLoop() {
@@ -1842,6 +1853,13 @@ recommendationBackButton.addEventListener("click", () => {
   showScreen(screens.duration);
   updateDurationButtons();
 });
+
+if (activeBackButton) {
+  activeBackButton.addEventListener("click", () => {
+    state.sessionId += 1;
+    resetSessionToHome();
+  });
+}
 
 moodButtons.forEach((button) => {
   button.addEventListener("click", () => {

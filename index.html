@@ -11,7 +11,7 @@
 
   <title>Still - Reset</title>
 
-  <link rel="stylesheet" href="css/style.css?v=7" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
   <link rel="manifest" href="manifest.json" />
 </head>
 
@@ -320,6 +320,16 @@
 
     <!-- ACTIVE RESET SCREEN -->
     <section id="active-screen" class="screen">
+      <header class="topbar">
+        <button class="back-button" id="active-back-button" aria-label="End session and go home">
+          Back
+        </button>
+
+        <div class="logo">STILL</div>
+
+        <div class="header-spacer" aria-hidden="true"></div>
+      </header>
+
       <div class="active-reset">
         <div class="active-topline">
           <div class="active-label">YOUR SESSION</div>
@@ -327,44 +337,73 @@
         </div>
 
         <div class="session-art" aria-hidden="true">
-          <div class="art-orbit orbit-one"></div>
-          <div class="art-orbit orbit-two"></div>
-          <div class="art-core"></div>
-        </div>
-
-        <div class="phase-copy" aria-live="polite">
-          <p id="phase-note" class="phase-note">Take a moment.</p>
-
-          <p id="phase-reflection" class="phase-reflection"></p>
-        </div>
-
-        <div class="timer-wrapper">
-          <div class="progress-ring">
-            <svg viewBox="0 0 240 240">
-              <circle class="ring-background" cx="120" cy="120" r="108" />
-
-              <circle id="progress-circle" class="ring-progress" cx="120" cy="120" r="108" />
-            </svg>
-
-            <div class="timer-text" id="timer-display" role="timer" aria-live="polite">20:00</div>
-          </div>
+          <img class="session-tree-img" src="assets/images/background/background_mobile.svg" alt="Still Landscape" />
         </div>
 
         <div class="now-playing">
-          <span>♪</span>
-
-          <div>
-            <strong>Preparing your reset...</strong>
+          <strong class="now-playing-title">Preparing your reset...</strong>
+          <div class="now-playing-meta">
+            <span class="music-note-icon" aria-hidden="true">♪</span>
             <small id="playing-status">Playing</small>
           </div>
         </div>
 
+        <div class="phase-copy" aria-live="polite">
+          <p id="phase-note" class="phase-note">Take a moment.</p>
+          <p id="phase-reflection" class="phase-reflection"></p>
+        </div>
+
+        <!-- Groove waveform progress (replaces numeric countdown) -->
+        <div class="waveform-progress" id="session-waveform" style="--progress-pct: 0%;" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <!-- Background dark grooves -->
+          <svg class="waveform-svg waveform-bg" viewBox="35 605 324 34" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="rgba(255, 255, 255, 0.22)" stroke-width="2.5" stroke-linecap="round">
+              <path d="M48.5 608.5V635.5M44 614.5V629.5M53 613V631M57.5 617.5V626.5M62 614.5V629.5M66.5 620.5V623.5M39.5 620.5V623.5"/>
+              <path d="M80.5 608.5V635.5M76 614.5V629.5M85 613V631M89.5 617.5V626.5M94 614.5V629.5M98.5 620.5V623.5M71.5 620.5V623.5"/>
+              <path d="M112.5 608.5V635.5M108 614.5V629.5M117 613V631M121.5 617.5V626.5M126 614.5V629.5M130.5 620.5V623.5M103.5 620.5V623.5"/>
+              <path d="M144.5 608.5V635.5M140 614.5V629.5M149 613V631M153.5 617.5V626.5M158 614.5V629.5M162.5 620.5V623.5M135.5 620.5V623.5"/>
+              <path d="M176.5 608.5V635.5M172 614.5V629.5M181 613V631M185.5 617.5V626.5M190 614.5V629.5M194.5 620.5V623.5M167.5 620.5V623.5"/>
+              <path d="M208.5 608.5V635.5M204 614.5V629.5M213 613V631M217.5 617.5V626.5M222 614.5V629.5M226.5 620.5V623.5M199.5 620.5V623.5"/>
+              <path d="M240.5 608.5V635.5M236 614.5V629.5M245 613V631M249.5 617.5V626.5M254 614.5V629.5M258.5 620.5V623.5M231.5 620.5V623.5"/>
+              <path d="M272.5 608.5V635.5M268 614.5V629.5M277 613V631M281.5 617.5V626.5M286 614.5V629.5M290.5 620.5V623.5M263.5 620.5V623.5"/>
+              <path d="M304.5 608.5V635.5M300 614.5V629.5M309 613V631M313.5 617.5V626.5M318 614.5V629.5M322.5 620.5V623.5M295.5 620.5V623.5"/>
+              <path d="M336.5 608.5V635.5M332 614.5V629.5M341 613V631M345.5 617.5V626.5M350 614.5V629.5M354.5 620.5V623.5M327.5 620.5V623.5"/>
+            </g>
+          </svg>
+          <!-- Active bright white grooves revealed by progress -->
+          <svg class="waveform-svg waveform-fg" viewBox="35 605 324 34" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+              <path d="M48.5 608.5V635.5M44 614.5V629.5M53 613V631M57.5 617.5V626.5M62 614.5V629.5M66.5 620.5V623.5M39.5 620.5V623.5"/>
+              <path d="M80.5 608.5V635.5M76 614.5V629.5M85 613V631M89.5 617.5V626.5M94 614.5V629.5M98.5 620.5V623.5M71.5 620.5V623.5"/>
+              <path d="M112.5 608.5V635.5M108 614.5V629.5M117 613V631M121.5 617.5V626.5M126 614.5V629.5M130.5 620.5V623.5M103.5 620.5V623.5"/>
+              <path d="M144.5 608.5V635.5M140 614.5V629.5M149 613V631M153.5 617.5V626.5M158 614.5V629.5M162.5 620.5V623.5M135.5 620.5V623.5"/>
+              <path d="M176.5 608.5V635.5M172 614.5V629.5M181 613V631M185.5 617.5V626.5M190 614.5V629.5M194.5 620.5V623.5M167.5 620.5V623.5"/>
+              <path d="M208.5 608.5V635.5M204 614.5V629.5M213 613V631M217.5 617.5V626.5M222 614.5V629.5M226.5 620.5V623.5M199.5 620.5V623.5"/>
+              <path d="M240.5 608.5V635.5M236 614.5V629.5M245 613V631M249.5 617.5V626.5M254 614.5V629.5M258.5 620.5V623.5M231.5 620.5V623.5"/>
+              <path d="M272.5 608.5V635.5M268 614.5V629.5M277 613V631M281.5 617.5V626.5M286 614.5V629.5M290.5 620.5V623.5M263.5 620.5V623.5"/>
+              <path d="M304.5 608.5V635.5M300 614.5V629.5M309 613V631M313.5 617.5V626.5M318 614.5V629.5M322.5 620.5V623.5M295.5 620.5V623.5"/>
+              <path d="M336.5 608.5V635.5M332 614.5V629.5M341 613V631M345.5 617.5V626.5M350 614.5V629.5M354.5 620.5V623.5M327.5 620.5V623.5"/>
+            </g>
+          </svg>
+        </div>
+
         <div class="active-controls">
           <button id="pause-button" class="pause-button" aria-label="Pause session">
-            <span aria-hidden="true">&#10074;&#10074;</span>
+            ||
           </button>
 
-          <button id="end-reset-button" class="text-button">End session</button>
+          <button id="end-reset-button" class="text-button end-session-link">End session</button>
+        </div>
+
+        <!-- Hidden elements preserved for JS state / screen readers -->
+        <div class="timer-wrapper sr-only" aria-hidden="true" style="display: none;">
+          <div class="progress-ring">
+            <svg viewBox="0 0 240 240">
+              <circle class="ring-background" cx="120" cy="120" r="108" />
+              <circle id="progress-circle" class="ring-progress" cx="120" cy="120" r="108" />
+            </svg>
+            <div class="timer-text" id="timer-display" role="timer" aria-live="polite">20:00</div>
+          </div>
         </div>
       </div>
     </section>
