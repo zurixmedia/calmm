@@ -66,7 +66,127 @@ button:focus-visible { outline: 2px solid var(--color-accent-strong); outline-of
 .choice-card.selected { border-color: var(--color-accent); background: rgba(168, 201, 194, 0.14); color: var(--color-accent-strong); box-shadow: inset 0 0 0 1px rgba(168, 201, 194, 0.13); }
 .choice-orb { width: 10px; height: 10px; flex: 0 0 auto; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 5px rgba(168, 201, 194, 0.1); }
 .mood-card:nth-child(2) .choice-orb { background: #a6c8b0; }.mood-card:nth-child(3) .choice-orb { background: #9eb9c6; }.mood-card:nth-child(4) .choice-orb { background: #d2b99e; }.mood-card:nth-child(5) .choice-orb { background: #b7b4d0; }.mood-card:nth-child(6) .choice-orb { background: #bfce91; }
-.reason-card { min-height: 70px; font-size: 14px; }.duration-card { min-height: 124px; border-radius: var(--radius-medium); font-size: 18px; letter-spacing: -0.03em; }.duration-card::first-line { font-size: 24px; }
+.duration-card { min-height: 124px; border-radius: var(--radius-medium); font-size: 18px; letter-spacing: -0.03em; }.duration-card::first-line { font-size: 24px; }
+
+/* ─── CAUSE / REASON SCREEN (Calming tactile tiles) ─── */
+#reason-screen {
+  background: #273537;
+}
+
+#reason-screen .topbar {
+  max-width: 1120px;
+}
+
+#reason-screen .flow-content {
+  max-width: 720px;
+}
+
+#reason-screen #reason-question {
+  max-width: 20ch;
+  color: #ffffff;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 480;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.reason-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.reason-card {
+  position: relative;
+  min-height: 64px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #e6edea;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+  transition: transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              background 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              border-color 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              color 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              box-shadow 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: reason-card-in 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.reason-card::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  margin-left: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  transition: transform 240ms ease, background 240ms ease, box-shadow 240ms ease;
+}
+
+.reason-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.reason-card:hover::after {
+  background: var(--color-accent-strong);
+  transform: scale(1.4);
+  box-shadow: 0 0 10px rgba(168, 201, 194, 0.6);
+}
+
+.reason-card:active {
+  transform: scale(0.98);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.reason-card.selected {
+  border-color: rgba(209, 233, 227, 0.9);
+  background: rgba(168, 201, 194, 0.18);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(168, 201, 194, 0.25), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.reason-card.selected::after {
+  background: #ffffff;
+  transform: scale(1.5);
+  box-shadow: 0 0 12px rgba(209, 233, 227, 0.9);
+}
+
+@keyframes reason-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reason-card:nth-child(1) { animation-delay: 30ms; }
+.reason-card:nth-child(2) { animation-delay: 60ms; }
+.reason-card:nth-child(3) { animation-delay: 90ms; }
+.reason-card:nth-child(4) { animation-delay: 120ms; }
+.reason-card:nth-child(5) { animation-delay: 150ms; }
+.reason-card:nth-child(6) { animation-delay: 180ms; }
+.reason-card:nth-child(7) { animation-delay: 210ms; }
+.reason-card:nth-child(8) { animation-delay: 240ms; }
 
 /* ─── MOOD TILE CARDS (landscape illustrated style) ─── */
 .mood-card-grid {
@@ -229,6 +349,54 @@ button:focus-visible { outline: 2px solid var(--color-accent-strong); outline-of
   }
   #mood-screen .mood-tile-scene {
     aspect-ratio: 156 / 115;
+  }
+
+  /* --- Reason screen mobile --- */
+  #reason-screen {
+    min-height: 100dvh;
+    padding: 0;
+  }
+  #reason-screen.active { display: flex; flex-direction: column; }
+  #reason-screen .topbar {
+    padding: 52px 22px 0;
+    min-height: 0;
+  }
+  #reason-screen .topbar .logo {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 10px;
+  }
+  #reason-screen .back-button {
+    color: rgba(255, 255, 255, 0.7);
+    border-color: transparent;
+  }
+  #reason-screen .back-button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+  #reason-screen .flow-content {
+    flex: 1;
+    padding: 28px 20px 36px;
+    gap: 22px;
+    align-items: flex-start;
+    text-align: left;
+  }
+  #reason-screen .eyebrow {
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.22em;
+  }
+  #reason-screen #reason-question {
+    font-size: clamp(26px, 7vw, 36px);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+  .reason-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+  }
+  .reason-card {
+    min-height: 58px;
+    padding: 15px 18px;
+    font-size: 14px;
   }
 }
 @media (max-width: 359px) {
