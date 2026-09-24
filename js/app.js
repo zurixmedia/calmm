@@ -1135,7 +1135,9 @@ function updateNowPlaying(track, index = -1) {
 }
 
 function updatePauseButton(isPaused) {
-  pauseButton.textContent = isPaused ? ">" : "||";
+  pauseButton.innerHTML = isPaused
+    ? '<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" style="margin-left: 3px;"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86z"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
   pauseButton.setAttribute(
     "aria-label",
     isPaused ? "Resume session" : "Pause session",

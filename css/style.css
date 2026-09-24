@@ -283,7 +283,8 @@ button:focus-visible { outline: 2px solid var(--color-accent-strong); outline-of
 .waveform-bg { opacity: 1; }
 .waveform-fg { clip-path: inset(0 calc(100% - var(--progress-pct, 0%)) 0 0); transition: clip-path 0.4s linear; }
 .active-controls { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 4px; width: 100%; }
-.pause-button { width: 70px; height: 70px; border-radius: 50%; background: #ffffff; color: #273537; font-size: 20px; font-weight: 800; display: grid; place-items: center; border: none; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease; letter-spacing: -1px; }
+.pause-button { width: 70px; height: 70px; border-radius: 50%; background: #ffffff; color: #273537; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease; padding: 0; }
+.pause-button svg { display: block; fill: #273537; }
 .pause-button:hover { background: #f0f7f6; transform: scale(1.05); }
 .pause-button:active { transform: scale(0.95); }
 .end-session-link, #end-reset-button { background: transparent; border: none; color: #6BB0C0; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px 12px; transition: color 0.2s ease, opacity 0.2s ease; }
