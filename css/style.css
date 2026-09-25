@@ -423,7 +423,7 @@ button:focus-visible { outline: 2px solid var(--color-accent-strong); outline-of
 #home-screen .still-home-start {
   position: absolute;
   z-index: 2;
-  bottom: clamp(36px, 6.2vh, 68px);
+  bottom: clamp(75px, 11vh, 125px);
   left: 50%;
   transform: translateX(-50%);
   width: min(88%, 540px);
