@@ -1155,6 +1155,12 @@ function playNextTrackFromQueue(options = {}) {
     return false;
   }
 
+  // If we are advancing away from a track that started but did not complete
+  // naturally (ended event), record it as skipped.
+  if (state.currentTrack && state.currentTrackStarted) {
+    registerTrackSkipped(state.currentTrack);
+  }
+
   const currentLibraryKey = state.shuffleQueueLibraryKey;
   const trackIndex = getTrackIndexInLibrary(nextTrack, currentLibraryKey);
 
@@ -1595,6 +1601,12 @@ function stopMusic(clearSource = true) {
   state.fadeFrame = null;
   clearTrackAdvanceTimer();
 
+  // If a track was actually playing when we stop, record it as stopped
+  // (session ended / user quit). This is distinct from a natural completion.
+  if (state.currentTrack && state.currentTrackStarted && state.sessionStatus === "active") {
+    registerTrackStopped(state.currentTrack);
+  }
+
   musicPlayer.pause();
   state.playbackToken += 1;
   musicPlayer.volume = DEFAULT_VOLUME;
@@ -1617,10 +1629,14 @@ function handleTrackFailure() {
     return;
   }
 
-  const failedTrackId = getTrackIdentifier(state.currentTrack);
+  const failedTrack = state.currentTrack;
+  const failedTrackId = getTrackIdentifier(failedTrack);
 
   if (failedTrackId) {
     state.failedTrackIds.add(failedTrackId);
+    // Record failure but do NOT add to recentTrackIds — a failed track was
+    // never heard and must stay eligible once failedTrackIds resets.
+    registerTrackFailed(failedTrack);
   }
 
   state.trackFailureCount += 1;
@@ -1635,7 +1651,7 @@ function handleTrackFailure() {
 
   playNextTrackFromQueue({
     useRecentHistory: true,
-    avoidTrackIdentity: getTrackIdentifier(state.currentTrack) || null,
+    avoidTrackIdentity: failedTrackId || null,
     libraryKey: getCurrentPhaseLibraryKey(),
   });
 }
@@ -1818,6 +1834,9 @@ musicPlayer.addEventListener("ended", () => {
   ) {
     return;
   }
+
+  // Record completion before advancing to the next track.
+  registerTrackCompleted(state.currentTrack);
 
   // Resolve the library at the moment the track ends. A phase may have
   // changed while this track was playing.
