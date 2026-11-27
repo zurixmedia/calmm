@@ -66,11 +66,9 @@ const MOOD_LIBRARY = {
       createTrack(PRIMARY_LAYER, "calm", "Birds of a Feather.mp3", "Birds of a Feather"),
       createTrack(PRIMARY_LAYER, "calm", "Dandelions.mp3", "Dandelions"),
       createTrack(PRIMARY_LAYER, "calm", "Golden Hour.mp3", "Golden Hour"),
-      createTrack(PRIMARY_LAYER, "calm", "L-O-V-E.mp3", "L-O-V-E"),
       createTrack(PRIMARY_LAYER, "calm", "Snooze.mp3", "Snooze"),
       createTrack(PRIMARY_LAYER, "calm", "Until I Found You.mp3", "Until I Found You"),
       createTrack(PRIMARY_LAYER, "calm", "Ordinary.mp3", "Ordinary"),
-      createTrack(PRIMARY_LAYER, "calm", "What A Wonderful World.mp3", "What A Wonderful World"),
     ],
   },
   Stressed: {
@@ -251,7 +249,6 @@ const RETURN_LIBRARY = {
       createTrack(RETURN_LAYER, "energetic", "MONTAGEM TACA.mp3", "MONTAGEM TACA"),
       createTrack(RETURN_LAYER, "energetic", "MONTAGEM URANIUM.mp3", "MONTAGEM URANIUM"),
       createTrack(RETURN_LAYER, "energetic", "MTG DIABOLICA.mp3", "MTG DIABOLICA"),
-      createTrack(RETURN_LAYER, "energetic", "RAYELO.mp3", "RAYELO"),
       createTrack(RETURN_LAYER, "energetic", "SEM DEMORA.mp3", "SEM DEMORA"),
     ],
   },
@@ -516,9 +513,25 @@ const PROGRESS_CIRCUMFERENCE = 2 * Math.PI * PROGRESS_RADIUS;
 const TEST_MODE = new URLSearchParams(window.location.search).has("phaseTest");
 const TEST_TRACK_ADVANCE_MS = TEST_MODE ? 1200 : 0;
 const RECENT_TRACK_STORAGE_KEY = "still_recent_tracks";
-const RECENT_TRACK_LIMIT = 24;
-const RECENT_TRACK_MIN_POOL = 3;
+// How many recently-played identities to keep in persistent history.
+// Kept at 20 so the window covers ~2 full rotations of the largest library
+// without being so large that every track in a small pool is excluded.
+const RECENT_TRACK_LIMIT = 20;
+// Minimum candidates to keep available after history filtering.
+// Raised to 4 so a pool of 8–14 tracks always has fresh choices.
+const RECENT_TRACK_MIN_POOL = 4;
 const AUDIO_DEBUG = false;
+
+// ── Playback event types recorded in history ──────────────────────────────────
+const PLAY_EVENT = {
+  STARTED:   "started",   // Audio actually began playing (canplay → playing)
+  COMPLETED: "completed", // Track played to natural end (ended event)
+  SKIPPED:   "skipped",   // User or system advanced before natural end
+  STOPPED:   "stopped",   // Session ended / user quit while track was playing
+  FAILED:    "failed",    // Audio load/decode error
+};
+const PLAYBACK_HISTORY_KEY = "still_playback_history";
+const PLAYBACK_HISTORY_LIMIT = 60; // max events kept in localStorage
 
 /* ========================================
    STATE
