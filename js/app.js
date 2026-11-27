@@ -722,6 +722,46 @@ function updateRecentTrackIds(trackId) {
   state.recentTrackIds = nextRecentTrackIds;
 }
 
+// ── Structured playback history (Phase 4) ─────────────────────────────────────
+// Each entry: { id: string, event: PLAY_EVENT.*, ts: number }
+// Only STARTED events are used for repetition-prevention (recent track IDs
+// derive from the recent-track store, not from the full history).
+// The full history is kept for diagnostics / future personalisation.
+
+function loadPlaybackHistory() {
+  try {
+    const raw = localStorage.getItem(PLAYBACK_HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(
+        (e) =>
+          e &&
+          typeof e.id === "string" &&
+          typeof e.event === "string" &&
+          typeof e.ts === "number",
+      )
+      .slice(0, PLAYBACK_HISTORY_LIMIT);
+  } catch {
+    return [];
+  }
+}
+
+function appendPlaybackEvent(trackId, event) {
+  if (!trackId || !event) return;
+  try {
+    const history = loadPlaybackHistory();
+    history.unshift({ id: trackId, event, ts: Date.now() });
+    localStorage.setItem(
+      PLAYBACK_HISTORY_KEY,
+      JSON.stringify(history.slice(0, PLAYBACK_HISTORY_LIMIT)),
+    );
+  } catch {
+    // Storage failures must never interrupt playback.
+  }
+}
+
 function getTrackIdentifier(track) {
   if (!track) {
     return "";
@@ -1023,7 +1063,37 @@ function registerTrackStart(track) {
   state.currentTrackStarted = true;
   state.playedThisCycle.push(track);
   updateRecentTrackIds(trackId);
+  appendPlaybackEvent(trackId, PLAY_EVENT.STARTED);
   scheduleTrackAdvanceTimer();
+}
+
+function registerTrackCompleted(track) {
+  if (!track) return;
+  appendPlaybackEvent(getTrackIdentifier(track), PLAY_EVENT.COMPLETED);
+}
+
+function registerTrackSkipped(track) {
+  if (!track) return;
+  // Only record a skip when the track had actually started (guard against
+  // recording a skip for a track that never played).
+  if (state.currentTrackStarted) {
+    appendPlaybackEvent(getTrackIdentifier(track), PLAY_EVENT.SKIPPED);
+  }
+}
+
+function registerTrackStopped(track) {
+  if (!track) return;
+  if (state.currentTrackStarted) {
+    appendPlaybackEvent(getTrackIdentifier(track), PLAY_EVENT.STOPPED);
+  }
+}
+
+function registerTrackFailed(track) {
+  if (!track) return;
+  // Do NOT record failed tracks in recentTrackIds — a failed track was
+  // never actually heard, so it must remain eligible after failedTrackIds
+  // is cleared.
+  appendPlaybackEvent(getTrackIdentifier(track), PLAY_EVENT.FAILED);
 }
 
 function getTrackIndexInLibrary(track, libraryKey) {
