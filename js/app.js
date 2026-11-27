@@ -524,11 +524,11 @@ const AUDIO_DEBUG = false;
 
 // ── Playback event types recorded in history ──────────────────────────────────
 const PLAY_EVENT = {
-  STARTED:   "started",   // Audio actually began playing (canplay → playing)
+  STARTED: "started",   // Audio actually began playing (canplay → playing)
   COMPLETED: "completed", // Track played to natural end (ended event)
-  SKIPPED:   "skipped",   // User or system advanced before natural end
-  STOPPED:   "stopped",   // Session ended / user quit while track was playing
-  FAILED:    "failed",    // Audio load/decode error
+  SKIPPED: "skipped",   // User or system advanced before natural end
+  STOPPED: "stopped",   // Session ended / user quit while track was playing
+  FAILED: "failed",    // Audio load/decode error
 };
 const PLAYBACK_HISTORY_KEY = "still_playback_history";
 const PLAYBACK_HISTORY_LIMIT = 60; // max events kept in localStorage
@@ -621,7 +621,7 @@ const doneButton = document.getElementById("done-button");
 const playingStatus = document.getElementById("playing-status");
 const nowPlayingTrack = document.querySelector(".now-playing strong");
 const musicPlayer = document.getElementById("reset-music");
-  const completionPlayer = new Audio(SYSTEM_AUDIO.completion.src);
+const completionPlayer = new Audio(SYSTEM_AUDIO.completion.src);
 
 musicPlayer.preload = "auto";
 musicPlayer.volume = DEFAULT_VOLUME;
