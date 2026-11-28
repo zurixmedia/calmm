@@ -155,8 +155,10 @@ function createHarness(options = {}) {
     cancelAnimationFrame: () => {},
   };
 
+  const catalogSource = fs.readFileSync(path.join(__dirname, "..", "js", "catalog.js"), "utf8");
   const appSource = fs.readFileSync(path.join(__dirname, "..", "js", "app.js"), "utf8");
   vm.createContext(sandbox);
+  vm.runInContext(catalogSource, sandbox, { filename: "js/catalog.js" });
   vm.runInContext(
     appSource + "\n;this.__state = state; this.__MOOD_LIBRARY = MOOD_LIBRARY;",
     sandbox,

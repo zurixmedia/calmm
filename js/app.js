@@ -28,17 +28,35 @@ function createLibraryKey(layer, folder) {
   return `${layer}/${folder}`;
 }
 
+const STILL_CATALOG =
+  typeof StillCatalog !== "undefined"
+    ? StillCatalog
+    : typeof require === "function"
+      ? (() => {
+          try {
+            return require("./catalog.js");
+          } catch {
+            return null;
+          }
+        })()
+      : null;
+
 function createTrack(layer, folder, file, title, options = {}) {
   const trackTitle = title || file.replace(/\.[^.]+$/, "");
 
-  return {
+  const baseTrack = {
     layer,
     folder,
     src: `${AUDIO_ROOT}/${layer}/${folder}/${file}`,
     title: trackTitle,
     identity: options.identity || normalizeTrackIdentity(file),
     playable: options.playable !== false,
+    ...options,
   };
+
+  return STILL_CATALOG && typeof STILL_CATALOG.enrichTrackMetadata === "function"
+    ? STILL_CATALOG.enrichTrackMetadata(baseTrack)
+    : baseTrack;
 }
 
 function createSystemTrack(file, title) {
@@ -882,12 +900,23 @@ function getCurrentPhaseLibraryKey(phaseId = state.currentPhase) {
   return getPrimaryLibraryKeyForMood(state.mood);
 }
 
+function isCatalogTrackPlayable(track) {
+  if (STILL_CATALOG && typeof STILL_CATALOG.isTrackPlayable === "function") {
+    return STILL_CATALOG.isTrackPlayable(track);
+  }
+  return Boolean(track && track.playable !== false && track.src);
+}
+
 function buildTrackPool(tracks, options = {}) {
   const {
     avoidTrackIdentity = null,
     recentTrackIds = [],
     useRecentHistory = false,
     failedTrackIds = new Set(),
+    style = null,
+    strictStyle = false,
+    phase = null,
+    mood = null,
   } = options;
 
   const playableTracks = [];
@@ -897,9 +926,7 @@ function buildTrackPool(tracks, options = {}) {
     const trackId = getTrackIdentifier(track);
 
     if (
-      track &&
-      track.playable !== false &&
-      track.src &&
+      isCatalogTrackPlayable(track) &&
       trackId &&
       !failedTrackIds.has(trackId) &&
       !seenTrackIds.has(trackId)
@@ -914,6 +941,48 @@ function buildTrackPool(tracks, options = {}) {
   }
 
   let candidates = playableTracks.slice();
+
+  // Optional verified style filter; distinguishes unavailable style from playback failure.
+  if (style && style !== "unknown") {
+    const styleMatches = candidates.filter(
+      (track) => Array.isArray(track.styles) && track.styles.includes(style),
+    );
+    if (styleMatches.length > 0) {
+      candidates = styleMatches;
+    } else if (strictStyle) {
+      if (typeof state === "object" && state) {
+        state.lastSelectionNote = "style_unavailable";
+      }
+      return [];
+    }
+  }
+
+  // Softly narrow by verified phase suitability when metadata is present,
+  // preserving tracks with unknown/empty phase metadata so nothing breaks.
+  if (phase && candidates.length > 1) {
+    const phaseMatches = candidates.filter(
+      (track) =>
+        !Array.isArray(track.phases) ||
+        track.phases.length === 0 ||
+        track.phases.includes(phase),
+    );
+    if (phaseMatches.length > 0) {
+      candidates = phaseMatches;
+    }
+  }
+
+  // Softly narrow by verified mood suitability when metadata is present.
+  if (mood && candidates.length > 1) {
+    const moodMatches = candidates.filter(
+      (track) =>
+        !Array.isArray(track.moods) ||
+        track.moods.length === 0 ||
+        track.moods.includes(mood),
+    );
+    if (moodMatches.length > 0) {
+      candidates = moodMatches;
+    }
+  }
 
   if (avoidTrackIdentity && candidates.length > 1) {
     const withoutAvoidTrack = candidates.filter(
@@ -972,6 +1041,10 @@ function buildShuffleQueue(libraryKey, options = {}) {
     recentTrackIds,
     useRecentHistory: Boolean(options.useRecentHistory),
     failedTrackIds: state.failedTrackIds,
+    style: options.style || null,
+    strictStyle: Boolean(options.strictStyle),
+    phase: options.phase || state.currentPhase || null,
+    mood: options.mood || state.mood || null,
   });
 
   if (pool.length > 0) {
@@ -1668,7 +1741,7 @@ function playNextTrackFromQueue(options = {}) {
         const ids = new Set();
         tracks.forEach((track) => {
           const id = getTrackIdentifier(track);
-          if (track && track.playable !== false && track.src && id) {
+          if (isCatalogTrackPlayable(track) && id) {
             ids.add(id);
           }
         });
