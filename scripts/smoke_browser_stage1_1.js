@@ -272,7 +272,13 @@ async function main() {
     const recentBeforeReload = await cdp.eval(`loadRecentTrackIds()`);
     const histCountBeforeReload = await cdp.eval(`loadPlaybackHistory().length`);
     await cdp.send("Page.reload");
-    await sleep(1000);
+    for (let i = 0; i < 30; i++) {
+      await sleep(250);
+      try {
+        const ready = await cdp.eval(`document.readyState === "complete" && typeof loadRecentTrackIds === "function"`);
+        if (ready) break;
+      } catch {}
+    }
     const recentAfterReload = await cdp.eval(`loadRecentTrackIds()`);
     const histCountAfterReload = await cdp.eval(`loadPlaybackHistory().length`);
     assert(
@@ -323,4 +329,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error("Smo
+  console.error("Smoke test error:", err);
+  process.exit(1);
+});
