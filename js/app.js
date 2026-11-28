@@ -958,28 +958,32 @@ function buildTrackPool(tracks, options = {}) {
   }
 
   // Softly narrow by verified phase suitability when metadata is present,
-  // preserving tracks with unknown/empty phase metadata so nothing breaks.
+  // preserving tracks with unknown/empty phase metadata and keeping enough
+  // candidates for repetition prevention.
   if (phase && candidates.length > 1) {
+    const minKeep = Math.min(RECENT_TRACK_MIN_POOL, candidates.length);
     const phaseMatches = candidates.filter(
       (track) =>
         !Array.isArray(track.phases) ||
         track.phases.length === 0 ||
         track.phases.includes(phase),
     );
-    if (phaseMatches.length > 0) {
+    if (phaseMatches.length >= minKeep) {
       candidates = phaseMatches;
     }
   }
 
-  // Softly narrow by verified mood suitability when metadata is present.
+  // Softly narrow by verified mood suitability when metadata is present,
+  // only when enough candidates remain to avoid tiny-pool repetition.
   if (mood && candidates.length > 1) {
+    const minKeep = Math.min(RECENT_TRACK_MIN_POOL, candidates.length);
     const moodMatches = candidates.filter(
       (track) =>
         !Array.isArray(track.moods) ||
         track.moods.length === 0 ||
         track.moods.includes(mood),
     );
-    if (moodMatches.length > 0) {
+    if (moodMatches.length >= minKeep) {
       candidates = moodMatches;
     }
   }
