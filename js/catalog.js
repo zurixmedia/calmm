@@ -254,14 +254,24 @@
       verificationStatus: VERIFICATION_STATUS.VERIFIED,
     },
     ordinary: {
-      artist: "unknown",
+      artist: "Alex Warren",
       styles: [STYLES.POP],
-      emotionalCharacter: [EMOTIONAL_CHARACTERS.REFLECTIVE],
+      emotionalCharacter: [EMOTIONAL_CHARACTERS.REFLECTIVE, EMOTIONAL_CHARACTERS.WARM],
       moods: [MOODS.CALM, MOODS.BORED],
       phases: [PHASES.PRIMARY, PHASES.SHIFT, PHASES.RETURN],
       energy: ENERGY_LEVELS.MEDIUM,
-      familiarity: "unknown",
-      verificationStatus: VERIFICATION_STATUS.AMBIGUOUS,
+      familiarity: "high",
+      verificationStatus: VERIFICATION_STATUS.VERIFIED,
+    },
+    lovely: {
+      artist: "Billie Eilish & Khalid",
+      styles: [STYLES.INDIE_ALT, STYLES.POP],
+      emotionalCharacter: [EMOTIONAL_CHARACTERS.MELANCHOLIC, EMOTIONAL_CHARACTERS.REFLECTIVE],
+      moods: [MOODS.LOW, MOODS.STRESSED],
+      phases: [PHASES.SHIFT],
+      energy: ENERGY_LEVELS.LOW,
+      familiarity: "high",
+      verificationStatus: VERIFICATION_STATUS.VERIFIED,
     },
     yellow: {
       artist: "Coldplay",
@@ -687,32 +697,33 @@
     },
   });
 
-  // Known problematic local assets from audio-audit-report.json / filesystem check
+  // Known problematic local assets from audio-audit-report.json / filesystem check.
+  // Lovely.mp3, MONTAGEM DELÍRIO.mp3, and MTG DIABÓLICA.mp3 were repaired in app.js;
+  // only the 0-byte Die With A Smile.mp3 remains excluded as empty_file.
   const ASSET_ISSUES_BY_SRC = Object.freeze({
     "assets/audio/shift/gentle/Die With A Smile.mp3": AVAILABILITY_STATUS.EMPTY_FILE,
-    "assets/audio/shift/gentle/Lovely Day.mp3": AVAILABILITY_STATUS.MISSING_FILE,
-    "assets/audio/return/energetic/MONTAGEM DELIRIO.mp3": AVAILABILITY_STATUS.MISSING_FILE,
-    "assets/audio/return/energetic/MTG DIABOLICA.mp3": AVAILABILITY_STATUS.MISSING_FILE,
   });
 
-  // ── Proposed Requested-Song Registry (Phase 4) ──────────────────────────────
+  // ── Proposed Requested-Song Registry (Phase 4 / Stage 2.1) ──────────────────
   // Strictly excluded from playable catalog until assets & licensing are verified.
   const PROPOSED_SONG_REGISTRY = Object.freeze([
     {
-      id: "proposed:booty_man",
+      id: "proposed:bootyman_craig_david",
       recordingId: null,
-      title: "Booty Man",
-      artist: "unknown",
-      ambiguous: true,
-      ambiguityNotes: "Multiple recordings share the title 'Booty Man' (e.g. Tim Wilson and others); target recording unconfirmed.",
-      likelyStyles: [STYLES.UNKNOWN],
-      emotionalCharacter: [EMOTIONAL_CHARACTERS.UNKNOWN],
-      evidence: "Title only provided; no artist or recording ID confirmed.",
-      suggestedPhases: [],
-      licensingRoute: "Confirm recording, then license via approved commercial provider SDK or direct label agreement.",
+      title: "Bootyman",
+      artist: "Craig David",
+      ambiguous: false,
+      ambiguityNotes: null,
+      likelyStyles: [STYLES.RNB_SOUL, STYLES.POP],
+      emotionalCharacter: [EMOTIONAL_CHARACTERS.GROOVY, EMOTIONAL_CHARACTERS.UPLIFTING],
+      moods: [MOODS.BORED],
+      energy: ENERGY_LEVELS.MEDIUM,
+      evidence: "Confirmed Craig David R&B/pop track; upbeat groove.",
+      suggestedPhases: [PHASES.SHIFT, PHASES.RETURN],
+      licensingRoute: "Commercial streaming SDK (Spotify/Apple Music) or direct label license.",
       permittedAudioAvailable: false,
       licenseStatus: LICENSE_STATUS.COMMERCIAL_RESTRICTED,
-      verificationStatus: VERIFICATION_STATUS.AMBIGUOUS,
+      verificationStatus: VERIFICATION_STATUS.VERIFIED,
       availabilityStatus: AVAILABILITY_STATUS.PROPOSED_ONLY,
       playable: false,
     },
@@ -725,6 +736,8 @@
       ambiguityNotes: null,
       likelyStyles: [STYLES.INDIE_ALT, STYLES.POP],
       emotionalCharacter: [EMOTIONAL_CHARACTERS.MELANCHOLIC, EMOTIONAL_CHARACTERS.REFLECTIVE],
+      moods: [MOODS.LOW, MOODS.STRESSED, MOODS.FRUSTRATED],
+      energy: ENERGY_LEVELS.MEDIUM,
       evidence: "Piano-led indie ballad building in emotional intensity (2012, Columbia/ITNO).",
       suggestedPhases: [PHASES.PRIMARY, PHASES.SHIFT],
       licensingRoute: "Commercial streaming SDK (Spotify/Apple Music) or Sony Music sync/master license.",
@@ -735,56 +748,62 @@
       playable: false,
     },
     {
-      id: "proposed:ordinary",
+      id: "proposed:ordinary_alex_warren",
       recordingId: null,
       title: "Ordinary",
-      artist: "unknown",
-      ambiguous: true,
-      ambiguityNotes: "Multiple recordings share 'Ordinary' (e.g., Alex Warren 2025, Train, etc.). Local dev file exists without provenance.",
+      artist: "Alex Warren",
+      ambiguous: false,
+      ambiguityNotes: null,
       likelyStyles: [STYLES.POP],
-      emotionalCharacter: [EMOTIONAL_CHARACTERS.REFLECTIVE],
-      evidence: "Title matches existing dev asset 'Ordinary.mp3'; artist/recording provenance unconfirmed.",
-      suggestedPhases: [PHASES.PRIMARY, PHASES.SHIFT],
-      licensingRoute: "Confirm target recording, then license via commercial provider SDK or label.",
+      emotionalCharacter: [EMOTIONAL_CHARACTERS.REFLECTIVE, EMOTIONAL_CHARACTERS.WARM],
+      moods: [MOODS.CALM, MOODS.LOW, MOODS.BORED],
+      energy: ENERGY_LEVELS.MEDIUM,
+      evidence: "Confirmed Alex Warren recording; melodic pop. Local dev asset exists without license.",
+      suggestedPhases: [PHASES.PRIMARY, PHASES.SHIFT, PHASES.RETURN],
+      licensingRoute: "Commercial streaming SDK or Atlantic Records / Warner Music license.",
       permittedAudioAvailable: false,
       licenseStatus: LICENSE_STATUS.COMMERCIAL_RESTRICTED,
-      verificationStatus: VERIFICATION_STATUS.AMBIGUOUS,
+      verificationStatus: VERIFICATION_STATUS.VERIFIED,
       availabilityStatus: AVAILABILITY_STATUS.PROPOSED_ONLY,
       playable: false,
     },
     {
-      id: "proposed:eternity",
+      id: "proposed:eternity_alex_warren",
       recordingId: null,
       title: "Eternity",
-      artist: "unknown",
-      ambiguous: true,
-      ambiguityNotes: "Multiple recordings share 'Eternity' (Robbie Williams, Alex Warren, etc.); artist not specified.",
-      likelyStyles: [STYLES.POP],
-      emotionalCharacter: [EMOTIONAL_CHARACTERS.REFLECTIVE],
-      evidence: "Title only provided; requires artist confirmation.",
+      artist: "Alex Warren",
+      ambiguous: false,
+      ambiguityNotes: null,
+      likelyStyles: [STYLES.POP, STYLES.ACOUSTIC_FOLK],
+      emotionalCharacter: [EMOTIONAL_CHARACTERS.REFLECTIVE, EMOTIONAL_CHARACTERS.WARM],
+      moods: [MOODS.CALM, MOODS.LOW],
+      energy: ENERGY_LEVELS.LOW,
+      evidence: "Confirmed Alex Warren recording; reflective pop ballad.",
       suggestedPhases: [PHASES.PRIMARY, PHASES.SHIFT],
-      licensingRoute: "Confirm recording, then commercial provider SDK or direct label license.",
+      licensingRoute: "Commercial streaming SDK or Atlantic Records / Warner Music license.",
       permittedAudioAvailable: false,
       licenseStatus: LICENSE_STATUS.COMMERCIAL_RESTRICTED,
-      verificationStatus: VERIFICATION_STATUS.AMBIGUOUS,
+      verificationStatus: VERIFICATION_STATUS.VERIFIED,
       availabilityStatus: AVAILABILITY_STATUS.PROPOSED_ONLY,
       playable: false,
     },
     {
-      id: "proposed:carry_you_home",
+      id: "proposed:carry_you_home_alex_warren",
       recordingId: null,
       title: "Carry You Home",
-      artist: "unknown",
-      ambiguous: true,
-      ambiguityNotes: "Multiple recordings share 'Carry You Home' (Alex Warren, James Blunt, Tiësto, Ward Thomas).",
+      artist: "Alex Warren",
+      ambiguous: false,
+      ambiguityNotes: null,
       likelyStyles: [STYLES.POP, STYLES.ACOUSTIC_FOLK],
       emotionalCharacter: [EMOTIONAL_CHARACTERS.HOPEFUL, EMOTIONAL_CHARACTERS.WARM],
-      evidence: "Title only provided; requires artist confirmation before phase placement.",
+      moods: [MOODS.LOW, MOODS.TIRED, MOODS.CALM],
+      energy: ENERGY_LEVELS.MEDIUM,
+      evidence: "Confirmed Alex Warren (2024); warm, uplifting pop.",
       suggestedPhases: [PHASES.SHIFT, PHASES.RETURN],
-      licensingRoute: "Confirm recording, then commercial provider SDK or direct label license.",
+      licensingRoute: "Commercial streaming SDK or Atlantic Records / Warner Music license.",
       permittedAudioAvailable: false,
       licenseStatus: LICENSE_STATUS.COMMERCIAL_RESTRICTED,
-      verificationStatus: VERIFICATION_STATUS.AMBIGUOUS,
+      verificationStatus: VERIFICATION_STATUS.VERIFIED,
       availabilityStatus: AVAILABILITY_STATUS.PROPOSED_ONLY,
       playable: false,
     },
@@ -792,17 +811,19 @@
       id: "proposed:photograph_ed_sheeran",
       recordingId: null,
       title: "Photograph",
-      artist: "Ed Sheeran (candidate)",
-      ambiguous: true,
-      ambiguityNotes: "Candidate is Ed Sheeran (2014); Def Leppard and Nickelback also have well-known songs titled 'Photograph'.",
+      artist: "Ed Sheeran",
+      ambiguous: false,
+      ambiguityNotes: null,
       likelyStyles: [STYLES.ACOUSTIC_FOLK, STYLES.POP],
       emotionalCharacter: [EMOTIONAL_CHARACTERS.NOSTALGIC, EMOTIONAL_CHARACTERS.WARM],
-      evidence: "Ed Sheeran's acoustic ballad fits calm/low settling or gentle shift.",
+      moods: [MOODS.CALM, MOODS.LOW, MOODS.TIRED],
+      energy: ENERGY_LEVELS.LOW,
+      evidence: "Confirmed Ed Sheeran (2014, x); acoustic ballad suited to calm settling or gentle shift.",
       suggestedPhases: [PHASES.PRIMARY, PHASES.SHIFT],
       licensingRoute: "Commercial streaming SDK or Warner Music Group sync/master license.",
       permittedAudioAvailable: false,
       licenseStatus: LICENSE_STATUS.COMMERCIAL_RESTRICTED,
-      verificationStatus: VERIFICATION_STATUS.PARTIAL,
+      verificationStatus: VERIFICATION_STATUS.VERIFIED,
       availabilityStatus: AVAILABILITY_STATUS.PROPOSED_ONLY,
       playable: false,
     },
@@ -954,17 +975,19 @@
       id: "proposed:la_da_dee_cody_simpson",
       recordingId: null,
       title: "La Da Dee",
-      artist: "Cody Simpson (candidate)",
+      artist: "Cody Simpson",
       ambiguous: false,
-      ambiguityNotes: "Candidate artist Cody Simpson (2013); confirm exact version (acoustic vs studio).",
+      ambiguityNotes: "Confirmed artist Cody Simpson (2013); exact version (studio vs acoustic) to confirm at licensing.",
       likelyStyles: [STYLES.POP, STYLES.ACOUSTIC_FOLK],
       emotionalCharacter: [EMOTIONAL_CHARACTERS.WARM, EMOTIONAL_CHARACTERS.UPLIFTING],
+      moods: [MOODS.CALM, MOODS.BORED],
+      energy: ENERGY_LEVELS.MEDIUM,
       evidence: "2013 Surfers Paradise; light acoustic-pop.",
       suggestedPhases: [PHASES.SHIFT, PHASES.RETURN],
       licensingRoute: "Commercial streaming SDK or Warner Music Group license.",
       permittedAudioAvailable: false,
       licenseStatus: LICENSE_STATUS.COMMERCIAL_RESTRICTED,
-      verificationStatus: VERIFICATION_STATUS.PARTIAL,
+      verificationStatus: VERIFICATION_STATUS.VERIFIED,
       availabilityStatus: AVAILABILITY_STATUS.PROPOSED_ONLY,
       playable: false,
     },
@@ -1050,16 +1073,16 @@
 
     const hasMetadata = Boolean(
       track.title &&
-        track.artist &&
-        track.artist !== "unknown" &&
-        track.verificationStatus !== VERIFICATION_STATUS.UNVERIFIED,
+      track.artist &&
+      track.artist !== "unknown" &&
+      track.verificationStatus !== VERIFICATION_STATUS.UNVERIFIED,
     );
     const hasAudioFile = Boolean(
       track.src &&
-        track.availabilityStatus !== AVAILABILITY_STATUS.MISSING_FILE &&
-        track.availabilityStatus !== AVAILABILITY_STATUS.EMPTY_FILE &&
-        track.availabilityStatus !== AVAILABILITY_STATUS.PROPOSED_ONLY &&
-        track.availabilityStatus !== AVAILABILITY_STATUS.UNAVAILABLE,
+      track.availabilityStatus !== AVAILABILITY_STATUS.MISSING_FILE &&
+      track.availabilityStatus !== AVAILABILITY_STATUS.EMPTY_FILE &&
+      track.availabilityStatus !== AVAILABILITY_STATUS.PROPOSED_ONLY &&
+      track.availabilityStatus !== AVAILABILITY_STATUS.UNAVAILABLE,
     );
     const isTechnicallyCompatible = hasAudioFile && track.playable !== false;
     const hasPlaybackPermission = track.licenseStatus === LICENSE_STATUS.VERIFIED_LICENSED;
@@ -1129,6 +1152,47 @@
     return { valid: errors.length === 0, errors };
   }
 
+  const CONDITION_CODES = Object.freeze({
+    OK: "ok",
+    NO_SUITABLE_TRACK: "no_suitable_track",
+    METADATA_MISSING: "metadata_missing",
+    ASSET_MISSING: "asset_missing",
+    PLAYBACK_FAILED: "playback_failed",
+    PERMISSION_UNAVAILABLE: "permission_unavailable",
+  });
+
+  function diagnoseTrackCondition(track, options = {}) {
+    if (!track || typeof track !== "object") {
+      return CONDITION_CODES.NO_SUITABLE_TRACK;
+    }
+    if (options.playbackFailed) {
+      return CONDITION_CODES.PLAYBACK_FAILED;
+    }
+    if (
+      track.availabilityStatus === AVAILABILITY_STATUS.MISSING_FILE ||
+      track.availabilityStatus === AVAILABILITY_STATUS.EMPTY_FILE ||
+      track.availabilityStatus === AVAILABILITY_STATUS.UNAVAILABLE ||
+      !track.src
+    ) {
+      return CONDITION_CODES.ASSET_MISSING;
+    }
+    if (
+      track.availabilityStatus === AVAILABILITY_STATUS.PROPOSED_ONLY ||
+      (options.requireProductionPermission &&
+        track.licenseStatus !== LICENSE_STATUS.VERIFIED_LICENSED)
+    ) {
+      return CONDITION_CODES.PERMISSION_UNAVAILABLE;
+    }
+    if (
+      !track.artist ||
+      track.artist === "unknown" ||
+      track.verificationStatus === VERIFICATION_STATUS.UNVERIFIED
+    ) {
+      return CONDITION_CODES.METADATA_MISSING;
+    }
+    return CONDITION_CODES.OK;
+  }
+
   return {
     STYLES,
     PHASES,
@@ -1138,11 +1202,13 @@
     LICENSE_STATUS,
     VERIFICATION_STATUS,
     AVAILABILITY_STATUS,
+    CONDITION_CODES,
     TRACK_METADATA_BY_IDENTITY,
     PROPOSED_SONG_REGISTRY,
     enrichTrackMetadata,
     assessTrackAsset,
     isTrackPlayable,
     validateCatalogRecord,
+    diagnoseTrackCondition,
   };
 });
