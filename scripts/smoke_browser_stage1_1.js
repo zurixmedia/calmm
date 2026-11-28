@@ -169,7 +169,13 @@ async function main() {
   try {
     await cdp.send("Page.enable");
     await cdp.send("Runtime.enable");
-    await sleep(1000);
+    for (let i = 0; i < 40; i++) {
+      await sleep(200);
+      try {
+        const ready = await cdp.eval(`document.readyState === "complete" && typeof loadRecentTrackIds === "function"`);
+        if (ready) break;
+      } catch {}
+    }
 
     console.log("\n── Browser Smoke Test (Headless Chrome + Real Audio)");
 
