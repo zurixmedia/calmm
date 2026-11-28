@@ -157,7 +157,13 @@ function createHarness(options = {}) {
 
   const appSource = fs.readFileSync(path.join(__dirname, "..", "js", "app.js"), "utf8");
   vm.createContext(sandbox);
-  vm.runInContext(appSource, sandbox, { filename: "js/app.js" });
+  vm.runInContext(
+    appSource + "\n;this.__state = state; this.__MOOD_LIBRARY = MOOD_LIBRARY;",
+    sandbox,
+    { filename: "js/app.js" },
+  );
+  sandbox.state = sandbox.__state;
+  sandbox.MOOD_LIBRARY = sandbox.__MOOD_LIBRARY;
 
   return {
     sandbox,
