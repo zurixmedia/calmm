@@ -566,6 +566,8 @@ const state = {
   sessionId: 0,
   completionStarted: false,
   trackFailureCount: 0,
+  failureHandledForToken: -1,
+  audioUnavailable: false,
   failedTrackIds: new Set(),
   trackAdvanceTimer: null,
   trackAdvanceToken: 0,
@@ -1126,6 +1128,9 @@ function clearShuffleState() {
   state.playedThisCycle = [];
   state.currentTrackStarted = false;
   state.failedTrackIds.clear();
+  state.trackFailureCount = 0;
+  state.failureHandledForToken = -1;
+  state.audioUnavailable = false;
   clearTrackAdvanceTimer();
 }
 
@@ -1155,9 +1160,9 @@ function playNextTrackFromQueue(options = {}) {
     return false;
   }
 
-  // If we are advancing away from a track that started but did not complete
+  // If we are advancing away from a track that started and did not complete
   // naturally (ended event), record it as skipped.
-  if (state.currentTrack && state.currentTrackStarted) {
+  if (options.fromNaturalEnd !== true && state.currentTrack && state.currentTrackStarted) {
     registerTrackSkipped(state.currentTrack);
   }
 
@@ -1410,11 +1415,26 @@ function applyPhase(index, force = false) {
     (force || previousPhase !== phase.id || state.shuffleQueueLibraryKey !== state.currentPhaseLibraryKey)
   ) {
     if (phaseChanged) {
-      // Keep the current song playing. The next ended event will build a
-      // queue from this newly active phase instead of the old phase.
+      // Keep the current song playing if audio is active. The next ended event
+      // will build a queue from this newly active phase instead of the old phase.
       state.shuffleQueue = [];
       state.shuffleQueueLibraryKey = null;
       state.playedThisCycle = [];
+
+      // If previous phase exhausted all tracks (audioUnavailable), allow recovery
+      // when the new phase has genuinely different candidates available.
+      if (state.audioUnavailable && !state.isPaused) {
+        state.audioUnavailable = false;
+        state.trackFailureCount = 0;
+        const recovered = playNextTrackFromQueue({
+          useRecentHistory: true,
+          avoidTrackIdentity: previousTrackIdentity,
+          libraryKey: state.currentPhaseLibraryKey,
+        });
+        if (!recovered) {
+          enterAudioFallbackState();
+        }
+      }
     } else if (force) {
       prepareShuffleQueue({
         libraryKey: state.currentPhaseLibraryKey,
@@ -1553,10 +1573,10 @@ function loadTrack(track, libraryKey, index) {
     return null;
   }
 
-  state.trackFailureCount = 0;
-  state.failedTrackIds.delete(getTrackIdentifier(track));
   state.currentTrackStarted = false;
   state.playbackToken += 1;
+  state.failureHandledForToken = -1;
+  state.audioUnavailable = false;
   state.currentTrackLibraryKey = libraryKey;
 
   musicPlayer.src = track.src;
@@ -1580,7 +1600,7 @@ function playCurrentTrack(playbackToken = state.playbackToken) {
         state.isRunning &&
         !state.isPaused
       ) {
-        handleTrackFailure();
+        handleTrackFailure(playbackToken);
       }
     });
   }
@@ -1624,10 +1644,51 @@ function stopMusic(clearSource = true) {
   nowPlayingTrack.textContent = "";
 }
 
-function handleTrackFailure() {
-  if (!state.isRunning || state.isPaused) {
+function enterAudioFallbackState() {
+  clearTrackAdvanceTimer();
+  musicPlayer.pause();
+  state.playbackToken += 1;
+  musicPlayer.volume = DEFAULT_VOLUME;
+  musicPlayer.removeAttribute("src");
+  musicPlayer.load();
+
+  state.currentTrack = null;
+  state.currentTrackIndex = -1;
+  state.currentTrackLibraryKey = null;
+  state.currentTrackStarted = false;
+  state.audioUnavailable = true;
+  state.shuffleQueue = [];
+  state.shuffleQueueLibraryKey = null;
+
+  setPlayingStatus("Audio unavailable");
+  nowPlayingTrack.textContent = "Continuing in quiet mode";
+}
+
+function getUniquePlayableCount(tracks) {
+  const ids = new Set();
+  tracks.forEach((track) => {
+    const id = getTrackIdentifier(track);
+    if (track && track.playable !== false && track.src && id) {
+      ids.add(id);
+    }
+  });
+  return ids.size;
+}
+
+function handleTrackFailure(expectedToken = state.playbackToken) {
+  if (state.sessionStatus !== "active" || !state.isRunning || state.isPaused) {
     return;
   }
+
+  if (expectedToken !== state.playbackToken) {
+    return;
+  }
+
+  if (state.failureHandledForToken === state.playbackToken) {
+    return;
+  }
+
+  state.failureHandledForToken = state.playbackToken;
 
   const failedTrack = state.currentTrack;
   const failedTrackId = getTrackIdentifier(failedTrack);
@@ -1635,25 +1696,29 @@ function handleTrackFailure() {
   if (failedTrackId) {
     state.failedTrackIds.add(failedTrackId);
     // Record failure but do NOT add to recentTrackIds — a failed track was
-    // never heard and must stay eligible once failedTrackIds resets.
+    // never heard and must stay eligible if recovery occurs later.
     registerTrackFailed(failedTrack);
   }
 
   state.trackFailureCount += 1;
 
   const currentTracks = getTracksForLibraryKey(getCurrentPhaseLibraryKey());
+  const uniqueCount = Math.max(getUniquePlayableCount(currentTracks), 1);
 
-  if (state.trackFailureCount >= Math.max(currentTracks.length, 1)) {
-    // Retry after a full pass so one broken file cannot end the session.
-    state.failedTrackIds.clear();
-    state.trackFailureCount = 0;
+  if (state.trackFailureCount >= uniqueCount) {
+    enterAudioFallbackState();
+    return;
   }
 
-  playNextTrackFromQueue({
+  const startedNext = playNextTrackFromQueue({
     useRecentHistory: true,
     avoidTrackIdentity: failedTrackId || null,
     libraryKey: getCurrentPhaseLibraryKey(),
   });
+
+  if (!startedNext) {
+    enterAudioFallbackState();
+  }
 }
 
 function stopCompletionAudio() {
@@ -1737,12 +1802,15 @@ function resetPhaseCopy() {
 function resetSessionToHome() {
   stopTimerLoop();
 
+  // Stop music BEFORE marking sessionStatus = "idle" so an active playing
+  // track is accurately recorded as STOPPED.
+  stopCompletionAudio();
+  stopMusic(true);
+
   state.isRunning = false;
   state.isPaused = false;
   state.sessionStatus = "idle";
 
-  stopCompletionAudio();
-  stopMusic(true);
   clearShuffleState();
   clearSessionState();
   clearSelectionState();
@@ -1844,6 +1912,7 @@ musicPlayer.addEventListener("ended", () => {
     useRecentHistory: true,
     avoidTrackIdentity: getTrackIdentifier(state.currentTrack) || null,
     libraryKey: getCurrentPhaseLibraryKey(),
+    fromNaturalEnd: true,
   });
 });
 
@@ -1854,7 +1923,7 @@ musicPlayer.addEventListener("error", () => {
     return;
   }
 
-  handleTrackFailure();
+  handleTrackFailure(state.playbackToken);
 });
 
 musicPlayer.addEventListener("playing", () => {
